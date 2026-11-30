@@ -1,5 +1,14 @@
 # @wso2is/console
 
+## 4.40.3
+
+### Patch Changes
+
+- [#10908](https://github.com/wso2/identity-apps/pull/10908) [`38de6b22af509df3467b658d77a856cffd724ebc`](https://github.com/wso2/identity-apps/commit/38de6b22af509df3467b658d77a856cffd724ebc) Thanks [@KD23243](https://github.com/KD23243)! - Fix the branding application dropdown showing applications of a previously visited organization.
+
+- Updated dependencies [[`38de6b22af509df3467b658d77a856cffd724ebc`](https://github.com/wso2/identity-apps/commit/38de6b22af509df3467b658d77a856cffd724ebc)]:
+  - @wso2is/admin.branding.v1@2.35.3
+
 ## 4.40.2
 
 ### Patch Changes
