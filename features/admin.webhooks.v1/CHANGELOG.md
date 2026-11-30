@@ -1,5 +1,28 @@
 # @wso2is/admin.webhooks.v1
 
+## 1.3.0
+
+### Minor Changes
+
+- [#10857](https://github.com/wso2/identity-apps/pull/10857) [`08f083cecb839217aee59a3374a4ad47224f66b1`](https://github.com/wso2/identity-apps/commit/08f083cecb839217aee59a3374a4ad47224f66b1) Thanks [@ShanChathusanda93](https://github.com/ShanChathusanda93)! - Allow the child organization subscription policy to be edited on webhooks using the WebSubHub adapter.
+
+## 1.2.1
+
+### Patch Changes
+
+- [#10847](https://github.com/wso2/identity-apps/pull/10847) [`93dafe4f1716754ec49cdfe028574520d41f4931`](https://github.com/wso2/identity-apps/commit/93dafe4f1716754ec49cdfe028574520d41f4931) Thanks [@ShanChathusanda93](https://github.com/ShanChathusanda93)! - Scope the webhook channel accordion component ids per channel, so each event row's subscription policy controls can be addressed individually.
+
+## 1.2.0
+
+### Minor Changes
+
+- [#10752](https://github.com/wso2/identity-apps/pull/10752) [`e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f`](https://github.com/wso2/identity-apps/commit/e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f) Thanks [@ShanChathusanda93](https://github.com/ShanChathusanda93)! - Add per-channel child organization subscription policy to webhooks, behind the `webhooks.childOrgSubscription` feature flag.
+
+### Patch Changes
+
+- Updated dependencies [[`e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f`](https://github.com/wso2/identity-apps/commit/e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f)]:
+  - @wso2is/common.ui.selective-org-subscription.v1@1.0.0
+
 ## 1.1.6
 
 ### Patch Changes

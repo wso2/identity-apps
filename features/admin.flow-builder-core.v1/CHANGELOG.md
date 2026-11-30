@@ -1,5 +1,163 @@
 # @wso2is/admin.flow-builder-core.v1
 
+## 0.18.1
+
+### Patch Changes
+
+- [#10951](https://github.com/wso2/identity-apps/pull/10951) [`701e71ac48b6908b4dcb0b80ed402ca5a879dc4b`](https://github.com/wso2/identity-apps/commit/701e71ac48b6908b4dcb0b80ed402ca5a879dc4b) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Show the allow My Account setting of the user verification step only in the device registration flow builder
+
+## 0.18.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/admin.flows.v1@1.3.0
+  - @wso2is/admin.core.v1@2.65.0
+  - @wso2is/admin.branding.v1@2.34.1
+  - @wso2is/admin.registration-flow-builder.v1@0.16.4
+
+## 0.17.3
+
+### Patch Changes
+
+- [#10914](https://github.com/wso2/identity-apps/pull/10914) [`e9c25aaf38accfd6cb035a1c3ead9604357130c3`](https://github.com/wso2/identity-apps/commit/e9c25aaf38accfd6cb035a1c3ead9604357130c3) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Offer only the operators that suit the data type of a flow header or runtime value in rule conditions
+
+- Updated dependencies [[`e9c25aaf38accfd6cb035a1c3ead9604357130c3`](https://github.com/wso2/identity-apps/commit/e9c25aaf38accfd6cb035a1c3ead9604357130c3)]:
+  - @wso2is/admin.rules.v1@0.7.56
+
+## 0.17.2
+
+### Patch Changes
+
+- [#10880](https://github.com/wso2/identity-apps/pull/10880) [`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Let flow extensions read a flow's runtime values and request headers, and write runtime values, configured per flow type in the access configuration and from the flow extension step of the flow builder
+
+* [#10880](https://github.com/wso2/identity-apps/pull/10880) [`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Let flow extensions read the organization a registration flow onboards, in the access configuration and from the flow extension step of the flow builder
+
+## 0.17.1
+
+### Patch Changes
+
+- [#10907](https://github.com/wso2/identity-apps/pull/10907) [`ffecc5aeebd6eea61768b1afc6d00862664aa348`](https://github.com/wso2/identity-apps/commit/ffecc5aeebd6eea61768b1afc6d00862664aa348) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Translate the time units in the user verification and flow handoff properties
+
+## 0.17.0
+
+### Minor Changes
+
+- [#10898](https://github.com/wso2/identity-apps/pull/10898) [`89d2dc5c4f601e2bea343ff4c598ccf39061d97e`](https://github.com/wso2/identity-apps/commit/89d2dc5c4f601e2bea343ff4c598ccf39061d97e) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add user verification, flow handoff and user resolve factor validation to the flow builder core
+
+### Patch Changes
+
+- Updated dependencies [[`89d2dc5c4f601e2bea343ff4c598ccf39061d97e`](https://github.com/wso2/identity-apps/commit/89d2dc5c4f601e2bea343ff4c598ccf39061d97e)]:
+  - @wso2is/admin.flows.v1@1.1.0
+  - @wso2is/admin.branding.v1@2.32.182
+  - @wso2is/admin.core.v1@2.63.7
+  - @wso2is/admin.registration-flow-builder.v1@0.16.3
+
+## 0.16.2
+
+### Patch Changes
+
+- [#10900](https://github.com/wso2/identity-apps/pull/10900) [`ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a`](https://github.com/wso2/identity-apps/commit/ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Allow only the array of strings data type for flow headers
+
+- Updated dependencies [[`ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a`](https://github.com/wso2/identity-apps/commit/ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.2
+
+## 0.16.1
+
+### Patch Changes
+
+- [#10787](https://github.com/wso2/identity-apps/pull/10787) [`6f9d70514f7abb0bc92e0a31e02e6725927e5fff`](https://github.com/wso2/identity-apps/commit/6f9d70514f7abb0bc92e0a31e02e6725927e5fff) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add a properties panel to configure the Authsignal action code of an Authsignal executor step, shown only when the Authsignal connector is deployed
+
+- Updated dependencies [[`6f9d70514f7abb0bc92e0a31e02e6725927e5fff`](https://github.com/wso2/identity-apps/commit/6f9d70514f7abb0bc92e0a31e02e6725927e5fff)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.1
+
+## 0.16.0
+
+### Minor Changes
+
+- [#10890](https://github.com/wso2/identity-apps/pull/10890) [`575de49e6d88789969d548c53cd8683d7186c749`](https://github.com/wso2/identity-apps/commit/575de49e6d88789969d548c53cd8683d7186c749) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Register another device by scanning a QR code and entering the pairing code shown on it. Add a QR code component, per-phase component rules and device registration widgets and templates to the flow builders.
+
+### Patch Changes
+
+- Updated dependencies [[`575de49e6d88789969d548c53cd8683d7186c749`](https://github.com/wso2/identity-apps/commit/575de49e6d88789969d548c53cd8683d7186c749)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.0
+  - @wso2is/admin.branding.v1@2.32.181
+  - @wso2is/admin.core.v1@2.63.6
+  - @wso2is/admin.flows.v1@1.0.186
+
+## 0.15.1
+
+### Patch Changes
+
+- [#10854](https://github.com/wso2/identity-apps/pull/10854) [`fd5b880c14df007f45fdeb73765348c437326049`](https://github.com/wso2/identity-apps/commit/fd5b880c14df007f45fdeb73765348c437326049) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Hide device policy management in sub-organizations and show the device registration step's policy as read-only there.
+
+## 0.15.0
+
+### Minor Changes
+
+- [#10838](https://github.com/wso2/identity-apps/pull/10838) [`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add flow variables for headers and runtime values, with an A/B testing key in the accounts portal
+
+### Patch Changes
+
+- Updated dependencies [[`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5)]:
+  - @wso2is/admin.core.v1@2.63.2
+  - @wso2is/admin.registration-flow-builder.v1@0.15.0
+  - @wso2is/admin.branding.v1@2.32.179
+  - @wso2is/admin.flows.v1@1.0.185
+
+## 0.14.0
+
+### Minor Changes
+
+- [#10835](https://github.com/wso2/identity-apps/pull/10835) [`eeacfebf1353235777742e170ea2f21b8e7e7471`](https://github.com/wso2/identity-apps/commit/eeacfebf1353235777742e170ea2f21b8e7e7471) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add device policy selection, authentication validation and a starter template for the device registration step in the registration flow builders
+
+### Patch Changes
+
+- Updated dependencies [[`eeacfebf1353235777742e170ea2f21b8e7e7471`](https://github.com/wso2/identity-apps/commit/eeacfebf1353235777742e170ea2f21b8e7e7471)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.14.0
+  - @wso2is/admin.branding.v1@2.32.178
+  - @wso2is/admin.core.v1@2.63.1
+  - @wso2is/admin.flows.v1@1.0.184
+
+## 0.13.1
+
+### Patch Changes
+
+- [#10804](https://github.com/wso2/identity-apps/pull/10804) [`4c99902b93e4e51aa3756b9c342b7a667f5327db`](https://github.com/wso2/identity-apps/commit/4c99902b93e4e51aa3756b9c342b7a667f5327db) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Show the required indicator on radio group labels in the registration flow designer and signup page.
+
+## 0.13.0
+
+### Minor Changes
+
+- [#10784](https://github.com/wso2/identity-apps/pull/10784) [`82708b9dd3a1b64b899c0149b8f7d08b248bd62f`](https://github.com/wso2/identity-apps/commit/82708b9dd3a1b64b899c0149b8f7d08b248bd62f) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add decision steps to the flow builder, which route a flow to one of its branches by rules on the flow's data
+
+### Patch Changes
+
+- Updated dependencies [[`82708b9dd3a1b64b899c0149b8f7d08b248bd62f`](https://github.com/wso2/identity-apps/commit/82708b9dd3a1b64b899c0149b8f7d08b248bd62f)]:
+  - @wso2is/admin.core.v1@2.61.2
+  - @wso2is/admin.registration-flow-builder.v1@0.13.0
+  - @wso2is/admin.rules.v1@0.7.54
+  - @wso2is/admin.branding.v1@2.32.177
+  - @wso2is/admin.flows.v1@1.0.183
+
+## 0.12.0
+
+### Minor Changes
+
+- [#10746](https://github.com/wso2/identity-apps/pull/10746) [`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Add organization onboarding fields, provisioning settings, role selection, and organization attribute selection in flow-extension access configuration.
+
+### Patch Changes
+
+- Updated dependencies [[`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.12.0
+  - @wso2is/admin.branding.v1@2.32.176
+  - @wso2is/admin.core.v1@2.61.1
+  - @wso2is/admin.flows.v1@1.0.182
+
 ## 0.11.0
 
 ### Minor Changes

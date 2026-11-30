@@ -1,5 +1,32 @@
 # @wso2is/admin.server-configurations.v1
 
+## 2.41.0
+
+### Minor Changes
+
+- [#11004](https://github.com/wso2/identity-apps/pull/11004) [`a18a0aa64ffe780f7b02a32953c030504616f8e6`](https://github.com/wso2/identity-apps/commit/a18a0aa64ffe780f7b02a32953c030504616f8e6) Thanks [@ThaminduR](https://github.com/ThaminduR)! - Add an OTP length field to the Admin Initiated Password Reset settings
+
+## 2.40.1
+
+### Patch Changes
+
+- [#10854](https://github.com/wso2/identity-apps/pull/10854) [`fd5b880c14df007f45fdeb73765348c437326049`](https://github.com/wso2/identity-apps/commit/fd5b880c14df007f45fdeb73765348c437326049) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Hide device policy management in sub-organizations and show the device registration step's policy as read-only there.
+
+- Updated dependencies [[`fd5b880c14df007f45fdeb73765348c437326049`](https://github.com/wso2/identity-apps/commit/fd5b880c14df007f45fdeb73765348c437326049)]:
+  - @wso2is/i18n@2.58.3
+
+## 2.40.0
+
+### Minor Changes
+
+- [#10814](https://github.com/wso2/identity-apps/pull/10814) [`f469c62110b3dc6ec52dcdf911ef0fbddda45443`](https://github.com/wso2/identity-apps/commit/f469c62110b3dc6ec52dcdf911ef0fbddda45443) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add device assurance policy list and view pages to the console
+
+### Patch Changes
+
+- Updated dependencies [[`f469c62110b3dc6ec52dcdf911ef0fbddda45443`](https://github.com/wso2/identity-apps/commit/f469c62110b3dc6ec52dcdf911ef0fbddda45443)]:
+  - @wso2is/admin.core.v1@2.62.0
+  - @wso2is/i18n@2.51.0
+
 ## 2.39.0
 
 ### Minor Changes

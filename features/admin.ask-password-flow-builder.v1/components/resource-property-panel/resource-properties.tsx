@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2025-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -21,7 +21,13 @@ import TextField from "@oxygen-ui/react/TextField";
 import {
     CommonResourcePropertiesPropsInterface
 } from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/resource-properties";
+// eslint-disable-next-line max-len
+import AuthsignalProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/authsignal-properties/authsignal-properties";
+// eslint-disable-next-line max-len
+import DeviceRegistrationProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/device-registration-properties/device-registration-properties";
 import FlowExtensionProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/flow-extension-properties/flow-extension-properties";
+// eslint-disable-next-line max-len
+import QrCodeProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/qr-code-properties/qr-code-properties";
 import { FieldKey, FieldValue } from "@wso2is/admin.flow-builder-core.v1/models/base";
 import { Element, ElementCategories, ElementTypes } from "@wso2is/admin.flow-builder-core.v1/models/elements";
 import { Resource } from "@wso2is/admin.flow-builder-core.v1/models/resources";
@@ -30,12 +36,13 @@ import useExtensionExecutor from "@wso2is/admin.flow-builder-core.v1/hooks/use-e
 import { ExtensionExecutorInterface } from "@wso2is/admin.flow-builder-core.v1/models/metadata";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import isEmpty from "lodash-es/isEmpty";
+// eslint-disable-next-line max-len
+import RuleDecisionProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/rule-decision-properties/rule-decision-properties";
 import React, { ChangeEvent, FunctionComponent, ReactElement, useMemo } from "react";
 import ButtonExtendedProperties from "./extended-properties/button-extended-properties";
 import PreferenceManagementExtendedProperties from "./extended-properties/preference-management-extended-properties";
 import PolicyConsentExtendedProperties from "./extended-properties/policy-consent-extended-properties";
 import FieldExtendedProperties from "./extended-properties/field-extended-properties";
-import RulesProperties from "./nodes/rules-properties";
 import ResourcePropertyFactory from "./resource-property-factory";
 import FlowCompletionProperties from "./steps/end/flow-completion-properties";
 import ConfirmationCodeProperties from "./steps/execution/confirmation-code-properties";
@@ -174,6 +181,26 @@ const ResourceProperties: FunctionComponent<ResourcePropertiesPropsInterface> = 
                     { renderElementPropertyFactory() }
                 </>
             );
+        case ElementCategories.Display:
+            if (resource.type === ElementTypes.QrCode) {
+                return (
+                    <>
+                        { renderElementId() }
+                        <QrCodeProperties
+                            resource={ resource }
+                            onChange={ onChange }
+                            data-componentid="qr-code-properties"
+                        />
+                    </>
+                );
+            }
+
+            return (
+                <>
+                    { renderElementId() }
+                    { renderElementPropertyFactory() }
+                </>
+            );
         case ElementCategories.Action:
             return (
                 <>
@@ -191,13 +218,10 @@ const ResourceProperties: FunctionComponent<ResourcePropertiesPropsInterface> = 
                 </>
             );
         case StepCategories.Decision:
-            if (resource.type === StepTypes.Rule) {
-                return (
-                    <>
-                        { renderElementId() }
-                        <RulesProperties />
-                    </>
-                );
+            if (resource.type === StepTypes.RuleEvaluation) {
+                // The id is rendered by the branch list itself, so that opening a branch leaves the
+                // panel showing only that branch.
+                return <RuleDecisionProperties resource={ resource } />;
             }
 
             break;
@@ -216,6 +240,20 @@ const ResourceProperties: FunctionComponent<ResourcePropertiesPropsInterface> = 
                 );
             }
 
+            if (resource?.data?.action?.executor?.name === ExecutionTypes.DeviceRegistration) {
+                return (
+                    <>
+                        { renderElementId() }
+                        <DeviceRegistrationProperties
+                            resource={ resource }
+                            data-componentid="device-registration-properties"
+                            onChange={ onChange }
+                        />
+                        { renderElementPropertyFactory() }
+                    </>
+                );
+            }
+
             if (resource.type === StepTypes.Execution
                 && resource?.data?.action?.executor?.name === ExecutionTypes.ConfirmationCode) {
                 return (
@@ -224,6 +262,19 @@ const ResourceProperties: FunctionComponent<ResourcePropertiesPropsInterface> = 
                         <ConfirmationCodeProperties
                             resource={ resource }
                             data-componentid="confirmation-code-properties"
+                            onChange={ onChange }
+                        />
+                        { renderElementPropertyFactory() }
+                    </>
+                );
+            } else if (extensionExecutor?.name === ExecutionTypes.Authsignal) {
+                // Matching against the server metadata keeps this to deployments with the Authsignal connector.
+                return (
+                    <>
+                        { renderElementId() }
+                        <AuthsignalProperties
+                            resource={ resource }
+                            data-componentid="authsignal-properties"
                             onChange={ onChange }
                         />
                         { renderElementPropertyFactory() }

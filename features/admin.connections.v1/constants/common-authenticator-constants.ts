@@ -56,6 +56,7 @@ export class CommonAuthenticatorConstants {
         GITHUB: string;
         GOOGLE: string;
         HYPR: string;
+        INCODE_IDV: string;
         INTERNAL_CUSTOM_AUTHENTICATOR: string;
         IPROOV: string;
         LINKEDIN: string;
@@ -83,6 +84,7 @@ export class CommonAuthenticatorConstants {
             GITHUB: "github-idp",
             GOOGLE: "google-idp",
             HYPR: "hypr-idp",
+            INCODE_IDV: "incode-idv",
             INTERNAL_CUSTOM_AUTHENTICATOR: "internal-user-custom-authenticator",
             IPROOV: "iproov-idp",
             LINKEDIN: "linkedin-idp",
@@ -106,6 +108,12 @@ export class CommonAuthenticatorConstants {
      * ID of the deprecated SCIM1 provisioning connector.
      */
     public static readonly DEPRECATED_SCIM1_PROVISIONING_CONNECTOR_ID: string = "c2NpbQ";
+
+    /**
+     * Name of the resident (system) service provider. It is not listed under Applications, but it
+     * holds the organization-level outbound provisioning configuration.
+     */
+    public static readonly RESIDENT_APPLICATION_NAME: string = "wso2carbon-local-sp";
 
     /**
      * Local Server host.

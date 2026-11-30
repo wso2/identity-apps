@@ -40,6 +40,7 @@ import {
     AccountRecoveryComponent,
     ChangePassword,
     Consents,
+    DevicesComponent,
     LoginVerifyingData,
     MultiFactorAuthentication,
     UserSessionsComponent
@@ -93,10 +94,12 @@ const AccountSecurityPage: FunctionComponent<AccountSecurityPagePropsInterface>=
 
     const [ isNonLocalCredentialUser, setIsNonLocalCredentialUser ] = useState<boolean>(false);
     const [ userstore, setUserstore ] = useState<string>(null);
+    const [ isDeviceManagementDisabled, setIsDeviceManagementDisabled ] = useState<boolean>(false);
 
     const consentControl: React.MutableRefObject<HTMLDivElement> = useRef<HTMLDivElement>(null);
     const accountSecurity: React.MutableRefObject<HTMLDivElement> = useRef<HTMLDivElement>(null);
     const accountActivity: React.MutableRefObject<HTMLDivElement> = useRef<HTMLDivElement>(null);
+    const devices: React.MutableRefObject<HTMLDivElement> = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         setTimeout(() => {
@@ -117,6 +120,13 @@ const AccountSecurityPage: FunctionComponent<AccountSecurityPagePropsInterface>=
                     break;
                 case `#${ CommonConstants.ACCOUNT_SECURITY }`:
                     accountSecurity.current.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                    break;
+                case `#${ CommonConstants.DEVICES }`:
+                    devices.current?.scrollIntoView({
                         behavior: "smooth",
                         block: "center"
                     });
@@ -262,6 +272,24 @@ const AccountSecurityPage: FunctionComponent<AccountSecurityPagePropsInterface>=
                             <Grid.Column width={ 16 }>
                                 <div ref={ accountActivity }>
                                     <UserSessionsComponent onAlertFired={ handleAlerts } />
+                                </div>
+                            </Grid.Column>
+                        </Grid.Row>
+                    ) : null }
+
+                { !isDeviceManagementDisabled
+                    && hasRequiredScopes(accessConfig?.security, accessConfig?.security?.scopes?.read, allowedScopes)
+                    && isFeatureEnabled(
+                        accessConfig?.security,
+                        AppConstants.FEATURE_DICTIONARY.get("SECURITY_DEVICES")
+                    ) ? (
+                        <Grid.Row>
+                            <Grid.Column width={ 16 }>
+                                <div ref={ devices }>
+                                    <DevicesComponent
+                                        onAlertFired={ handleAlerts }
+                                        onFeatureDisabled={ () => setIsDeviceManagementDisabled(true) }
+                                    />
                                 </div>
                             </Grid.Column>
                         </Grid.Row>

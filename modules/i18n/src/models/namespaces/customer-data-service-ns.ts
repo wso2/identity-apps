@@ -17,7 +17,25 @@
  */
 
 export interface CustomerDataServiceNS {
-
+    allowedOrigins: {
+        description: string;
+        emptyInherited: string;
+        errors: {
+            duplicate: string;
+            empty: string;
+            invalid: string;
+            notAnOrigin: string;
+            scheme: string;
+            tooLong: string;
+            trailingSlash: string;
+            wildcard: string;
+        };
+        field: {
+            placeholder: string;
+        };
+        heading: string;
+        inherited: string;
+    };
     common: {
         buttons: {
             cancel: string;
@@ -57,6 +75,10 @@ export interface CustomerDataServiceNS {
             label: string;
         };
         configuration: {
+            organizationSettings: {
+                description: string;
+                title: string;
+            };
             profileAttributes: {
                 description: string;
                 title: string;
@@ -87,6 +109,87 @@ export interface CustomerDataServiceNS {
                 };
             };
         };
+    };
+
+    organizationAccess: {
+        confirmations: {
+            allOrganizations: {
+                assertionHint: string;
+                content: string;
+                header: string;
+                message: string;
+            };
+            modeChange: {
+                content: string;
+                header: string;
+                message: string;
+            };
+        };
+        description: string;
+        heading: string;
+        includeChildOrganizations: string;
+        notSynced: string;
+        notifications: {
+            error: {
+                description: string;
+                message: string;
+            };
+            noOrganizationsSelected: {
+                description: string;
+                message: string;
+            };
+            success: {
+                description: string;
+                message: string;
+            };
+        };
+        options: {
+            all: string;
+            none: string;
+            selected: string;
+            selectedHint: string;
+        };
+    };
+
+    organizationSelection: {
+        emptyDescription: string;
+        emptyTitle: string;
+        noOrganizations: string;
+        notSelected: string;
+        notifications: {
+            fetch: {
+                error: {
+                    description: string;
+                    message: string;
+                };
+            };
+        };
+        settingsFor: string;
+    };
+
+    organizationSettings: {
+        childOrganization: string;
+        disabled: string;
+        page: {
+            description: string;
+            title: string;
+        };
+    };
+
+    organizationSync: {
+        failed: string;
+        notifications: {
+            error: {
+                description: string;
+                message: string;
+            };
+        };
+        sync: string;
+        syncing: string;
+    };
+
+    organizations: {
+        toggleHint: string;
     };
 
     profileAttributes: {
@@ -139,9 +242,11 @@ export interface CustomerDataServiceNS {
                         };
                         applicationIdentifier: {
                             label: string;
+                            loadError: string;
                             loading: string;
                             noOptions: string;
                             placeholder: string;
+                            childOrganizationHint: string;
                             validations: {
                                 empty: string;
                             };
@@ -250,6 +355,7 @@ export interface CustomerDataServiceNS {
                 applicationIdentifier: {
                     hint: string;
                     label: string;
+                    childOrganizationHint: string;
                 };
                 applicationName: {
                     hint: string;
@@ -570,6 +676,66 @@ export interface CustomerDataServiceNS {
         };
     };
 
+    sharing: {
+        complexAttributeNotice: string;
+        confirmations: {
+            shareAll: {
+                assertionHint: string;
+                content: string;
+                header: string;
+                message: string;
+            };
+            switchToSelected: {
+                content: string;
+                header: string;
+                message: string;
+            };
+        };
+        description: string;
+        heading: string;
+        includeChildOrganizations: string;
+        inherited: string;
+        inheritedNotice: string;
+        inheritedTooltip: string;
+        notShareable: string;
+        notifications: {
+            error: {
+                description: string;
+                message: string;
+            };
+            noOrganizationsSelected: {
+                description: string;
+                message: string;
+            };
+            stopped: {
+                description: string;
+                message: string;
+            };
+            success: {
+                description: string;
+                message: string;
+            };
+        };
+        options: {
+            all: string;
+            allHint: string;
+            none: string;
+            selected: string;
+            selectedHint: string;
+        };
+        resource: {
+            attribute: string;
+            rule: string;
+        };
+        shared: string;
+        sharedNotice: {
+            attribute: string;
+            ruleOwner: string;
+        };
+        sharedTooltip: string;
+        tab: string;
+    };
+
     sidePanel: {
         ProfileAttributes: string;
         Profiles: string;
@@ -594,6 +760,28 @@ export interface CustomerDataServiceNS {
                 primaryAction: string;
             };
         };
+        explanation: {
+            match: {
+                agree: string;
+                differs: string;
+                inconclusive: string;
+                inconclusiveHint: string;
+                notCompared: string;
+                notComparedHint: string;
+            };
+            reasons: {
+                AUTO_MERGE_DISABLED: { label: string; sentence: string; };
+                AUTO_MERGE_FAILED: { label: string; sentence: string; };
+                COMMON_VALUE: { label: string; sentence: string; };
+                CONFLICTING_EVIDENCE: { label: string; sentence: string; };
+                DISCRIMINATING_MISMATCH: { label: string; sentence: string; };
+                MERGED_WITH_ANOTHER_PROFILE: { label: string; sentence: string; };
+                REJECTION_RECONSIDERED: { label: string; sentence: string; sentenceStronger: string; };
+                WEAK_SOLE_EVIDENCE: { label: string; sentence: string; };
+                unknown: { label: string; sentence: string; };
+            };
+            ruleHint: string;
+        };
         list: {
             actions: {
                 approve: string;
@@ -607,7 +795,6 @@ export interface CustomerDataServiceNS {
                 attributeMatch: string;
                 candidateProfile: string;
                 profile: string;
-                profileMatch: string;
             };
             evidenceMissing: string;
             noBreakdown: string;
@@ -658,12 +845,15 @@ export interface CustomerDataServiceNS {
         fields: {
             autoMerge: {
                 above: string;
-                hint: string;
-                label: string;
+                aboveHint: string;
                 never: string;
                 neverHint: string;
+                threshold: string;
+                thresholdHint: string;
+                thresholdHintMax: string;
             };
             deterministicMatchDecisive: {
+                hint: string;
                 label: string;
                 offHint: string;
                 onHint: string;
@@ -673,12 +863,12 @@ export interface CustomerDataServiceNS {
                 label: string;
             };
         };
-        heading: string;
-        page: {
-            backButton: string;
-            description: string;
-            title: string;
+        groups: {
+            automatic: string;
+            outcome: string;
+            review: string;
         };
+        heading: string;
         notifications: {
             saveFailed: {
                 description: string;
@@ -689,6 +879,52 @@ export interface CustomerDataServiceNS {
                 message: string;
             };
         };
+        outcome: {
+            auto: string;
+            below: string;
+            between: string;
+            exactRule: string;
+            none: string;
+            review: string;
+            toMax: string;
+        };
+        page: {
+            backButton: string;
+            description: string;
+            title: string;
+        };
+    };
+    temporaryProfileRetention: {
+        description: string;
+        fields: {
+            intervalDays: {
+                hint: string;
+                label: string;
+                option: string;
+                optionOne: string;
+            };
+            retentionDays: {
+                hint: string;
+                label: string;
+                option: string;
+                optionOne: string;
+            };
+        };
+        heading: string;
+        inherited: string;
+    };
+    trustedApplications: {
+        console: string;
+        description: string;
+        errors: {
+            loadApplications: string;
+            resolveConsole: string;
+        };
+        field: {
+            noOptions: string;
+            placeholder: string;
+        };
+        heading: string;
     };
     unificationRules: {
         common: {
@@ -802,13 +1038,67 @@ export interface CustomerDataServiceNS {
                 title: string;
             };
         };
+        edit: {
+            dangerZone: {
+                delete: {
+                    actionTitle: string;
+                    header: string;
+                    subheader: string;
+                };
+            };
+            fields: {
+                attribute: {
+                    hint: string;
+                    label: string;
+                };
+                isActive: {
+                    hint: string;
+                    label: string;
+                };
+                priority: {
+                    hint: string;
+                    label: string;
+                };
+                ruleName: {
+                    hint: string;
+                    label: string;
+                };
+            };
+            notifications: {
+                fetchRule: {
+                    error: {
+                        description: string;
+                        message: string;
+                    };
+                };
+                updateRule: {
+                    error: {
+                        description: string;
+                        message: string;
+                    };
+                    success: {
+                        description: string;
+                        message: string;
+                    };
+                };
+            };
+            page: {
+                backButton: string;
+                pageTitle: string;
+            };
+            tabs: {
+                general: string;
+            };
+        };
         list: {
             actions: {
                 delete: string;
                 disable: string;
+                edit: string;
                 enable: string;
                 moveDown: string;
                 moveUp: string;
+                view: string;
             };
             buttons: {
                 add: string;
@@ -904,4 +1194,6 @@ export interface CustomerDataServiceNS {
             };
         };
     };
+
+    unknownApplication: string;
 };

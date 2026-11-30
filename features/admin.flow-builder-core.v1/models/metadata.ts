@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2025-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -17,6 +17,7 @@
  */
 
 import { FlowTypes } from "@wso2is/admin.flows.v1/models/flows";
+import { RuleFieldDefinitionInterface } from "./rule-expression";
 
 /**
  * Interface for common metadata.
@@ -150,6 +151,24 @@ export interface ExtensionExecutorInterface {
      * Name of the authenticator backing this executor.
      */
     associatedAuthenticator?: string;
+    /**
+     * Phases of the executor. A step runs the one set in `action.executor.meta.phase`.
+     */
+    phases?: ExecutorPhaseInterface[];
+}
+
+/**
+ * Interface for a phase of an executor.
+ */
+export interface ExecutorPhaseInterface {
+    /**
+     * Name of the phase.
+     */
+    name: string;
+    /**
+     * Short description of the phase.
+     */
+    description?: string;
 }
 
 /**
@@ -168,4 +187,34 @@ export interface FlowExtensionConnectionInterface {
      * Optional icon URL for the connection.
      */
     iconUrl?: string;
+}
+
+/**
+ * Limits on decision steps and their conditions, read from the console's deployment configuration. They mirror the
+ * server's own configuration, which validates them when a flow is saved.
+ */
+export interface RuleLimitsInterface {
+    /**
+     * Maximum number of decision steps in a flow.
+     */
+    maxDecisionNodes: number;
+    /**
+     * Maximum number of condition groups in a branch condition, combined with OR.
+     */
+    maxRulesCombinedWithOr: number;
+    /**
+     * Maximum number of conditions in one group, combined with AND.
+     */
+    maxExpressionsCombinedWithAnd: number;
+}
+
+/**
+ * Metadata for the conditions of decision steps in a flow.
+ */
+export interface RuleMetadataInterface {
+    /**
+     * The fields a condition can be written against, with the operators each one accepts and how its value is
+     * entered.
+     */
+    ruleMetaData: RuleFieldDefinitionInterface[];
 }

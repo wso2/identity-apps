@@ -1,5 +1,20 @@
 # @wso2is/admin.onboarding.v1
 
+## 1.0.98
+
+### Patch Changes
+
+- Updated dependencies [[`e49fb0139b22e75eb25bef49749386597ec719e3`](https://github.com/wso2/identity-apps/commit/e49fb0139b22e75eb25bef49749386597ec719e3)]:
+  - @wso2is/admin.analytics.v1@0.0.17
+  - @wso2is/admin.core.v1@2.63.3
+
+## 1.0.97
+
+### Patch Changes
+
+- Updated dependencies [[`a87688d032257ac580d4bd042335e3c92bf250e7`](https://github.com/wso2/identity-apps/commit/a87688d032257ac580d4bd042335e3c92bf250e7)]:
+  - @wso2is/admin.analytics.v1@0.0.16
+
 ## 1.0.96
 
 ### Patch Changes

@@ -1,5 +1,93 @@
 # @wso2is/myaccount
 
+## 4.6.3
+
+### Patch Changes
+
+- [#10968](https://github.com/wso2/identity-apps/pull/10968) [`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Improve the login page background image: validate the image URL, cover the viewport on long pages, and apply the background styles only when an image is set
+
+- Updated dependencies [[`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548)]:
+  - @wso2is/common.branding.v1@2.31.1
+
+## 4.6.2
+
+### Patch Changes
+
+- [#10933](https://github.com/wso2/identity-apps/pull/10933) [`a3175ece261531487da7e0c0972396b914e44037`](https://github.com/wso2/identity-apps/commit/a3175ece261531487da7e0c0972396b914e44037) Thanks [@JayaShakthi97](https://github.com/JayaShakthi97)! - Add the `[myaccount.personal_info] hidden_attributes` config to hide attributes from the My Account profile, such as Enterprise attributes in migrated environments that duplicate a core attribute
+
+## 4.6.1
+
+### Patch Changes
+
+- [#10941](https://github.com/wso2/identity-apps/pull/10941) [`b86c49e061f718e50e84136d6a29baa1efeba9bc`](https://github.com/wso2/identity-apps/commit/b86c49e061f718e50e84136d6a29baa1efeba9bc) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Remove the user store domain from generated device names in the device lists
+
+## 4.6.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/i18n@2.63.0
+
+## 4.5.3
+
+### Patch Changes
+
+- [#10905](https://github.com/wso2/identity-apps/pull/10905) [`602315c0ab1226fc707b37ed1794e949e96a3e90`](https://github.com/wso2/identity-apps/commit/602315c0ab1226fc707b37ed1794e949e96a3e90) Thanks [@JayaShakthi97](https://github.com/JayaShakthi97)! - Upgrade axios to 1.20.0 and the Asgardeo SDKs to @asgardeo/auth-react 5.6.3 and @asgardeo/auth-spa 3.5.3
+
+## 4.5.2
+
+### Patch Changes
+
+- [#10889](https://github.com/wso2/identity-apps/pull/10889) [`f589a3cd0e785abe8de64d775f701cb436673257`](https://github.com/wso2/identity-apps/commit/f589a3cd0e785abe8de64d775f701cb436673257) Thanks [@hwupathum](https://github.com/hwupathum)! - Consolidate open dependabot npm dependency bumps:
+
+  - js-yaml 3.13.1 -> 3.15.0 (modules/core)
+  - axios 1.7.9 -> 1.18.0 (features/admin.copilot.v1)
+  - simple-git 1.129.0 -> 3.36.0 (root devDependency)
+  - storybook 9.1.9 -> 9.1.19 (root devDependency)
+  - @storybook/react-webpack5 9.1.9 -> 9.1.19 (root devDependency, kept in sync with `storybook`)
+  - fast-xml-parser 3.15.0 -> 5.7.0 (root devDependency)
+  - immutable 5.1.6 -> 5.1.9 (transitive, lockfile update)
+  - @babel/core 7.29.0 -> 7.29.7 (transitive, lockfile update; matches the version master already resolves)
+  - joi 17.13.3 -> 17.13.9 (transitive, lockfile update)
+  - dompurify 3.4.11 -> 3.4.17 (transitive, lockfile update)
+
+- Updated dependencies [[`f589a3cd0e785abe8de64d775f701cb436673257`](https://github.com/wso2/identity-apps/commit/f589a3cd0e785abe8de64d775f701cb436673257)]:
+  - @wso2is/core@2.13.8
+  - @wso2is/validation@2.4.5
+
+## 4.5.1
+
+### Patch Changes
+
+- [#10856](https://github.com/wso2/identity-apps/pull/10856) [`e8c0896f2a39a7fa287cc01f549c6471607162f8`](https://github.com/wso2/identity-apps/commit/e8c0896f2a39a7fa287cc01f549c6471607162f8) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Show the devices that shared users inherit from their resident organization as read only
+
+- Updated dependencies [[`e8c0896f2a39a7fa287cc01f549c6471607162f8`](https://github.com/wso2/identity-apps/commit/e8c0896f2a39a7fa287cc01f549c6471607162f8)]:
+  - @wso2is/i18n@2.58.4
+
+## 4.5.0
+
+### Minor Changes
+
+- [#10840](https://github.com/wso2/identity-apps/pull/10840) [`9396352cb4a9f5215f298b035074d433ecfa12f5`](https://github.com/wso2/identity-apps/commit/9396352cb4a9f5215f298b035074d433ecfa12f5) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self-service device management to My Account
+
+### Patch Changes
+
+- Updated dependencies [[`9396352cb4a9f5215f298b035074d433ecfa12f5`](https://github.com/wso2/identity-apps/commit/9396352cb4a9f5215f298b035074d433ecfa12f5)]:
+  - @wso2is/i18n@2.56.0
+
+## 4.4.4
+
+### Patch Changes
+
+- [#10809](https://github.com/wso2/identity-apps/pull/10809) [`4250b3c9a0ab341411f1e6217964dc3479299d0b`](https://github.com/wso2/identity-apps/commit/4250b3c9a0ab341411f1e6217964dc3479299d0b) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Add the Incode connection logo and flow builder icon
+
+- Updated dependencies [[`4250b3c9a0ab341411f1e6217964dc3479299d0b`](https://github.com/wso2/identity-apps/commit/4250b3c9a0ab341411f1e6217964dc3479299d0b)]:
+  - @wso2is/theme@2.11.3
+
 ## 4.4.3
 
 ### Patch Changes

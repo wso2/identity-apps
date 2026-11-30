@@ -1,5 +1,29 @@
 # @wso2is/theme
 
+## 2.11.5
+
+### Patch Changes
+
+- [#10903](https://github.com/wso2/identity-apps/pull/10903) [`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add Authsignal local authenticator tile to the connections page and its icon to the login page
+
+## 2.11.4
+
+### Patch Changes
+
+- [#10897](https://github.com/wso2/identity-apps/pull/10897) [`0be42c3f32828bf0768e32b4e01774f5ded16772`](https://github.com/wso2/identity-apps/commit/0be42c3f32828bf0768e32b4e01774f5ded16772) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Fix the organization handle input loading spinner and validation icon states.
+
+## 2.11.3
+
+### Patch Changes
+
+- [#10809](https://github.com/wso2/identity-apps/pull/10809) [`4250b3c9a0ab341411f1e6217964dc3479299d0b`](https://github.com/wso2/identity-apps/commit/4250b3c9a0ab341411f1e6217964dc3479299d0b) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Add the Incode connection logo and flow builder icon
+
+## 2.11.2
+
+### Patch Changes
+
+- [#10802](https://github.com/wso2/identity-apps/pull/10802) [`9e0935e4d069d8eeb9a34e3a02f82d97060e05da`](https://github.com/wso2/identity-apps/commit/9e0935e4d069d8eeb9a34e3a02f82d97060e05da) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Align organization handle validation rules with password validation styling in self-registration, including muted text, grey indicators, consistent spacing, and aligned wrapped text.
+
 ## 2.11.1
 
 ### Patch Changes

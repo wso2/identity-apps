@@ -1,5 +1,273 @@
 # @wso2is/i18n
 
+## 2.63.8
+
+### Patch Changes
+
+- [#11002](https://github.com/wso2/identity-apps/pull/11002) [`59a68cb4a980a9cc144d727a256e97abd62664f7`](https://github.com/wso2/identity-apps/commit/59a68cb4a980a9cc144d727a256e97abd62664f7) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Rename Customer Data Service (CDS) to Customer Data Directory (CDD) in the Console texts
+
+## 2.63.7
+
+### Patch Changes
+
+- [#10782](https://github.com/wso2/identity-apps/pull/10782) [`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Allow organizations to create application roles and use their organization roles for shared applications when the owner enables organization custom roles.
+
+## 2.63.6
+
+### Patch Changes
+
+- [#10961](https://github.com/wso2/identity-apps/pull/10961) [`b78983d1bc38f56b7cdfb2911f468d1b7a15f053`](https://github.com/wso2/identity-apps/commit/b78983d1bc38f56b7cdfb2911f468d1b7a15f053) Thanks [@roshanemoraes](https://github.com/roshanemoraes)! - Let an organization set how long temporary customer profiles are kept and how often they are cleaned up
+
+## 2.63.5
+
+### Patch Changes
+
+- [#10950](https://github.com/wso2/identity-apps/pull/10950) [`c5ae76c16c37a7769397ae075bb92141714c4042`](https://github.com/wso2/identity-apps/commit/c5ae76c16c37a7769397ae075bb92141714c4042) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Improve the spacing of the Authsignal connection settings form and label the regions by their data center location
+
+## 2.63.4
+
+### Patch Changes
+
+- [#10949](https://github.com/wso2/identity-apps/pull/10949) [`b0382d941b22097e3bf5d8b2ba02a9818610fc94`](https://github.com/wso2/identity-apps/commit/b0382d941b22097e3bf5d8b2ba02a9818610fc94) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Make the unification rule name read-only after the rule is created
+
+## 2.63.3
+
+### Patch Changes
+
+- [#10924](https://github.com/wso2/identity-apps/pull/10924) [`be2990b47efc5eaa5968b7140e31ef3867e3cfc6`](https://github.com/wso2/identity-apps/commit/be2990b47efc5eaa5968b7140e31ef3867e3cfc6) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Show the profile update and device registration flow type names in the flow extension access configuration
+
+## 2.63.2
+
+### Patch Changes
+
+- [#10942](https://github.com/wso2/identity-apps/pull/10942) [`08bb30e3e35955629b420cb9bb77f34ffc9665ec`](https://github.com/wso2/identity-apps/commit/08bb30e3e35955629b420cb9bb77f34ffc9665ec) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Add the applications allowed all customer data on a profile, including that of every app, to the Customer Data settings page
+
+## 2.63.1
+
+### Patch Changes
+
+- [#10926](https://github.com/wso2/identity-apps/pull/10926) [`9c9ca42e64d953c78eef13cb70f090fc974a60b8`](https://github.com/wso2/identity-apps/commit/9c9ca42e64d953c78eef13cb70f090fc974a60b8) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Let an organization share a complex profile attribute with its sub-attributes from the Customer Data profile attributes page
+
+## 2.63.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+## 2.62.1
+
+### Patch Changes
+
+- [#10903](https://github.com/wso2/identity-apps/pull/10903) [`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add Authsignal local authenticator tile to the connections page and its icon to the login page
+
+## 2.62.0
+
+### Minor Changes
+
+- [#10921](https://github.com/wso2/identity-apps/pull/10921) [`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add the profile update screen to text branding
+
+## 2.61.0
+
+### Minor Changes
+
+- [#10780](https://github.com/wso2/identity-apps/pull/10780) [`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add profile update flow to the Console
+
+## 2.60.4
+
+### Patch Changes
+
+- [#10927](https://github.com/wso2/identity-apps/pull/10927) [`fa763758d748222b476a113896c252a7a47bea6c`](https://github.com/wso2/identity-apps/commit/fa763758d748222b476a113896c252a7a47bea6c) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Let administrators activate and deactivate the devices of a user from the user's devices tab
+
+## 2.60.3
+
+### Patch Changes
+
+- [#10920](https://github.com/wso2/identity-apps/pull/10920) [`4e32db1f171e6b7b51223001af46079515e70b0d`](https://github.com/wso2/identity-apps/commit/4e32db1f171e6b7b51223001af46079515e70b0d) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Add the browser origins of its own apps that an organization allows to call Customer Data Service to the Customer Data settings page
+
+## 2.60.2
+
+### Patch Changes
+
+- [#10880](https://github.com/wso2/identity-apps/pull/10880) [`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Let flow extensions read a flow's runtime values and request headers, and write runtime values, configured per flow type in the access configuration and from the flow extension step of the flow builder
+
+* [#10880](https://github.com/wso2/identity-apps/pull/10880) [`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Let flow extensions read the organization a registration flow onboards, in the access configuration and from the flow extension step of the flow builder
+
+## 2.60.1
+
+### Patch Changes
+
+- [#10907](https://github.com/wso2/identity-apps/pull/10907) [`ffecc5aeebd6eea61768b1afc6d00862664aa348`](https://github.com/wso2/identity-apps/commit/ffecc5aeebd6eea61768b1afc6d00862664aa348) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Translate the time units in the user verification and flow handoff properties
+
+## 2.60.0
+
+### Minor Changes
+
+- [#10898](https://github.com/wso2/identity-apps/pull/10898) [`89d2dc5c4f601e2bea343ff4c598ccf39061d97e`](https://github.com/wso2/identity-apps/commit/89d2dc5c4f601e2bea343ff4c598ccf39061d97e) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add user verification, flow handoff and user resolve factor validation to the flow builder core
+
+## 2.59.2
+
+### Patch Changes
+
+- [#10787](https://github.com/wso2/identity-apps/pull/10787) [`6f9d70514f7abb0bc92e0a31e02e6725927e5fff`](https://github.com/wso2/identity-apps/commit/6f9d70514f7abb0bc92e0a31e02e6725927e5fff) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add a properties panel to configure the Authsignal action code of an Authsignal executor step, shown only when the Authsignal connector is deployed
+
+## 2.59.1
+
+### Patch Changes
+
+- [#10892](https://github.com/wso2/identity-apps/pull/10892) [`3ca0ac651457638688765335fc8d42cb65a0ec13`](https://github.com/wso2/identity-apps/commit/3ca0ac651457638688765335fc8d42cb65a0ec13) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Stop showing the owner organization of shared and inherited Customer Data Service items
+
+## 2.59.0
+
+### Minor Changes
+
+- [#10890](https://github.com/wso2/identity-apps/pull/10890) [`575de49e6d88789969d548c53cd8683d7186c749`](https://github.com/wso2/identity-apps/commit/575de49e6d88789969d548c53cd8683d7186c749) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Register another device by scanning a QR code and entering the pairing code shown on it. Add a QR code component, per-phase component rules and device registration widgets and templates to the flow builders.
+
+## 2.58.4
+
+### Patch Changes
+
+- [#10856](https://github.com/wso2/identity-apps/pull/10856) [`e8c0896f2a39a7fa287cc01f549c6471607162f8`](https://github.com/wso2/identity-apps/commit/e8c0896f2a39a7fa287cc01f549c6471607162f8) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Show the devices that shared users inherit from their resident organization as read only
+
+## 2.58.3
+
+### Patch Changes
+
+- [#10854](https://github.com/wso2/identity-apps/pull/10854) [`fd5b880c14df007f45fdeb73765348c437326049`](https://github.com/wso2/identity-apps/commit/fd5b880c14df007f45fdeb73765348c437326049) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Hide device policy management in sub-organizations and show the device registration step's policy as read-only there.
+
+## 2.58.2
+
+### Patch Changes
+
+- [#10872](https://github.com/wso2/identity-apps/pull/10872) [`29083b8a4d09422b98a6386f313d25657a36d497`](https://github.com/wso2/identity-apps/commit/29083b8a4d09422b98a6386f313d25657a36d497) Thanks [@ThaminduR](https://github.com/ThaminduR)! - Fix the flow builder getting stuck on "Flow generation complete!" when a flow is generated with AI a second time without reloading the page
+
+  Show "Generating your flow..." while the flow builder generates a flow with AI, and "Applying final touches..." once the generation has run for a while
+
+## 2.58.1
+
+### Patch Changes
+
+- [#10873](https://github.com/wso2/identity-apps/pull/10873) [`c8c4f42918582f5bd0768e0038f7f70639936131`](https://github.com/wso2/identity-apps/commit/c8c4f42918582f5bd0768e0038f7f70639936131) Thanks [@DonOmalVindula](https://github.com/DonOmalVindula)! - Page the user group assignment dialog and the Groups list of LDAP and Active Directory user stores by probing for a following page instead of trusting the capped total, and keep the Groups list on its page when the page size or user store changes
+
+## 2.58.0
+
+### Minor Changes
+
+- [#10864](https://github.com/wso2/identity-apps/pull/10864) [`6d181479625ddee1f44af662368a3f17e6694926`](https://github.com/wso2/identity-apps/commit/6d181479625ddee1f44af662368a3f17e6694926) Thanks [@shashimalcse](https://github.com/shashimalcse)! - Let admins enable Client ID Metadata Documents (CIMD) for the organization from the Application Settings page. The page now shows the Dynamic Client Registration and Client ID Metadata Documents settings as separate sections, saved with one Update button.
+
+## 2.57.1
+
+### Patch Changes
+
+- [#10858](https://github.com/wso2/identity-apps/pull/10858) [`0421a0db2edb71f2f0e7849325cafb9e1adce0bc`](https://github.com/wso2/identity-apps/commit/0421a0db2edb71f2f0e7849325cafb9e1adce0bc) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Explain the resident application association when a connection cannot be deleted
+
+## 2.57.0
+
+### Minor Changes
+
+- [#10846](https://github.com/wso2/identity-apps/pull/10846) [`924b8d07a30af4a204b7b9c0cbeb7bc6fb8348bf`](https://github.com/wso2/identity-apps/commit/924b8d07a30af4a204b7b9c0cbeb7bc6fb8348bf) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Explain why a profile pair is in the review queue, rule by rule, from the explanation the Customer Data Service records with each review task
+
+## 2.56.1
+
+### Patch Changes
+
+- [#10751](https://github.com/wso2/identity-apps/pull/10751) [`3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07`](https://github.com/wso2/identity-apps/commit/3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add organization management support to the Customer Data Service pages: an Organization Settings page with the organization sync and the organization access, share settings for profile attributes and unification rules, shared and inherited attributes and rules, and the Customer Data pages in child organizations
+
+## 2.56.0
+
+### Minor Changes
+
+- [#10840](https://github.com/wso2/identity-apps/pull/10840) [`9396352cb4a9f5215f298b035074d433ecfa12f5`](https://github.com/wso2/identity-apps/commit/9396352cb4a9f5215f298b035074d433ecfa12f5) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self-service device management to My Account
+
+## 2.55.1
+
+### Patch Changes
+
+- [#10838](https://github.com/wso2/identity-apps/pull/10838) [`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add flow variables for headers and runtime values, with an A/B testing key in the accounts portal
+
+## 2.55.0
+
+### Minor Changes
+
+- [#10826](https://github.com/wso2/identity-apps/pull/10826) [`32cefa73156035e070ea46c0318578d83544f4c6`](https://github.com/wso2/identity-apps/commit/32cefa73156035e070ea46c0318578d83544f4c6) Thanks [@shashimalcse](https://github.com/shashimalcse)! - Let admins register known MCP clients, such as Claude and Visual Studio Code, from the MCP Client template in one click. IS retrieves and checks each client's Client ID Metadata Document (CIMD), and the application is created from the values in that document. The list of known clients comes from the deployment config (`extensions.mcpKnownClients`). Any other client can be added from its metadata document URL, after the admin reviews what the document declares.
+
+## 2.54.0
+
+### Minor Changes
+
+- [#10835](https://github.com/wso2/identity-apps/pull/10835) [`eeacfebf1353235777742e170ea2f21b8e7e7471`](https://github.com/wso2/identity-apps/commit/eeacfebf1353235777742e170ea2f21b8e7e7471) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add device policy selection, authentication validation and a starter template for the device registration step in the registration flow builders
+
+## 2.53.0
+
+### Minor Changes
+
+- [#10831](https://github.com/wso2/identity-apps/pull/10831) [`d65b384d67c8cde92c5a28396b03c4a0bccc746e`](https://github.com/wso2/identity-apps/commit/d65b384d67c8cde92c5a28396b03c4a0bccc746e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add a devices tab to the user edit page in the console
+
+## 2.52.2
+
+### Patch Changes
+
+- [#10801](https://github.com/wso2/identity-apps/pull/10801) [`eab69a3987d89016248fab31b7df480ff6b5970b`](https://github.com/wso2/identity-apps/commit/eab69a3987d89016248fab31b7df480ff6b5970b) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Improve the self-registration flow completion properties layout and wording with grouped account and organization settings, user placement radio options, and a locked default role chip.
+
+## 2.52.1
+
+### Patch Changes
+
+- [#10828](https://github.com/wso2/identity-apps/pull/10828) [`d1055546586111ca48b8a44d3860b9d7feff955a`](https://github.com/wso2/identity-apps/commit/d1055546586111ca48b8a44d3860b9d7feff955a) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Rework the Customer Data profile unification settings into automatic unification, administrator review and match handling sections, show the exact-rule auto-unification setting, and default the automatic unification threshold to 1
+
+## 2.52.0
+
+### Minor Changes
+
+- [#10825](https://github.com/wso2/identity-apps/pull/10825) [`4329239b404cb7eafe34a2bd8e0f9045bb890250`](https://github.com/wso2/identity-apps/commit/4329239b404cb7eafe34a2bd8e0f9045bb890250) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add create and edit wizards for device assurance policies in the console
+
+## 2.51.0
+
+### Minor Changes
+
+- [#10814](https://github.com/wso2/identity-apps/pull/10814) [`f469c62110b3dc6ec52dcdf911ef0fbddda45443`](https://github.com/wso2/identity-apps/commit/f469c62110b3dc6ec52dcdf911ef0fbddda45443) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add device assurance policy list and view pages to the console
+
+## 2.50.1
+
+### Patch Changes
+
+- [#10779](https://github.com/wso2/identity-apps/pull/10779) [`8c82133e03c71712d82f5bf7e30490009834f5bb`](https://github.com/wso2/identity-apps/commit/8c82133e03c71712d82f5bf7e30490009834f5bb) Thanks [@AfraHussaindeen](https://github.com/AfraHussaindeen)! - Show the ELK Analytics configuration for the Rule-Based adaptive authentication template
+
+## 2.50.0
+
+### Minor Changes
+
+- [#10795](https://github.com/wso2/identity-apps/pull/10795) [`b922925433ac6a902c49f6aa65f32622ae9d8622`](https://github.com/wso2/identity-apps/commit/b922925433ac6a902c49f6aa65f32622ae9d8622) Thanks [@shashimalcse](https://github.com/shashimalcse)! - Show changes proposed by the Ask AI copilot as confirm cards. Nothing is changed until the user confirms; the card then shows whether the action was executed and links to the created resource.
+
+## 2.49.4
+
+### Patch Changes
+
+- [#10784](https://github.com/wso2/identity-apps/pull/10784) [`82708b9dd3a1b64b899c0149b8f7d08b248bd62f`](https://github.com/wso2/identity-apps/commit/82708b9dd3a1b64b899c0149b8f7d08b248bd62f) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add decision steps to the flow builder, which route a flow to one of its branches by rules on the flow's data
+
+## 2.49.3
+
+### Patch Changes
+
+- [#10752](https://github.com/wso2/identity-apps/pull/10752) [`e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f`](https://github.com/wso2/identity-apps/commit/e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f) Thanks [@ShanChathusanda93](https://github.com/ShanChathusanda93)! - Add per-channel child organization subscription policy to webhooks, behind the `webhooks.childOrgSubscription` feature flag.
+
+## 2.49.2
+
+### Patch Changes
+
+- [#10783](https://github.com/wso2/identity-apps/pull/10783) [`f474346a773b8dfe06d2bc8599c39f764f04d7b1`](https://github.com/wso2/identity-apps/commit/f474346a773b8dfe06d2bc8599c39f764f04d7b1) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Support value-less and list operators, field keys and comparison with another field in the rule condition editor
+
+## 2.49.1
+
+### Patch Changes
+
+- [#10791](https://github.com/wso2/identity-apps/pull/10791) [`fe6151ffdc8ab350d6e4d63cde0b4d9ccf9398d9`](https://github.com/wso2/identity-apps/commit/fe6151ffdc8ab350d6e4d63cde0b4d9ccf9398d9) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Show only roles shared with new organizations in the role picker and warn when previously selected roles are no longer shared.
+
+## 2.49.0
+
+### Minor Changes
+
+- [#10746](https://github.com/wso2/identity-apps/pull/10746) [`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Add organization onboarding fields, provisioning settings, role selection, and organization attribute selection in flow-extension access configuration.
+
 ## 2.48.3
 
 ### Patch Changes

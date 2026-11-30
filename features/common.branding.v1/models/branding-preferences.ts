@@ -388,11 +388,21 @@ interface BrandingPreferencePageInterface {
     /**
      * Page Background.
      */
-    background: BackgroundStyleAttributesInterface;
+    background: BrandingPreferencePageBackgroundInterface;
     /**
      * Page Body Font.
      */
     font: FontStyleAttributesInterface;
+}
+
+/**
+ * Interface for the login page background preferences.
+ */
+interface BrandingPreferencePageBackgroundInterface extends BackgroundStyleAttributesInterface {
+    /**
+     * URL of the image displayed as the login page background.
+     */
+    backgroundImageURL?: string;
 }
 
 /**
@@ -612,7 +622,8 @@ export enum PreviewScreenType {
     USERNAME_RECOVERY_CLAIM = "username-recovery-claim",
     USERNAME_RECOVERY_CHANNEL_SELECTION = "username-recovery-channel-selection",
     USERNAME_RECOVERY_SUCCESS = "username-recovery-success",
-    CONSENT = "consent"
+    CONSENT = "consent",
+    PROFILE_UPDATE = "profile-update"
 }
 
 /**

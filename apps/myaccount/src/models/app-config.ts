@@ -43,7 +43,7 @@ export interface FeatureConfigInterface {
     /**
      * Personal info feature.
      */
-    personalInfo?: FeatureAccessConfigInterface;
+    personalInfo?: PersonalInfoFeatureConfigInterface;
     /**
      * Application management feature.
      */
@@ -63,6 +63,26 @@ export interface FeatureConfigInterface {
 }
 
 /**
+ * Personal info feature configuration.
+ */
+interface PersonalInfoFeatureConfigInterface extends FeatureAccessConfigInterface {
+    /**
+     * Personal info feature properties.
+     */
+    properties?: PersonalInfoFeaturePropertiesInterface;
+}
+
+/**
+ * Personal info feature properties.
+ */
+interface PersonalInfoFeaturePropertiesInterface {
+    /**
+     * SCIM attribute URIs to hide from the user profile.
+     */
+    hiddenAttributes?: string[];
+}
+
+/**
  * Service resource endpoints config.
  */
 export interface ServiceResourceEndpointsInterface {
@@ -74,11 +94,13 @@ export interface ServiceResourceEndpointsInterface {
     brandingPreference: string;
     challenges: string;
     challengeAnswers: string;
+    devices: string;
     federatedAssociations: string;
     fidoEnd: string;
     fidoMetaData: string;
     fidoStart: string;
     fidoStartUsernameless: string;
+    flowExecute: string;
     isReadOnlyUser: string;
     issuer: string;
     jwks: string;

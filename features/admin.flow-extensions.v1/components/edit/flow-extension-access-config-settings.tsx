@@ -211,7 +211,7 @@ const FlowExtensionAccessConfigSettings: FunctionComponent<FlowExtensionAccessCo
                 ) }
                 <FlowContextTree
                     key={ resetKey }
-                    contextTree={ contextTreeData.context }
+                    contextTree={ contextTreeData.context ?? [] }
                     onChange={ handleAccessConfigChange }
                     initialAccessConfig={ initialAccessConfig }
                     readOnly={ isReadOnly }

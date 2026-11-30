@@ -51,6 +51,7 @@ export interface AuthenticationProviderNS {
             message: string;
             content: string;
             assertionHint: string;
+            residentApplication: string;
         };
         deleteIDPWithSharedOrganizations: {
             header: string;
@@ -258,6 +259,15 @@ export interface AuthenticationProviderNS {
                     validations: {
                         required: string;
                     };
+                };
+            };
+            authsignal: {
+                regions: {
+                    au: string;
+                    ca: string;
+                    eu: string;
+                    uk: string;
+                    us: string;
                 };
             };
             dynamicOptions: {

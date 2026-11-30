@@ -253,7 +253,10 @@ export const BrandingPreferencePreview: FunctionComponent<BrandingPreferencePrev
             const view: string = Mustache.render(htmlContent, context);
 
             const mergedCSSContent: string =
-                BrandingPreferenceMeta.getThemeSkeleton(brandingPreference.theme)
+                BrandingPreferenceMeta.getThemeSkeleton(
+                    brandingPreference.theme,
+                    brandingPreference.layout?.activeLayout
+                )
                 + BrandingPreferenceMeta.getStylesToDisablePointerEvents()
                 + cssContent;
 
@@ -292,7 +295,8 @@ export const BrandingPreferencePreview: FunctionComponent<BrandingPreferencePrev
         PreviewScreenType.PUSH_AUTH,
         PreviewScreenType.USERNAME_RECOVERY_CLAIM,
         PreviewScreenType.USERNAME_RECOVERY_CHANNEL_SELECTION,
-        PreviewScreenType.USERNAME_RECOVERY_SUCCESS
+        PreviewScreenType.USERNAME_RECOVERY_SUCCESS,
+        PreviewScreenType.PROFILE_UPDATE
     ];
 
     const resolvePreviewScreen = (): ReactElement => {
@@ -340,7 +344,10 @@ export const BrandingPreferencePreview: FunctionComponent<BrandingPreferencePrev
             }
 
             return `${
-                BrandingPreferenceMeta.getThemeSkeleton(brandingPreference.theme)
+                BrandingPreferenceMeta.getThemeSkeleton(
+                    brandingPreference.theme,
+                    brandingPreference.layout?.activeLayout
+                )
             }\n${previewScreenSkeletonStyles}}`;
         }
 

@@ -72,6 +72,33 @@ export interface CDSConfig {
      * rules are unaffected either way.
      */
     deterministic_match_decisive?: boolean;
+
+    /**
+     * Browser origins of the organization's own apps, allowed to call CDS in addition to the
+     * origins the server allows for every organization, such as the Console. A child
+     * organization reports the origins of its root organization, which are the ones that apply.
+     */
+    cors_allowed_origins?: string[];
+
+    /**
+     * Days a temporary profile may go without an update before it is deleted, together with its
+     * cookies. The server reports the days that apply: the organization's own setting, or its
+     * default when none is set. A child organization reports the days of its root organization.
+     */
+    temporary_profile_retention_days?: number;
+
+    /**
+     * Days between two cleanups of the organization's temporary profiles. Reported the way the
+     * retention is: the organization's own setting, or the default when none is set.
+     */
+    temporary_profile_cleanup_interval_days?: number;
+}
+
+/**
+ * CDS status of the organization in the Identity Server configuration API.
+ */
+export interface CDSServerConfigInterface {
+    enabled: boolean;
 }
 
 /**
@@ -92,13 +119,30 @@ export interface CDSConfigUpdateRequest {
     auto_merge_threshold?: number;
     manual_review_threshold?: number;
     deterministic_match_decisive?: boolean;
+    cors_allowed_origins?: string[];
+    temporary_profile_retention_days?: number;
+    temporary_profile_cleanup_interval_days?: number;
+}
+
+/**
+ * What a section of the settings page reports, so that the page saves every section with one update.
+ */
+export interface CDSSettingsSectionStateInterface {
+    /**
+     * The fields of the section as they stand.
+     */
+    payload: CDSConfigUpdateRequest;
+    isDirty: boolean;
+    hasError: boolean;
 }
 
 /**
  * Defaults the server applies when an organisation has never set a value.
  *
  * Both toggles default on so that an organisation upgrading keeps the behaviour it had:
- * reading an absent setting as "off" would silently reroute merges it was relying on.
+ * reading an absent setting as "off" would silently reroute merges it was relying on. The
+ * automatic threshold defaults to 1, so only a perfect score — an exact match — is unified
+ * unattended and every tolerant match is reviewed until the organisation lowers it.
  */
 export const CDS_RESOLUTION_DEFAULTS: {
     autoMergeEnabled: boolean;
@@ -107,7 +151,7 @@ export const CDS_RESOLUTION_DEFAULTS: {
     deterministicMatchDecisive: boolean;
 } = {
     autoMergeEnabled: true,
-    autoMergeThreshold: 0.95,
+    autoMergeThreshold: 1,
     deterministicMatchDecisive: true,
     manualReviewThreshold: 0.75
 };
@@ -124,3 +168,15 @@ export const CDS_CONTRADICTION_THRESHOLD: number = 0.3;
  * be dropped instead of escalated.
  */
 export const CDS_SCORE_PENALTY_OFFSET: number = 0.01;
+
+/**
+ * What an organization can pick for the cleanup of temporary profiles: the retention in days and the
+ * days between two cleanups. The server accepts any whole number from 1, so a value that is stored
+ * and is not one of these is still shown.
+ */
+export const CDS_TEMPORARY_PROFILE_CLEANUP: Record<
+    "intervalDays" | "retentionDays", { default: number; options: number[] }
+> = {
+    intervalDays: { default: 30, options: [ 3, 7, 14, 30, 60, 90 ] },
+    retentionDays: { default: 90, options: [ 30, 60, 90, 180, 365 ] }
+};

@@ -1,5 +1,881 @@
 # @wso2is/console
 
+## 4.40.3
+
+### Patch Changes
+
+- [#10908](https://github.com/wso2/identity-apps/pull/10908) [`38de6b22af509df3467b658d77a856cffd724ebc`](https://github.com/wso2/identity-apps/commit/38de6b22af509df3467b658d77a856cffd724ebc) Thanks [@KD23243](https://github.com/KD23243)! - Fix the branding application dropdown showing applications of a previously visited organization.
+
+- Updated dependencies [[`38de6b22af509df3467b658d77a856cffd724ebc`](https://github.com/wso2/identity-apps/commit/38de6b22af509df3467b658d77a856cffd724ebc)]:
+  - @wso2is/admin.branding.v1@2.35.3
+
+## 4.40.2
+
+### Patch Changes
+
+- [#11013](https://github.com/wso2/identity-apps/pull/11013) [`6e6779238cf82d6235be7f81c3f516a4cb891ad5`](https://github.com/wso2/identity-apps/commit/6e6779238cf82d6235be7f81c3f516a4cb891ad5) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Show Customer Data Service as enabled in a child organization only when the organization access of the root organization includes it
+
+- Updated dependencies [[`6e6779238cf82d6235be7f81c3f516a4cb891ad5`](https://github.com/wso2/identity-apps/commit/6e6779238cf82d6235be7f81c3f516a4cb891ad5)]:
+  - @wso2is/admin.cds.v1@1.14.4
+  - @wso2is/admin.users.v1@2.39.22
+
+## 4.40.1
+
+### Patch Changes
+
+- [#11011](https://github.com/wso2/identity-apps/pull/11011) [`b5952d93f17113150efa8c839aa772153217bfa0`](https://github.com/wso2/identity-apps/commit/b5952d93f17113150efa8c839aa772153217bfa0) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Keep the customer profiles and profile schema of one organization out of another organization's Customer Data pages after switching organizations
+
+- Updated dependencies [[`b5952d93f17113150efa8c839aa772153217bfa0`](https://github.com/wso2/identity-apps/commit/b5952d93f17113150efa8c839aa772153217bfa0)]:
+  - @wso2is/admin.cds.v1@1.14.3
+  - @wso2is/admin.users.v1@2.39.21
+
+## 4.40.0
+
+### Minor Changes
+
+- [#11004](https://github.com/wso2/identity-apps/pull/11004) [`a18a0aa64ffe780f7b02a32953c030504616f8e6`](https://github.com/wso2/identity-apps/commit/a18a0aa64ffe780f7b02a32953c030504616f8e6) Thanks [@ThaminduR](https://github.com/ThaminduR)! - Add an OTP length field to the Admin Initiated Password Reset settings
+
+### Patch Changes
+
+- Updated dependencies [[`a18a0aa64ffe780f7b02a32953c030504616f8e6`](https://github.com/wso2/identity-apps/commit/a18a0aa64ffe780f7b02a32953c030504616f8e6)]:
+  - @wso2is/admin.server-configurations.v1@2.41.0
+
+## 4.39.7
+
+### Patch Changes
+
+- [#11002](https://github.com/wso2/identity-apps/pull/11002) [`59a68cb4a980a9cc144d727a256e97abd62664f7`](https://github.com/wso2/identity-apps/commit/59a68cb4a980a9cc144d727a256e97abd62664f7) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Rename Customer Data Service (CDS) to Customer Data Directory (CDD) in the Console texts
+
+- Updated dependencies [[`59a68cb4a980a9cc144d727a256e97abd62664f7`](https://github.com/wso2/identity-apps/commit/59a68cb4a980a9cc144d727a256e97abd62664f7)]:
+  - @wso2is/admin.home.v1@1.7.202
+  - @wso2is/i18n@2.63.8
+
+## 4.39.6
+
+### Patch Changes
+
+- [#10996](https://github.com/wso2/identity-apps/pull/10996) [`485be5a33a2759b5078f2365398cc48903c6a471`](https://github.com/wso2/identity-apps/commit/485be5a33a2759b5078f2365398cc48903c6a471) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Send the pages under /customer-data to the Customer Data page when the Customer Data Service is disabled for the organization, instead of showing an empty page or a page that cannot work
+
+- Updated dependencies [[`3ea9eddb45e90e749414d5dba12f85cd676c1ea3`](https://github.com/wso2/identity-apps/commit/3ea9eddb45e90e749414d5dba12f85cd676c1ea3)]:
+  - @wso2is/admin.core.v1@2.65.4
+
+## 4.39.5
+
+### Patch Changes
+
+- [#10988](https://github.com/wso2/identity-apps/pull/10988) [`6cff5aa34f50f47bfda7b5d7cc0f17de9e3a32d8`](https://github.com/wso2/identity-apps/commit/6cff5aa34f50f47bfda7b5d7cc0f17de9e3a32d8) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Allow feature flags for the Customer Data Service console feature to be set from deployment.toml, so that features such as fuzzy unification and review tasks can be enabled.
+
+## 4.39.4
+
+### Patch Changes
+
+- [#10782](https://github.com/wso2/identity-apps/pull/10782) [`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Allow organizations to create application roles and use their organization roles for shared applications when the owner enables organization custom roles.
+
+- Updated dependencies [[`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8)]:
+  - @wso2is/admin.applications.v1@2.46.3
+  - @wso2is/admin.core.v1@2.65.2
+  - @wso2is/admin.extensions.v1@2.44.4
+  - @wso2is/admin.roles.v2@2.27.389
+  - @wso2is/i18n@2.63.7
+
+## 4.39.3
+
+### Patch Changes
+
+- [#10972](https://github.com/wso2/identity-apps/pull/10972) [`96afa8b6950ee820f81093799333116427311ac9`](https://github.com/wso2/identity-apps/commit/96afa8b6950ee820f81093799333116427311ac9) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Keep the organization's custom text when reverting an application's branding to default
+
+- Updated dependencies [[`96afa8b6950ee820f81093799333116427311ac9`](https://github.com/wso2/identity-apps/commit/96afa8b6950ee820f81093799333116427311ac9)]:
+  - @wso2is/admin.branding.v1@2.35.2
+
+## 4.39.2
+
+### Patch Changes
+
+- [#10970](https://github.com/wso2/identity-apps/pull/10970) [`7521534df5f3cf6ed43db6f6101ad09fc9c11188`](https://github.com/wso2/identity-apps/commit/7521534df5f3cf6ed43db6f6101ad09fc9c11188) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Remove the "(optional)" suffix from the login page background image URL label
+
+## 4.39.1
+
+### Patch Changes
+
+- [#10968](https://github.com/wso2/identity-apps/pull/10968) [`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Improve the login page background image: validate the image URL, cover the viewport on long pages, and apply the background styles only when an image is set
+
+- Updated dependencies [[`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548)]:
+  - @wso2is/admin.branding.v1@2.35.1
+
+## 4.39.0
+
+### Minor Changes
+
+- [#10904](https://github.com/wso2/identity-apps/pull/10904) [`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add an option to get and set the CDS status with the Identity Server configuration API
+
+### Patch Changes
+
+- Updated dependencies [[`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b)]:
+  - @wso2is/admin.cds.v1@1.14.0
+  - @wso2is/admin.core.v1@2.65.1
+  - @wso2is/admin.home.v1@1.7.201
+  - @wso2is/admin.users.v1@2.39.18
+
+## 4.38.0
+
+### Minor Changes
+
+- [#10957](https://github.com/wso2/identity-apps/pull/10957) [`d8b50047ec71a0c4ae8969cb8c84e100206db208`](https://github.com/wso2/identity-apps/commit/d8b50047ec71a0c4ae8969cb8c84e100206db208) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add support for configuring a background image for the login pages through the branding theme
+
+### Patch Changes
+
+- Updated dependencies [[`d8b50047ec71a0c4ae8969cb8c84e100206db208`](https://github.com/wso2/identity-apps/commit/d8b50047ec71a0c4ae8969cb8c84e100206db208)]:
+  - @wso2is/admin.branding.v1@2.35.0
+
+## 4.37.11
+
+### Patch Changes
+
+- [#10961](https://github.com/wso2/identity-apps/pull/10961) [`b78983d1bc38f56b7cdfb2911f468d1b7a15f053`](https://github.com/wso2/identity-apps/commit/b78983d1bc38f56b7cdfb2911f468d1b7a15f053) Thanks [@roshanemoraes](https://github.com/roshanemoraes)! - Let an organization set how long temporary customer profiles are kept and how often they are cleaned up
+
+- Updated dependencies [[`b78983d1bc38f56b7cdfb2911f468d1b7a15f053`](https://github.com/wso2/identity-apps/commit/b78983d1bc38f56b7cdfb2911f468d1b7a15f053)]:
+  - @wso2is/admin.cds.v1@1.13.0
+  - @wso2is/i18n@2.63.6
+  - @wso2is/admin.users.v1@2.39.17
+
+## 4.37.10
+
+### Patch Changes
+
+- [#10956](https://github.com/wso2/identity-apps/pull/10956) [`288b56cec18807334df6d0f90708484b97b33e12`](https://github.com/wso2/identity-apps/commit/288b56cec18807334df6d0f90708484b97b33e12) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Use the server default target URL for the flow handoff step of the device registration flow
+
+- Updated dependencies [[`288b56cec18807334df6d0f90708484b97b33e12`](https://github.com/wso2/identity-apps/commit/288b56cec18807334df6d0f90708484b97b33e12)]:
+  - @wso2is/admin.device-registration-flow-builder.v1@1.0.2
+
+## 4.37.9
+
+### Patch Changes
+
+- [#10934](https://github.com/wso2/identity-apps/pull/10934) [`722de9ba153edefb78a0870789b413ac13ea5ec6`](https://github.com/wso2/identity-apps/commit/722de9ba153edefb78a0870789b413ac13ea5ec6) Thanks [@JayaShakthi97](https://github.com/JayaShakthi97)! - Keep every role of an application when a role is created from the application Roles tab, so updating the roles no longer deletes roles beyond the first page of the roles listing
+
+- Updated dependencies [[`722de9ba153edefb78a0870789b413ac13ea5ec6`](https://github.com/wso2/identity-apps/commit/722de9ba153edefb78a0870789b413ac13ea5ec6)]:
+  - @wso2is/admin.roles.v2@2.27.388
+
+## 4.37.8
+
+### Patch Changes
+
+- [#10950](https://github.com/wso2/identity-apps/pull/10950) [`c5ae76c16c37a7769397ae075bb92141714c4042`](https://github.com/wso2/identity-apps/commit/c5ae76c16c37a7769397ae075bb92141714c4042) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Improve the spacing of the Authsignal connection settings form and label the regions by their data center location
+
+- Updated dependencies [[`c5ae76c16c37a7769397ae075bb92141714c4042`](https://github.com/wso2/identity-apps/commit/c5ae76c16c37a7769397ae075bb92141714c4042)]:
+  - @wso2is/admin.connections.v1@2.44.1
+  - @wso2is/i18n@2.63.5
+
+## 4.37.7
+
+### Patch Changes
+
+- [#10951](https://github.com/wso2/identity-apps/pull/10951) [`701e71ac48b6908b4dcb0b80ed402ca5a879dc4b`](https://github.com/wso2/identity-apps/commit/701e71ac48b6908b4dcb0b80ed402ca5a879dc4b) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Show the allow My Account setting of the user verification step only in the device registration flow builder
+
+- Updated dependencies [[`701e71ac48b6908b4dcb0b80ed402ca5a879dc4b`](https://github.com/wso2/identity-apps/commit/701e71ac48b6908b4dcb0b80ed402ca5a879dc4b)]:
+  - @wso2is/admin.device-registration-flow-builder.v1@1.0.1
+
+## 4.37.6
+
+### Patch Changes
+
+- [#10941](https://github.com/wso2/identity-apps/pull/10941) [`b86c49e061f718e50e84136d6a29baa1efeba9bc`](https://github.com/wso2/identity-apps/commit/b86c49e061f718e50e84136d6a29baa1efeba9bc) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Remove the user store domain from generated device names in the device lists
+
+- Updated dependencies [[`b86c49e061f718e50e84136d6a29baa1efeba9bc`](https://github.com/wso2/identity-apps/commit/b86c49e061f718e50e84136d6a29baa1efeba9bc)]:
+  - @wso2is/admin.users.v1@2.39.15
+
+## 4.37.5
+
+### Patch Changes
+
+- [#10924](https://github.com/wso2/identity-apps/pull/10924) [`be2990b47efc5eaa5968b7140e31ef3867e3cfc6`](https://github.com/wso2/identity-apps/commit/be2990b47efc5eaa5968b7140e31ef3867e3cfc6) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Show the profile update and device registration flow type names in the flow extension access configuration
+
+- Updated dependencies [[`be2990b47efc5eaa5968b7140e31ef3867e3cfc6`](https://github.com/wso2/identity-apps/commit/be2990b47efc5eaa5968b7140e31ef3867e3cfc6)]:
+  - @wso2is/i18n@2.63.3
+
+## 4.37.4
+
+### Patch Changes
+
+- [#10944](https://github.com/wso2/identity-apps/pull/10944) [`713f1e8dc938dee5bdfc652ebf87b015da028a3d`](https://github.com/wso2/identity-apps/commit/713f1e8dc938dee5bdfc652ebf87b015da028a3d) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Use a black and white icon for the Incode Verification flow step
+
+## 4.37.3
+
+### Patch Changes
+
+- [#10942](https://github.com/wso2/identity-apps/pull/10942) [`08bb30e3e35955629b420cb9bb77f34ffc9665ec`](https://github.com/wso2/identity-apps/commit/08bb30e3e35955629b420cb9bb77f34ffc9665ec) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Add the applications allowed all customer data on a profile, including that of every app, to the Customer Data settings page
+
+- Updated dependencies [[`08bb30e3e35955629b420cb9bb77f34ffc9665ec`](https://github.com/wso2/identity-apps/commit/08bb30e3e35955629b420cb9bb77f34ffc9665ec)]:
+  - @wso2is/admin.cds.v1@1.12.0
+  - @wso2is/i18n@2.63.2
+  - @wso2is/admin.users.v1@2.39.14
+
+## 4.37.2
+
+### Patch Changes
+
+- [#10939](https://github.com/wso2/identity-apps/pull/10939) [`5f51f2e777f7e9e6657d27d97bc4301cc74dccf3`](https://github.com/wso2/identity-apps/commit/5f51f2e777f7e9e6657d27d97bc4301cc74dccf3) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Use the email as the username in the registration flow templates when the username must be an email
+
+- Updated dependencies [[`5f51f2e777f7e9e6657d27d97bc4301cc74dccf3`](https://github.com/wso2/identity-apps/commit/5f51f2e777f7e9e6657d27d97bc4301cc74dccf3)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.5
+
+## 4.37.1
+
+### Patch Changes
+
+- [#10926](https://github.com/wso2/identity-apps/pull/10926) [`9c9ca42e64d953c78eef13cb70f090fc974a60b8`](https://github.com/wso2/identity-apps/commit/9c9ca42e64d953c78eef13cb70f090fc974a60b8) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Let an organization share a complex profile attribute with its sub-attributes from the Customer Data profile attributes page
+
+- Updated dependencies [[`9c9ca42e64d953c78eef13cb70f090fc974a60b8`](https://github.com/wso2/identity-apps/commit/9c9ca42e64d953c78eef13cb70f090fc974a60b8)]:
+  - @wso2is/admin.cds.v1@1.11.0
+  - @wso2is/i18n@2.63.1
+  - @wso2is/admin.users.v1@2.39.13
+
+## 4.37.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/admin.device-registration-flow-builder.v1@1.0.0
+  - @wso2is/admin.flows.v1@1.3.0
+  - @wso2is/admin.email-management.v1@2.27.0
+  - @wso2is/admin.sms-templates.v1@1.2.0
+  - @wso2is/admin.core.v1@2.65.0
+  - @wso2is/i18n@2.63.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.4
+  - @wso2is/admin.branding.v1@2.34.1
+  - @wso2is/admin.flow-extensions.v1@0.2.3
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.6
+  - @wso2is/admin.profile-update-flow-builder.v1@1.0.1
+  - @wso2is/admin.registration-flow-builder.v1@0.16.4
+  - @wso2is/admin.users.v1@2.39.12
+
+## 4.36.0
+
+### Minor Changes
+
+- [#10903](https://github.com/wso2/identity-apps/pull/10903) [`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add Authsignal local authenticator tile to the connections page and its icon to the login page
+
+### Patch Changes
+
+- Updated dependencies [[`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e)]:
+  - @wso2is/admin.applications.v1@2.46.2
+  - @wso2is/admin.connections.v1@2.44.0
+  - @wso2is/i18n@2.62.1
+
+## 4.35.0
+
+### Minor Changes
+
+- [#10921](https://github.com/wso2/identity-apps/pull/10921) [`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add the profile update screen to text branding
+
+### Patch Changes
+
+- Updated dependencies [[`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe)]:
+  - @wso2is/admin.branding.v1@2.34.0
+  - @wso2is/i18n@2.62.0
+
+## 4.34.0
+
+### Minor Changes
+
+- [#10780](https://github.com/wso2/identity-apps/pull/10780) [`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add profile update flow to the Console
+
+### Patch Changes
+
+- Updated dependencies [[`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83)]:
+  - @wso2is/admin.profile-update-flow-builder.v1@1.0.0
+  - @wso2is/admin.email-management.v1@2.26.0
+  - @wso2is/admin.sms-templates.v1@1.1.0
+  - @wso2is/admin.flows.v1@1.2.0
+  - @wso2is/admin.branding.v1@2.33.0
+  - @wso2is/admin.core.v1@2.64.0
+  - @wso2is/i18n@2.61.0
+
+## 4.33.7
+
+### Patch Changes
+
+- [#10927](https://github.com/wso2/identity-apps/pull/10927) [`fa763758d748222b476a113896c252a7a47bea6c`](https://github.com/wso2/identity-apps/commit/fa763758d748222b476a113896c252a7a47bea6c) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Let administrators activate and deactivate the devices of a user from the user's devices tab
+
+- Updated dependencies [[`fa763758d748222b476a113896c252a7a47bea6c`](https://github.com/wso2/identity-apps/commit/fa763758d748222b476a113896c252a7a47bea6c)]:
+  - @wso2is/i18n@2.60.4
+
+## 4.33.6
+
+### Patch Changes
+
+- [#10920](https://github.com/wso2/identity-apps/pull/10920) [`4e32db1f171e6b7b51223001af46079515e70b0d`](https://github.com/wso2/identity-apps/commit/4e32db1f171e6b7b51223001af46079515e70b0d) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Add the browser origins of its own apps that an organization allows to call Customer Data Service to the Customer Data settings page
+
+- Updated dependencies [[`4e32db1f171e6b7b51223001af46079515e70b0d`](https://github.com/wso2/identity-apps/commit/4e32db1f171e6b7b51223001af46079515e70b0d)]:
+  - @wso2is/admin.cds.v1@1.10.0
+  - @wso2is/i18n@2.60.3
+  - @wso2is/admin.users.v1@2.39.11
+
+## 4.33.5
+
+### Patch Changes
+
+- [#10905](https://github.com/wso2/identity-apps/pull/10905) [`602315c0ab1226fc707b37ed1794e949e96a3e90`](https://github.com/wso2/identity-apps/commit/602315c0ab1226fc707b37ed1794e949e96a3e90) Thanks [@JayaShakthi97](https://github.com/JayaShakthi97)! - Upgrade axios to 1.20.0 and the Asgardeo SDKs to @asgardeo/auth-react 5.6.3 and @asgardeo/auth-spa 3.5.3
+
+- Updated dependencies [[`602315c0ab1226fc707b37ed1794e949e96a3e90`](https://github.com/wso2/identity-apps/commit/602315c0ab1226fc707b37ed1794e949e96a3e90)]:
+  - @wso2is/admin.copilot.v1@1.1.2
+
+## 4.33.4
+
+### Patch Changes
+
+- [#10916](https://github.com/wso2/identity-apps/pull/10916) [`348ff77a12bfcfa306a76ee3674a0fb6bf4171c0`](https://github.com/wso2/identity-apps/commit/348ff77a12bfcfa306a76ee3674a0fb6bf4171c0) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Release the console with the rule operators filtered by flow variable data type
+
+## 4.33.3
+
+### Patch Changes
+
+- [#10912](https://github.com/wso2/identity-apps/pull/10912) [`94aec0b4a9e750516c7c1ecec022eb1d4baf6819`](https://github.com/wso2/identity-apps/commit/94aec0b4a9e750516c7c1ecec022eb1d4baf6819) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Bump console to retry the release that failed on a Nexus deploy timeout
+
+## 4.33.2
+
+### Patch Changes
+
+- [#10880](https://github.com/wso2/identity-apps/pull/10880) [`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Let flow extensions read a flow's runtime values and request headers, and write runtime values, configured per flow type in the access configuration and from the flow extension step of the flow builder
+
+* [#10880](https://github.com/wso2/identity-apps/pull/10880) [`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Let flow extensions read the organization a registration flow onboards, in the access configuration and from the flow extension step of the flow builder
+
+* Updated dependencies [[`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3), [`92cf6f53da9344cb90aa28146c9bdafe337bf9e3`](https://github.com/wso2/identity-apps/commit/92cf6f53da9344cb90aa28146c9bdafe337bf9e3)]:
+  - @wso2is/admin.flow-extensions.v1@0.2.2
+  - @wso2is/i18n@2.60.2
+
+## 4.33.1
+
+### Patch Changes
+
+- [#10907](https://github.com/wso2/identity-apps/pull/10907) [`ffecc5aeebd6eea61768b1afc6d00862664aa348`](https://github.com/wso2/identity-apps/commit/ffecc5aeebd6eea61768b1afc6d00862664aa348) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Translate the time units in the user verification and flow handoff properties
+
+- Updated dependencies [[`ffecc5aeebd6eea61768b1afc6d00862664aa348`](https://github.com/wso2/identity-apps/commit/ffecc5aeebd6eea61768b1afc6d00862664aa348)]:
+  - @wso2is/i18n@2.60.1
+
+## 4.33.0
+
+### Minor Changes
+
+- [#10898](https://github.com/wso2/identity-apps/pull/10898) [`89d2dc5c4f601e2bea343ff4c598ccf39061d97e`](https://github.com/wso2/identity-apps/commit/89d2dc5c4f601e2bea343ff4c598ccf39061d97e) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add user verification, flow handoff and user resolve factor validation to the flow builder core
+
+### Patch Changes
+
+- Updated dependencies [[`89d2dc5c4f601e2bea343ff4c598ccf39061d97e`](https://github.com/wso2/identity-apps/commit/89d2dc5c4f601e2bea343ff4c598ccf39061d97e)]:
+  - @wso2is/admin.flows.v1@1.1.0
+  - @wso2is/i18n@2.60.0
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.5
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.3
+  - @wso2is/admin.branding.v1@2.32.182
+  - @wso2is/admin.core.v1@2.63.7
+  - @wso2is/admin.email-management.v1@2.25.383
+  - @wso2is/admin.registration-flow-builder.v1@0.16.3
+  - @wso2is/admin.users.v1@2.39.10
+
+## 4.32.4
+
+### Patch Changes
+
+- [#10900](https://github.com/wso2/identity-apps/pull/10900) [`ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a`](https://github.com/wso2/identity-apps/commit/ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Allow only the array of strings data type for flow headers
+
+- Updated dependencies [[`ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a`](https://github.com/wso2/identity-apps/commit/ff600bfc0d7f31b9e3bfbc851612a61ebffe9f0a)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.2
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.4
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.2
+
+## 4.32.3
+
+### Patch Changes
+
+- [#10787](https://github.com/wso2/identity-apps/pull/10787) [`6f9d70514f7abb0bc92e0a31e02e6725927e5fff`](https://github.com/wso2/identity-apps/commit/6f9d70514f7abb0bc92e0a31e02e6725927e5fff) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add a properties panel to configure the Authsignal action code of an Authsignal executor step, shown only when the Authsignal connector is deployed
+
+- Updated dependencies [[`6f9d70514f7abb0bc92e0a31e02e6725927e5fff`](https://github.com/wso2/identity-apps/commit/6f9d70514f7abb0bc92e0a31e02e6725927e5fff)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.1
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.3
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.1
+  - @wso2is/i18n@2.59.2
+
+## 4.32.2
+
+### Patch Changes
+
+- [#10889](https://github.com/wso2/identity-apps/pull/10889) [`f589a3cd0e785abe8de64d775f701cb436673257`](https://github.com/wso2/identity-apps/commit/f589a3cd0e785abe8de64d775f701cb436673257) Thanks [@hwupathum](https://github.com/hwupathum)! - Consolidate open dependabot npm dependency bumps:
+
+  - js-yaml 3.13.1 -> 3.15.0 (modules/core)
+  - axios 1.7.9 -> 1.18.0 (features/admin.copilot.v1)
+  - simple-git 1.129.0 -> 3.36.0 (root devDependency)
+  - storybook 9.1.9 -> 9.1.19 (root devDependency)
+  - @storybook/react-webpack5 9.1.9 -> 9.1.19 (root devDependency, kept in sync with `storybook`)
+  - fast-xml-parser 3.15.0 -> 5.7.0 (root devDependency)
+  - immutable 5.1.6 -> 5.1.9 (transitive, lockfile update)
+  - @babel/core 7.29.0 -> 7.29.7 (transitive, lockfile update; matches the version master already resolves)
+  - joi 17.13.3 -> 17.13.9 (transitive, lockfile update)
+  - dompurify 3.4.11 -> 3.4.17 (transitive, lockfile update)
+
+- Updated dependencies [[`f589a3cd0e785abe8de64d775f701cb436673257`](https://github.com/wso2/identity-apps/commit/f589a3cd0e785abe8de64d775f701cb436673257)]:
+  - @wso2is/core@2.13.8
+  - @wso2is/admin.copilot.v1@1.1.1
+
+## 4.32.1
+
+### Patch Changes
+
+- [#10892](https://github.com/wso2/identity-apps/pull/10892) [`3ca0ac651457638688765335fc8d42cb65a0ec13`](https://github.com/wso2/identity-apps/commit/3ca0ac651457638688765335fc8d42cb65a0ec13) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Stop showing the owner organization of shared and inherited Customer Data Service items
+
+- Updated dependencies [[`3ca0ac651457638688765335fc8d42cb65a0ec13`](https://github.com/wso2/identity-apps/commit/3ca0ac651457638688765335fc8d42cb65a0ec13)]:
+  - @wso2is/admin.cds.v1@1.9.1
+  - @wso2is/i18n@2.59.1
+  - @wso2is/admin.users.v1@2.39.9
+
+## 4.32.0
+
+### Minor Changes
+
+- [#10890](https://github.com/wso2/identity-apps/pull/10890) [`575de49e6d88789969d548c53cd8683d7186c749`](https://github.com/wso2/identity-apps/commit/575de49e6d88789969d548c53cd8683d7186c749) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Register another device by scanning a QR code and entering the pairing code shown on it. Add a QR code component, per-phase component rules and device registration widgets and templates to the flow builders.
+
+### Patch Changes
+
+- Updated dependencies [[`575de49e6d88789969d548c53cd8683d7186c749`](https://github.com/wso2/identity-apps/commit/575de49e6d88789969d548c53cd8683d7186c749)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.0
+  - @wso2is/i18n@2.59.0
+  - @wso2is/admin.branding.v1@2.32.181
+  - @wso2is/admin.core.v1@2.63.6
+  - @wso2is/admin.email-management.v1@2.25.382
+  - @wso2is/admin.flows.v1@1.0.186
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.2
+  - @wso2is/admin.users.v1@2.39.8
+
+## 4.31.9
+
+### Patch Changes
+
+- [#10859](https://github.com/wso2/identity-apps/pull/10859) [`2e4aaaeb87af28ac2d163768259a363a89a7c988`](https://github.com/wso2/identity-apps/commit/2e4aaaeb87af28ac2d163768259a363a89a7c988) Thanks [@RushanNanayakkara](https://github.com/RushanNanayakkara)! - Fix the Danger Zone being hidden on a user whose username is contained in the logged-in user's username.
+
+- Updated dependencies [[`2e4aaaeb87af28ac2d163768259a363a89a7c988`](https://github.com/wso2/identity-apps/commit/2e4aaaeb87af28ac2d163768259a363a89a7c988)]:
+  - @wso2is/admin.users.v1@2.39.7
+
+## 4.31.8
+
+### Patch Changes
+
+- [#10856](https://github.com/wso2/identity-apps/pull/10856) [`e8c0896f2a39a7fa287cc01f549c6471607162f8`](https://github.com/wso2/identity-apps/commit/e8c0896f2a39a7fa287cc01f549c6471607162f8) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Show the devices that shared users inherit from their resident organization as read only
+
+- Updated dependencies [[`e8c0896f2a39a7fa287cc01f549c6471607162f8`](https://github.com/wso2/identity-apps/commit/e8c0896f2a39a7fa287cc01f549c6471607162f8)]:
+  - @wso2is/admin.users.v1@2.39.6
+  - @wso2is/i18n@2.58.4
+
+## 4.31.7
+
+### Patch Changes
+
+- [#10854](https://github.com/wso2/identity-apps/pull/10854) [`fd5b880c14df007f45fdeb73765348c437326049`](https://github.com/wso2/identity-apps/commit/fd5b880c14df007f45fdeb73765348c437326049) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Hide device policy management in sub-organizations and show the device registration step's policy as read-only there.
+
+- Updated dependencies [[`fd5b880c14df007f45fdeb73765348c437326049`](https://github.com/wso2/identity-apps/commit/fd5b880c14df007f45fdeb73765348c437326049)]:
+  - @wso2is/admin.server-configurations.v1@2.40.1
+  - @wso2is/i18n@2.58.3
+
+## 4.31.6
+
+### Patch Changes
+
+- [#10881](https://github.com/wso2/identity-apps/pull/10881) [`b3726907f3b5a02d053ae3f75d33d94e8940b202`](https://github.com/wso2/identity-apps/commit/b3726907f3b5a02d053ae3f75d33d94e8940b202) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Fix updating an outbound provisioner of an application sending an empty connection name
+
+- Updated dependencies [[`3cbda42484a86ce36989612ae754a4700c992062`](https://github.com/wso2/identity-apps/commit/3cbda42484a86ce36989612ae754a4700c992062)]:
+  - @wso2is/admin.applications.v1@2.46.1
+
+## 4.31.5
+
+### Patch Changes
+
+- [#10878](https://github.com/wso2/identity-apps/pull/10878) [`4385d2245ec7a5ac2fe43ea2868d35630cb9301f`](https://github.com/wso2/identity-apps/commit/4385d2245ec7a5ac2fe43ea2868d35630cb9301f) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Enable the flow extension edit route in sub organizations
+
+- Updated dependencies [[`4385d2245ec7a5ac2fe43ea2868d35630cb9301f`](https://github.com/wso2/identity-apps/commit/4385d2245ec7a5ac2fe43ea2868d35630cb9301f)]:
+  - @wso2is/admin.core.v1@2.63.5
+
+## 4.31.4
+
+### Patch Changes
+
+- [#10872](https://github.com/wso2/identity-apps/pull/10872) [`29083b8a4d09422b98a6386f313d25657a36d497`](https://github.com/wso2/identity-apps/commit/29083b8a4d09422b98a6386f313d25657a36d497) Thanks [@ThaminduR](https://github.com/ThaminduR)! - Fix the flow builder getting stuck on "Flow generation complete!" when a flow is generated with AI a second time without reloading the page
+
+  Show "Generating your flow..." while the flow builder generates a flow with AI, and "Applying final touches..." once the generation has run for a while
+
+- Updated dependencies [[`29083b8a4d09422b98a6386f313d25657a36d497`](https://github.com/wso2/identity-apps/commit/29083b8a4d09422b98a6386f313d25657a36d497)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.15.1
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.1
+  - @wso2is/admin.ask-password-flow-builder.v1@1.4.1
+  - @wso2is/i18n@2.58.2
+
+## 4.31.3
+
+### Patch Changes
+
+- [#10857](https://github.com/wso2/identity-apps/pull/10857) [`08f083cecb839217aee59a3374a4ad47224f66b1`](https://github.com/wso2/identity-apps/commit/08f083cecb839217aee59a3374a4ad47224f66b1) Thanks [@ShanChathusanda93](https://github.com/ShanChathusanda93)! - Allow the child organization subscription policy to be edited on webhooks using the WebSubHub adapter.
+
+- Updated dependencies [[`08f083cecb839217aee59a3374a4ad47224f66b1`](https://github.com/wso2/identity-apps/commit/08f083cecb839217aee59a3374a4ad47224f66b1)]:
+  - @wso2is/admin.webhooks.v1@1.3.0
+
+## 4.31.2
+
+### Patch Changes
+
+- [#10873](https://github.com/wso2/identity-apps/pull/10873) [`c8c4f42918582f5bd0768e0038f7f70639936131`](https://github.com/wso2/identity-apps/commit/c8c4f42918582f5bd0768e0038f7f70639936131) Thanks [@DonOmalVindula](https://github.com/DonOmalVindula)! - Page the user group assignment dialog and the Groups list of LDAP and Active Directory user stores by probing for a following page instead of trusting the capped total, and keep the Groups list on its page when the page size or user store changes
+
+- Updated dependencies [[`c8c4f42918582f5bd0768e0038f7f70639936131`](https://github.com/wso2/identity-apps/commit/c8c4f42918582f5bd0768e0038f7f70639936131)]:
+  - @wso2is/admin.groups.v1@2.27.132
+  - @wso2is/admin.users.v1@2.39.5
+  - @wso2is/admin.userstores.v1@2.27.44
+  - @wso2is/i18n@2.58.1
+
+## 4.31.1
+
+### Patch Changes
+
+- [#10870](https://github.com/wso2/identity-apps/pull/10870) [`fefad60e6d685c5fb082b3f59f8d5812d1b7fc08`](https://github.com/wso2/identity-apps/commit/fefad60e6d685c5fb082b3f59f8d5812d1b7fc08) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Allow saving branding design changes when the custom layout is stored as inline HTML
+
+- Updated dependencies [[`fefad60e6d685c5fb082b3f59f8d5812d1b7fc08`](https://github.com/wso2/identity-apps/commit/fefad60e6d685c5fb082b3f59f8d5812d1b7fc08)]:
+  - @wso2is/admin.branding.v1@2.32.180
+
+## 4.31.0
+
+### Minor Changes
+
+- [#10867](https://github.com/wso2/identity-apps/pull/10867) [`b99a811214fd2d8f860275761f633049715a9753`](https://github.com/wso2/identity-apps/commit/b99a811214fd2d8f860275761f633049715a9753) Thanks [@shashimalcse](https://github.com/shashimalcse)! - Add the Client ID Metadata Documents setting to Application Settings
+
+## 4.30.1
+
+### Patch Changes
+
+- [#10862](https://github.com/wso2/identity-apps/pull/10862) [`0b9d21da317f2f8f6ee569430c256ea8078c2f47`](https://github.com/wso2/identity-apps/commit/0b9d21da317f2f8f6ee569430c256ea8078c2f47) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Explain the resident application association when a connection cannot be deleted
+
+## 4.30.0
+
+### Minor Changes
+
+- [#10846](https://github.com/wso2/identity-apps/pull/10846) [`924b8d07a30af4a204b7b9c0cbeb7bc6fb8348bf`](https://github.com/wso2/identity-apps/commit/924b8d07a30af4a204b7b9c0cbeb7bc6fb8348bf) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Explain why a profile pair is in the review queue, rule by rule, from the explanation the Customer Data Service records with each review task
+
+### Patch Changes
+
+- Updated dependencies [[`924b8d07a30af4a204b7b9c0cbeb7bc6fb8348bf`](https://github.com/wso2/identity-apps/commit/924b8d07a30af4a204b7b9c0cbeb7bc6fb8348bf)]:
+  - @wso2is/admin.cds.v1@1.9.0
+  - @wso2is/i18n@2.57.0
+  - @wso2is/admin.users.v1@2.39.4
+
+## 4.29.0
+
+### Minor Changes
+
+- [#10751](https://github.com/wso2/identity-apps/pull/10751) [`3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07`](https://github.com/wso2/identity-apps/commit/3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add organization management support to the Customer Data Service pages: an Organization Settings page with the organization sync and the organization access, share settings for profile attributes and unification rules, shared and inherited attributes and rules, and the Customer Data pages in child organizations
+
+### Patch Changes
+
+- Updated dependencies [[`3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07`](https://github.com/wso2/identity-apps/commit/3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07)]:
+  - @wso2is/admin.cds.v1@1.8.0
+  - @wso2is/admin.core.v1@2.63.4
+  - @wso2is/i18n@2.56.1
+  - @wso2is/admin.users.v1@2.39.3
+
+## 4.28.4
+
+### Patch Changes
+
+- [#10851](https://github.com/wso2/identity-apps/pull/10851) [`65a62570023028d921f32239db335d83e720d74a`](https://github.com/wso2/identity-apps/commit/65a62570023028d921f32239db335d83e720d74a) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Hide custom organization attribute selection in Flow Extensions behind a feature flag and disable it
+  in the default Console deployment configuration.
+- Updated dependencies [[`65a62570023028d921f32239db335d83e720d74a`](https://github.com/wso2/identity-apps/commit/65a62570023028d921f32239db335d83e720d74a)]:
+  - @wso2is/admin.flow-extensions.v1@0.2.1
+
+## 4.28.3
+
+### Patch Changes
+
+- [#10813](https://github.com/wso2/identity-apps/pull/10813) [`e49fb0139b22e75eb25bef49749386597ec719e3`](https://github.com/wso2/identity-apps/commit/e49fb0139b22e75eb25bef49749386597ec719e3) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - fix: Show billing portal and upgrade links for users with more than 15 tenants
+
+- Updated dependencies [[`e49fb0139b22e75eb25bef49749386597ec719e3`](https://github.com/wso2/identity-apps/commit/e49fb0139b22e75eb25bef49749386597ec719e3)]:
+  - @wso2is/admin.analytics.v1@0.0.17
+  - @wso2is/admin.core.v1@2.63.3
+  - @wso2is/admin.feature-gate.v1@1.12.1
+  - @wso2is/admin.subscription.v1@1.5.232
+  - @wso2is/admin.tenants.v1@2.29.34
+  - @wso2is/admin.onboarding.v1@1.0.98
+
+## 4.28.2
+
+### Patch Changes
+
+- [#10847](https://github.com/wso2/identity-apps/pull/10847) [`93dafe4f1716754ec49cdfe028574520d41f4931`](https://github.com/wso2/identity-apps/commit/93dafe4f1716754ec49cdfe028574520d41f4931) Thanks [@ShanChathusanda93](https://github.com/ShanChathusanda93)! - Scope the webhook channel accordion component ids per channel, so each event row's subscription policy controls can be addressed individually.
+
+- Updated dependencies [[`93dafe4f1716754ec49cdfe028574520d41f4931`](https://github.com/wso2/identity-apps/commit/93dafe4f1716754ec49cdfe028574520d41f4931)]:
+  - @wso2is/admin.webhooks.v1@1.2.1
+
+## 4.28.1
+
+### Patch Changes
+
+- [#10843](https://github.com/wso2/identity-apps/pull/10843) [`a9957ddeebd3f594d263aa599c1f675b4b048247`](https://github.com/wso2/identity-apps/commit/a9957ddeebd3f594d263aa599c1f675b4b048247) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Bump console to pick up the latest i18n version
+
+## 4.28.0
+
+### Minor Changes
+
+- [#10838](https://github.com/wso2/identity-apps/pull/10838) [`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add flow variables for headers and runtime values, with an A/B testing key in the accounts portal
+
+### Patch Changes
+
+- Updated dependencies [[`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5)]:
+  - @wso2is/admin.core.v1@2.63.2
+  - @wso2is/admin.registration-flow-builder.v1@0.15.0
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.4.0
+  - @wso2is/i18n@2.55.1
+  - @wso2is/admin.branding.v1@2.32.179
+  - @wso2is/admin.email-management.v1@2.25.381
+  - @wso2is/admin.flows.v1@1.0.185
+  - @wso2is/admin.users.v1@2.39.2
+
+## 4.27.0
+
+### Minor Changes
+
+- [#10826](https://github.com/wso2/identity-apps/pull/10826) [`32cefa73156035e070ea46c0318578d83544f4c6`](https://github.com/wso2/identity-apps/commit/32cefa73156035e070ea46c0318578d83544f4c6) Thanks [@shashimalcse](https://github.com/shashimalcse)! - Let admins register known MCP clients, such as Claude and Visual Studio Code, from the MCP Client template in one click. IS retrieves and checks each client's Client ID Metadata Document (CIMD), and the application is created from the values in that document. The list of known clients comes from the deployment config (`extensions.mcpKnownClients`). Any other client can be added from its metadata document URL, after the admin reviews what the document declares.
+
+### Patch Changes
+
+- Updated dependencies [[`32cefa73156035e070ea46c0318578d83544f4c6`](https://github.com/wso2/identity-apps/commit/32cefa73156035e070ea46c0318578d83544f4c6)]:
+  - @wso2is/admin.application-templates.v1@1.7.0
+  - @wso2is/admin.applications.v1@2.45.0
+  - @wso2is/i18n@2.55.0
+
+## 4.26.0
+
+### Minor Changes
+
+- [#10835](https://github.com/wso2/identity-apps/pull/10835) [`eeacfebf1353235777742e170ea2f21b8e7e7471`](https://github.com/wso2/identity-apps/commit/eeacfebf1353235777742e170ea2f21b8e7e7471) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add device policy selection, authentication validation and a starter template for the device registration step in the registration flow builders
+
+### Patch Changes
+
+- Updated dependencies [[`eeacfebf1353235777742e170ea2f21b8e7e7471`](https://github.com/wso2/identity-apps/commit/eeacfebf1353235777742e170ea2f21b8e7e7471)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.14.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.3.0
+  - @wso2is/i18n@2.54.0
+  - @wso2is/admin.branding.v1@2.32.178
+  - @wso2is/admin.core.v1@2.63.1
+  - @wso2is/admin.email-management.v1@2.25.380
+  - @wso2is/admin.flows.v1@1.0.184
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.3.1
+  - @wso2is/admin.users.v1@2.39.1
+
+## 4.25.0
+
+### Minor Changes
+
+- [#10831](https://github.com/wso2/identity-apps/pull/10831) [`d65b384d67c8cde92c5a28396b03c4a0bccc746e`](https://github.com/wso2/identity-apps/commit/d65b384d67c8cde92c5a28396b03c4a0bccc746e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add a devices tab to the user edit page in the console
+
+### Patch Changes
+
+- Updated dependencies [[`d65b384d67c8cde92c5a28396b03c4a0bccc746e`](https://github.com/wso2/identity-apps/commit/d65b384d67c8cde92c5a28396b03c4a0bccc746e)]:
+  - @wso2is/admin.core.v1@2.63.0
+  - @wso2is/admin.users.v1@2.39.0
+  - @wso2is/i18n@2.53.0
+
+## 4.24.2
+
+### Patch Changes
+
+- [#10801](https://github.com/wso2/identity-apps/pull/10801) [`eab69a3987d89016248fab31b7df480ff6b5970b`](https://github.com/wso2/identity-apps/commit/eab69a3987d89016248fab31b7df480ff6b5970b) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Improve the self-registration flow completion properties layout and wording with grouped account and organization settings, user placement radio options, and a locked default role chip.
+
+- Updated dependencies [[`eab69a3987d89016248fab31b7df480ff6b5970b`](https://github.com/wso2/identity-apps/commit/eab69a3987d89016248fab31b7df480ff6b5970b)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.13.1
+  - @wso2is/i18n@2.52.2
+
+## 4.24.1
+
+### Patch Changes
+
+- [#10828](https://github.com/wso2/identity-apps/pull/10828) [`d1055546586111ca48b8a44d3860b9d7feff955a`](https://github.com/wso2/identity-apps/commit/d1055546586111ca48b8a44d3860b9d7feff955a) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Rework the Customer Data profile unification settings into automatic unification, administrator review and match handling sections, show the exact-rule auto-unification setting, and default the automatic unification threshold to 1
+
+- Updated dependencies [[`d1055546586111ca48b8a44d3860b9d7feff955a`](https://github.com/wso2/identity-apps/commit/d1055546586111ca48b8a44d3860b9d7feff955a)]:
+  - @wso2is/admin.cds.v1@1.7.2
+  - @wso2is/i18n@2.52.1
+  - @wso2is/admin.users.v1@2.38.63
+
+## 4.24.0
+
+### Minor Changes
+
+- [#10825](https://github.com/wso2/identity-apps/pull/10825) [`4329239b404cb7eafe34a2bd8e0f9045bb890250`](https://github.com/wso2/identity-apps/commit/4329239b404cb7eafe34a2bd8e0f9045bb890250) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add create and edit wizards for device assurance policies in the console
+
+### Patch Changes
+
+- Updated dependencies [[`4329239b404cb7eafe34a2bd8e0f9045bb890250`](https://github.com/wso2/identity-apps/commit/4329239b404cb7eafe34a2bd8e0f9045bb890250)]:
+  - @wso2is/admin.device-policies.v1@0.2.0
+  - @wso2is/i18n@2.52.0
+  - @wso2is/admin.core.v1@2.62.1
+
+## 4.23.0
+
+### Minor Changes
+
+- [#10814](https://github.com/wso2/identity-apps/pull/10814) [`f469c62110b3dc6ec52dcdf911ef0fbddda45443`](https://github.com/wso2/identity-apps/commit/f469c62110b3dc6ec52dcdf911ef0fbddda45443) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add device assurance policy list and view pages to the console
+
+### Patch Changes
+
+- Updated dependencies [[`f469c62110b3dc6ec52dcdf911ef0fbddda45443`](https://github.com/wso2/identity-apps/commit/f469c62110b3dc6ec52dcdf911ef0fbddda45443)]:
+  - @wso2is/admin.device-policies.v1@0.1.0
+  - @wso2is/admin.server-configurations.v1@2.40.0
+  - @wso2is/admin.core.v1@2.62.0
+  - @wso2is/i18n@2.51.0
+
+## 4.22.5
+
+### Patch Changes
+
+- [#10821](https://github.com/wso2/identity-apps/pull/10821) [`ac00a92c49ba77382e34a309ce84192d5fd46c18`](https://github.com/wso2/identity-apps/commit/ac00a92c49ba77382e34a309ce84192d5fd46c18) Thanks [@pavinduLakshan](https://github.com/pavinduLakshan)! - Remove misleading aud claim information from the API resource and MCP server creation wizards
+
+- Updated dependencies [[`ac00a92c49ba77382e34a309ce84192d5fd46c18`](https://github.com/wso2/identity-apps/commit/ac00a92c49ba77382e34a309ce84192d5fd46c18)]:
+  - @wso2is/admin.api-resources.v2@2.26.13
+
+## 4.22.4
+
+### Patch Changes
+
+- [#10811](https://github.com/wso2/identity-apps/pull/10811) [`d507890c640533f892f92547556c52b2dd3c936e`](https://github.com/wso2/identity-apps/commit/d507890c640533f892f92547556c52b2dd3c936e) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Hide the groups, outbound provisioning, Just-in-Time provisioning and advanced tabs for Incode identity verification
+  connections
+- Updated dependencies [[`d507890c640533f892f92547556c52b2dd3c936e`](https://github.com/wso2/identity-apps/commit/d507890c640533f892f92547556c52b2dd3c936e)]:
+  - @wso2is/admin.connections.v1@2.43.5
+  - @wso2is/admin.extensions.v1@2.44.3
+
+## 4.22.3
+
+### Patch Changes
+
+- [#10809](https://github.com/wso2/identity-apps/pull/10809) [`4250b3c9a0ab341411f1e6217964dc3479299d0b`](https://github.com/wso2/identity-apps/commit/4250b3c9a0ab341411f1e6217964dc3479299d0b) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Add the Incode connection logo and flow builder icon
+
+## 4.22.2
+
+### Patch Changes
+
+- [#10804](https://github.com/wso2/identity-apps/pull/10804) [`4c99902b93e4e51aa3756b9c342b7a667f5327db`](https://github.com/wso2/identity-apps/commit/4c99902b93e4e51aa3756b9c342b7a667f5327db) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Show the required indicator on radio group labels in the registration flow designer and signup page.
+
+## 4.22.1
+
+### Patch Changes
+
+- [#10779](https://github.com/wso2/identity-apps/pull/10779) [`8c82133e03c71712d82f5bf7e30490009834f5bb`](https://github.com/wso2/identity-apps/commit/8c82133e03c71712d82f5bf7e30490009834f5bb) Thanks [@AfraHussaindeen](https://github.com/AfraHussaindeen)! - Show the ELK Analytics configuration for the Rule-Based adaptive authentication template
+
+- Updated dependencies [[`8c82133e03c71712d82f5bf7e30490009834f5bb`](https://github.com/wso2/identity-apps/commit/8c82133e03c71712d82f5bf7e30490009834f5bb)]:
+  - @wso2is/admin.applications.v1@2.44.6
+  - @wso2is/i18n@2.50.1
+
+## 4.22.0
+
+### Minor Changes
+
+- [#10795](https://github.com/wso2/identity-apps/pull/10795) [`b922925433ac6a902c49f6aa65f32622ae9d8622`](https://github.com/wso2/identity-apps/commit/b922925433ac6a902c49f6aa65f32622ae9d8622) Thanks [@shashimalcse](https://github.com/shashimalcse)! - Show changes proposed by the Ask AI copilot as confirm cards. Nothing is changed until the user confirms; the card then shows whether the action was executed and links to the created resource.
+
+### Patch Changes
+
+- Updated dependencies [[`b922925433ac6a902c49f6aa65f32622ae9d8622`](https://github.com/wso2/identity-apps/commit/b922925433ac6a902c49f6aa65f32622ae9d8622)]:
+  - @wso2is/admin.copilot.v1@1.1.0
+  - @wso2is/i18n@2.50.0
+
+## 4.21.0
+
+### Minor Changes
+
+- [#10784](https://github.com/wso2/identity-apps/pull/10784) [`82708b9dd3a1b64b899c0149b8f7d08b248bd62f`](https://github.com/wso2/identity-apps/commit/82708b9dd3a1b64b899c0149b8f7d08b248bd62f) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add decision steps to the flow builder, which route a flow to one of its branches by rules on the flow's data
+
+### Patch Changes
+
+- Updated dependencies [[`82708b9dd3a1b64b899c0149b8f7d08b248bd62f`](https://github.com/wso2/identity-apps/commit/82708b9dd3a1b64b899c0149b8f7d08b248bd62f)]:
+  - @wso2is/admin.ask-password-flow-builder.v1@1.2.0
+  - @wso2is/admin.core.v1@2.61.2
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.3.0
+  - @wso2is/admin.registration-flow-builder.v1@0.13.0
+  - @wso2is/i18n@2.49.4
+  - @wso2is/admin.branding.v1@2.32.177
+  - @wso2is/admin.email-management.v1@2.25.379
+  - @wso2is/admin.flows.v1@1.0.183
+  - @wso2is/admin.users.v1@2.38.62
+
+## 4.20.5
+
+### Patch Changes
+
+- [#10752](https://github.com/wso2/identity-apps/pull/10752) [`e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f`](https://github.com/wso2/identity-apps/commit/e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f) Thanks [@ShanChathusanda93](https://github.com/ShanChathusanda93)! - Add per-channel child organization subscription policy to webhooks, behind the `webhooks.childOrgSubscription` feature flag.
+
+- Updated dependencies [[`e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f`](https://github.com/wso2/identity-apps/commit/e9224cc9fe1c7708a3c9c8f9cdcaf8f6e3f0bf6f)]:
+  - @wso2is/admin.webhooks.v1@1.2.0
+  - @wso2is/i18n@2.49.3
+
+## 4.20.4
+
+### Patch Changes
+
+- [#10796](https://github.com/wso2/identity-apps/pull/10796) [`d86e22bc107d065e7303291785ab3c2dcbfdb5e2`](https://github.com/wso2/identity-apps/commit/d86e22bc107d065e7303291785ab3c2dcbfdb5e2) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! -
+
+## 4.20.3
+
+### Patch Changes
+
+- [#10783](https://github.com/wso2/identity-apps/pull/10783) [`f474346a773b8dfe06d2bc8599c39f764f04d7b1`](https://github.com/wso2/identity-apps/commit/f474346a773b8dfe06d2bc8599c39f764f04d7b1) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Support value-less and list operators, field keys and comparison with another field in the rule condition editor
+
+- Updated dependencies [[`f474346a773b8dfe06d2bc8599c39f764f04d7b1`](https://github.com/wso2/identity-apps/commit/f474346a773b8dfe06d2bc8599c39f764f04d7b1)]:
+  - @wso2is/i18n@2.49.2
+
+## 4.20.2
+
+### Patch Changes
+
+- [#10791](https://github.com/wso2/identity-apps/pull/10791) [`fe6151ffdc8ab350d6e4d63cde0b4d9ccf9398d9`](https://github.com/wso2/identity-apps/commit/fe6151ffdc8ab350d6e4d63cde0b4d9ccf9398d9) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Show only roles shared with new organizations in the role picker and warn when previously selected roles are no longer shared.
+
+- Updated dependencies [[`fe6151ffdc8ab350d6e4d63cde0b4d9ccf9398d9`](https://github.com/wso2/identity-apps/commit/fe6151ffdc8ab350d6e4d63cde0b4d9ccf9398d9)]:
+  - @wso2is/admin.organizations.v1@2.29.1
+  - @wso2is/admin.registration-flow-builder.v1@0.12.1
+  - @wso2is/i18n@2.49.1
+
+## 4.20.1
+
+### Patch Changes
+
+- [#10789](https://github.com/wso2/identity-apps/pull/10789) [`a87688d032257ac580d4bd042335e3c92bf250e7`](https://github.com/wso2/identity-apps/commit/a87688d032257ac580d4bd042335e3c92bf250e7) Thanks [@bhagyasakalanka](https://github.com/bhagyasakalanka)! - Add the Enterprise-B2B tenant tier and map it to the premium Moesif dashboard
+
+- Updated dependencies [[`a87688d032257ac580d4bd042335e3c92bf250e7`](https://github.com/wso2/identity-apps/commit/a87688d032257ac580d4bd042335e3c92bf250e7)]:
+  - @wso2is/admin.analytics.v1@0.0.16
+  - @wso2is/admin.subscription.v1@1.5.231
+  - @wso2is/admin.onboarding.v1@1.0.97
+
+## 4.20.0
+
+### Minor Changes
+
+- [#10746](https://github.com/wso2/identity-apps/pull/10746) [`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Add organization onboarding fields, provisioning settings, role selection, and organization attribute selection in flow-extension access configuration.
+
+### Patch Changes
+
+- Updated dependencies [[`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4)]:
+  - @wso2is/admin.flow-extensions.v1@0.2.0
+  - @wso2is/admin.registration-flow-builder.v1@0.12.0
+  - @wso2is/i18n@2.49.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.1.220
+  - @wso2is/admin.branding.v1@2.32.176
+  - @wso2is/admin.core.v1@2.61.1
+  - @wso2is/admin.email-management.v1@2.25.378
+  - @wso2is/admin.flows.v1@1.0.182
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.2.4
+  - @wso2is/admin.users.v1@2.38.61
+  - @wso2is/admin.connections.v1@2.43.4
+
+## 4.19.7
+
+### Patch Changes
+
+- [#10785](https://github.com/wso2/identity-apps/pull/10785) [`aa0d7778c0299d290e95d092d79359c84cd0c25a`](https://github.com/wso2/identity-apps/commit/aa0d7778c0299d290e95d092d79359c84cd0c25a) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Move the rule condition components to module level so they keep their state across renders
+
 ## 4.19.6
 
 ### Patch Changes

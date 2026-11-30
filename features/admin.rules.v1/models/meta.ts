@@ -25,6 +25,41 @@ export interface ListDataInterface {
 }
 
 /**
+ * A qualifier offered from a list the metadata carries, with what it says about the values it names.
+ */
+export interface QualifierValueInterface extends ListDataInterface {
+    /**
+     * Data type of the value the qualifier names, such as `STRING` or `INTEGER`.
+     */
+    dataType?: string;
+    /**
+     * Whether the qualifier names a value that holds more than one value.
+     */
+    multiValued?: boolean;
+    /**
+     * Names of the operators the qualifier accepts, when it states them. Taken over what its type implies.
+     */
+    operators?: string[];
+}
+
+/**
+ * What a condition using an operator takes as its value: `none` for an operator that checks the
+ * field alone (`isBlank`, `isEmpty`), `list` for one compared against a set (`in`, `notIn`), and
+ * `single` for everything else.
+ */
+export type OperatorValueInputType = "none" | "single" | "list";
+
+/**
+ * An operator as the rule metadata publishes it.
+ */
+export interface OperatorInterface extends ListDataInterface {
+    /**
+     * The value a condition using the operator takes. A single value when absent.
+     */
+    valueInput?: OperatorValueInputType;
+}
+
+/**
  * Interface to represent the rule execution data.
  */
 export interface LinkInterface {
@@ -42,7 +77,7 @@ export interface ExpressionValueInterface {
     valueReferenceAttribute?: string;
     valueDisplayAttribute?: string;
     links?: LinkInterface[];
-    values?: ListDataInterface[];
+    values?: QualifierValueInterface[];
 }
 
 /**
@@ -50,8 +85,22 @@ export interface ExpressionValueInterface {
  */
 export interface ConditionExpressionMetaInterface {
     field: ListDataInterface,
-    operators: ListDataInterface[],
+    /**
+     * How a qualifier is chosen for this field, for fields that name a family of values rather than a
+     * single one. Entered the same way as a value, so it carries the same shape. Absent on fields
+     * that name one value, and a field with no `qualifier` here renders no qualifier control.
+     */
+    qualifier?: ExpressionValueInterface;
+    /**
+     * The operators the field supports.
+     */
+    operators: OperatorInterface[],
     value: ExpressionValueInterface;
+    /**
+     * The fields a value of this field may be read from instead of being entered. Absent when only
+     * an entered value is allowed, which is what keeps the value input exactly as it was.
+     */
+    valueFieldNames?: string[];
 }
 
 /**

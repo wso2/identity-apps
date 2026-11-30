@@ -26,6 +26,10 @@ import {
     FontConfigurationStrategies,
     PredefinedThemes
 } from "@wso2is/common.branding.v1/models";
+import {
+    isBackgroundImageSupportedLayout,
+    isValidBackgroundImageURL
+} from "@wso2is/common.branding.v1/utils/resolve-css-background-image";
 import { AlertInterface, AlertLevels, IdentifiableComponentInterface } from "@wso2is/core/models";
 import { addAlert } from "@wso2is/core/store";
 import { Field, Form, FormPropsInterface } from "@wso2is/forms";
@@ -357,14 +361,18 @@ export const DesignForm: FunctionComponent<DesignFormPropsInterface> = forwardRe
             setFontFamilyFromBrowserDefaults(BrandingPreferencesConstants.DEFAULT_FONT_FROM_THEME);
         }
 
+        const hasInlineHtmlContent: boolean =
+            !!(brandingPreference?.preference?.layout?.content?.html);
+
         // Avoid activating the custom layout when there is no deployed custom layout.
+        // A layout saved as inline HTML content in the branding preference needs no deployed layout file.
         if (commonConfig?.checkCustomLayoutExistanceBeforeEnabling
                 && _values?.layout?.activeLayout === PredefinedLayouts.CUSTOM) {
             while (customLayoutLoading) {
                 // Wait until finished the loading of custom layout.
             }
 
-            if (customLayoutBlob) {
+            if (customLayoutBlob || hasInlineHtmlContent) {
                 onSubmit(_values);
             } else {
                 dispatch(addAlert<AlertInterface>({
@@ -382,9 +390,6 @@ export const DesignForm: FunctionComponent<DesignFormPropsInterface> = forwardRe
 
             return;
         }
-
-        const hasInlineHtmlContent: boolean =
-            !!(brandingPreference?.preference?.layout?.content?.html);
 
         if (!commonConfig?.checkCustomLayoutExistanceBeforeEnabling
                 && _values?.layout?.activeLayout === PredefinedLayouts.CUSTOM && !hasInlineHtmlContent) {
@@ -1748,6 +1753,64 @@ export const DesignForm: FunctionComponent<DesignFormPropsInterface> = forwardRe
                     />
                 </Grid.Column>
             </Grid.Row>
+            { isBackgroundImageSupportedLayout(layout.activeLayout) && (
+                <Grid.Row columns={ 1 }>
+                    <Grid.Column>
+                        <Field.Input
+                            ariaLabel="Page background image URL input field"
+                            inputType="url"
+                            label={
+                                t("extensions:develop.branding.forms.design.theme"
+                                + ".loginPage.fields.backgroundImage.label")
+                            }
+                            name={ `theme.${theme.activeTheme}.loginPage.background.backgroundImageURL` }
+                            value={ initialValues.theme[theme.activeTheme].loginPage.background.backgroundImageURL }
+                            data-componentid={ `${componentId}-login-page-background-image-url` }
+                            required={ false }
+                            readOnly={ readOnly }
+                            maxLength={
+                                BrandingPreferencesConstants.DESIGN_FORM_FIELD_CONSTRAINTS
+                                    .BACKGROUND_IMAGE_URL_MAX_LENGTH
+                            }
+                            minLength={
+                                BrandingPreferencesConstants.DESIGN_FORM_FIELD_CONSTRAINTS
+                                    .BACKGROUND_IMAGE_URL_MIN_LENGTH
+                            }
+                            width={ 16 }
+                            hint={
+                                t("extensions:develop.branding.forms.design.theme"
+                                + ".loginPage.fields.backgroundImage.hint")
+                            }
+                            placeholder={
+                                t("extensions:develop.branding.forms.design.theme"
+                                + ".loginPage.fields.backgroundImage.placeholder")
+                            }
+                            validation={ (value: string): string => {
+                                // The login pages only render absolute http(s) image URLs.
+                                if (value?.trim() && !isValidBackgroundImageURL(value)) {
+                                    return t("extensions:develop.branding.forms.design.theme"
+                                        + ".loginPage.fields.backgroundImage.validations.invalid");
+                                }
+
+                                return undefined;
+                            } }
+                            listen={ (value: string) => setTheme({
+                                ...theme,
+                                [theme.activeTheme]: {
+                                    ...theme[theme.activeTheme],
+                                    loginPage: {
+                                        ...theme[theme.activeTheme].loginPage,
+                                        background: {
+                                            ...theme[theme.activeTheme].loginPage.background,
+                                            backgroundImageURL: value
+                                        }
+                                    }
+                                }
+                            }) }
+                        />
+                    </Grid.Column>
+                </Grid.Row>
+            ) }
             <Grid.Row columns={ 1 }>
                 <Grid.Column>
                     <Field.ColorPicker

@@ -77,6 +77,19 @@ export interface flowsNS {
             policyConsent: {
                 emptyState: string;
             };
+            qrCode: {
+                alt: string;
+                properties: {
+                    data: {
+                        hint: string;
+                        label: string;
+                    };
+                    size: {
+                        hint: string;
+                        label: string;
+                    };
+                };
+            };
             textPropertyField: {
                 i18nCard: {
                     chip: {
@@ -111,8 +124,34 @@ export interface flowsNS {
             };
         };
         executions: {
+            authsignal: {
+                actionCode: {
+                    hint: string;
+                    label: string;
+                    placeholder: string;
+                };
+                description: string;
+            };
             confirmationCode: {
                 configurationHint: string;
+            };
+            flowHandoff: {
+                defaultTargets: {
+                    deviceRegistration: string;
+                    passwordRecovery: string;
+                    profileUpdate: string;
+                    registration: string;
+                };
+                expiryTime: string;
+                expiryTimeHint: string;
+                expiryTimeLabel: string;
+                expiryTimePlaceholder: string;
+                expiryTimeUnit: string;
+                targetUrlDefaultHint: string;
+                targetUrlDescription: string;
+                targetUrlHint: string;
+                targetUrlLabel: string;
+                targetUrlPlaceholder: string;
             };
             landing: {
                 message: string;
@@ -132,6 +171,14 @@ export interface flowsNS {
             };
             tooltip: {
                 configurationHint: string;
+            };
+            userVerification: {
+                allowMyAccountHint: string;
+                allowMyAccountLabel: string;
+                tokenValidityPeriodHint: string;
+                tokenValidityPeriodLabel: string;
+                tokenValidityPeriodPlaceholder: string;
+                tokenValidityPeriodUnit: string;
             };
         };
         labels: {
@@ -163,6 +210,24 @@ export interface flowsNS {
             };
             customTextPreferenceMetaFetch: {
                 genericError: {
+                    description: string;
+                    message: string;
+                };
+            };
+            conditionalBranchingDisabled: {
+                warning: {
+                    description: string;
+                    message: string;
+                };
+            };
+            ruleMetadataUnavailable: {
+                warning: {
+                    description: string;
+                    message: string;
+                };
+            };
+            decisionStepLimit: {
+                warning: {
                     description: string;
                     message: string;
                 };
@@ -314,19 +379,104 @@ export interface flowsNS {
                     noPoliciesAvailable: string;
                     policiesRequired: string;
                 };
+                qrCode: {
+                    data: string;
+                    general: string;
+                };
                 flowExtension: {
                     general: string;
                     actionId: string;
                 };
             };
+            executionStep: {
+                disallowedComponents: string;
+            };
+            organizationAttributes: {
+                federatedAuthenticationNotSupported: string;
+                missingOrganizationName: string;
+            };
+            ruleEvaluation: {
+                incompleteRules: string;
+                noConditionalBranch: string;
+                unconnectedBranches: string;
+            };
             userResolveExecutorFields: {
                 message: string;
                 messageWithUserIdentifier: string;
+            };
+            userResolveRequiresFactors: {
+                message: string;
+            };
+            variables: {
+                invalid: string;
+                tooManyHeaders: string;
+                tooManyRuntimeValues: string;
             };
         };
         steps: {
             end: {
                 flowCompletionProperties: string;
+            };
+            start: {
+                node: {
+                    configure: string;
+                    heading: string;
+                    none: string;
+                };
+                variables: {
+                    abTestingKey: string;
+                    add: {
+                        headers: string;
+                        runtimeValues: string;
+                    };
+                    dataTypes: {
+                        BOOLEAN: string;
+                        DECIMAL: string;
+                        INTEGER: string;
+                        NUMBER_ARRAY: string;
+                        STRING: string;
+                        STRING_ARRAY: string;
+                    };
+                    descriptions: {
+                        headers: string;
+                        runtimeValues: string;
+                    };
+                    disabled: string;
+                    empty: {
+                        headers: string;
+                        runtimeValues: string;
+                    };
+                    errors: {
+                        abTestingKeyOutOfRange: string;
+                        duplicate: string;
+                        invalidName: string;
+                        invalidRuntimeValueName: string;
+                        notAnInteger: string;
+                        reserved: string;
+                        tooManyValues: string;
+                        valueTooLong: string;
+                    };
+                    fields: {
+                        abTestingKeyValueHint: string;
+                        dataType: string;
+                        initialValue: string;
+                        initialValueHint: string;
+                        name: string;
+                        noValue: string;
+                        clientWritable: string;
+                        clientWritableHint: string;
+                    };
+                    headings: {
+                        headers: string;
+                        runtimeValues: string;
+                    };
+                    limitReached: string;
+                    remove: string;
+                    tabs: {
+                        headers: string;
+                        runtimeValues: string;
+                    };
+                };
             };
         };
         validationStatusLabels: {
@@ -362,6 +512,36 @@ export interface flowsNS {
             unknownAuthor: string;
         };
     };
+    deviceRegistration: {
+        flowDisplayName: string;
+        notifications: {
+            fetchFlow: {
+                genericError: {
+                    description: string;
+                    message: string;
+                };
+            };
+            updateFlow: {
+                genericError: {
+                    description: string;
+                    message: string;
+                };
+                success: {
+                    description: string;
+                    message: string;
+                };
+            };
+        };
+        steps: {
+            end: {
+                description: string;
+                flowCompletionNotification: {
+                    label: string;
+                    hint: string;
+                };
+            };
+        };
+    };
     label?: string;
     passwordRecovery: {
         banner: {
@@ -377,6 +557,30 @@ export interface flowsNS {
                     label: string;
                     hint: string;
                 };
+                flowCompletionNotification: {
+                    label: string;
+                    hint: string;
+                };
+            };
+        };
+    };
+    profileUpdate: {
+        flowDisplayName: string;
+        notifications: {
+            updateProfileUpdateFlow: {
+                genericError: {
+                    description: string;
+                    message: string;
+                };
+                success: {
+                    description: string;
+                    message: string;
+                };
+            };
+        };
+        steps: {
+            end: {
+                description: string;
                 flowCompletionNotification: {
                     label: string;
                     hint: string;
@@ -407,6 +611,7 @@ export interface flowsNS {
         steps: {
             emailConfirmation: string;
             end: {
+                account: string;
                 description: string;
                 accountVerification: {
                     label: string;
@@ -426,6 +631,30 @@ export interface flowsNS {
                 autoLogin: {
                     label: string;
                     hint: string;
+                };
+                provisionTarget: {
+                    label: string;
+                    currentOrganization: {
+                        label: string;
+                        hint: string;
+                    };
+                    newOrganization: {
+                        label: string;
+                        hint: string;
+                    };
+                };
+                organization: {
+                    label: string;
+                    hint: string;
+                };
+                organizationRoles: {
+                    defaultRole: string;
+                    unavailable: string;
+                    label: string;
+                    placeholder: string;
+                    hint: string;
+                    fetchError: string;
+                    noPermission: string;
                 };
             };
         };

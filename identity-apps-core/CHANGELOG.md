@@ -1,5 +1,162 @@
 # @wso2is/identity-apps-core
 
+## 5.12.7
+
+### Patch Changes
+
+- [#11006](https://github.com/wso2/identity-apps/pull/11006) [`64be880cd151bb64c971a5824e1fa5c69e91239f`](https://github.com/wso2/identity-apps/commit/64be880cd151bb64c971a5824e1fa5c69e91239f) Thanks [@hwupathum](https://github.com/hwupathum)! - Bump commons-codec to 1.23.0.wso2v1
+
+## 5.12.6
+
+### Patch Changes
+
+- [#10995](https://github.com/wso2/identity-apps/pull/10995) [`9b525470d8c97f5c05fd2bd0baecb60234a48ffb`](https://github.com/wso2/identity-apps/commit/9b525470d8c97f5c05fd2bd0baecb60234a48ffb) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Show a waiting message during organization onboarding provisioning, and switch to a longer-wait message when it takes more than five seconds.
+
+## 5.12.5
+
+### Patch Changes
+
+- [#10977](https://github.com/wso2/identity-apps/pull/10977) [`9657b946d8e7949c65d445f80bff09c063317393`](https://github.com/wso2/identity-apps/commit/9657b946d8e7949c65d445f80bff09c063317393) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Show the remaining login attempts in the login failure message when enabled for the authentication endpoint
+
+## 5.12.4
+
+### Patch Changes
+
+- [#10980](https://github.com/wso2/identity-apps/pull/10980) [`28d8636f5f87ab5682de3c9e48f7de75e2093ed3`](https://github.com/wso2/identity-apps/commit/28d8636f5f87ab5682de3c9e48f7de75e2093ed3) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Retry the identity apps core release that failed at the Nexus staging step
+
+## 5.12.3
+
+### Patch Changes
+
+- [#10978](https://github.com/wso2/identity-apps/pull/10978) [`bd875219f325a07d3eddfba47b6afb224435b88b`](https://github.com/wso2/identity-apps/commit/bd875219f325a07d3eddfba47b6afb224435b88b) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Retry the identity apps core release that failed at the Nexus staging step
+
+## 5.12.2
+
+### Patch Changes
+
+- [#10973](https://github.com/wso2/identity-apps/pull/10973) [`37fb2a2bcbe49114f15157be571f52bf5f14fff7`](https://github.com/wso2/identity-apps/commit/37fb2a2bcbe49114f15157be571f52bf5f14fff7) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Release the login page background image changes of the identity apps core
+
+## 5.12.1
+
+### Patch Changes
+
+- [#10968](https://github.com/wso2/identity-apps/pull/10968) [`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Improve the login page background image: validate the image URL, cover the viewport on long pages, and apply the background styles only when an image is set
+
+- Updated dependencies [[`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548)]:
+  - @wso2is/common.branding.v1@2.31.1
+
+## 5.12.0
+
+### Minor Changes
+
+- [#10957](https://github.com/wso2/identity-apps/pull/10957) [`d8b50047ec71a0c4ae8969cb8c84e100206db208`](https://github.com/wso2/identity-apps/commit/d8b50047ec71a0c4ae8969cb8c84e100206db208) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add support for configuring a background image for the login pages through the branding theme
+
+### Patch Changes
+
+- Updated dependencies [[`d8b50047ec71a0c4ae8969cb8c84e100206db208`](https://github.com/wso2/identity-apps/commit/d8b50047ec71a0c4ae8969cb8c84e100206db208)]:
+  - @wso2is/common.branding.v1@2.31.0
+
+## 5.11.2
+
+### Patch Changes
+
+- [#10964](https://github.com/wso2/identity-apps/pull/10964) [`0d6428ff1a37fbf6c11edf3c0109582f6682f2a2`](https://github.com/wso2/identity-apps/commit/0d6428ff1a37fbf6c11edf3c0109582f6682f2a2) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Stop sending the cdsProfile claim from the self registration process page
+
+## 5.11.1
+
+### Patch Changes
+
+- [#10507](https://github.com/wso2/identity-apps/pull/10507) [`877595f63f3b3ab214ca90df7fa56a2be08fd08b`](https://github.com/wso2/identity-apps/commit/877595f63f3b3ab214ca90df7fa56a2be08fd08b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Pass the anonymous profile tracker in self registration and on each request that continues a registration flow
+
+## 5.11.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+## 5.10.0
+
+### Minor Changes
+
+- [#10921](https://github.com/wso2/identity-apps/pull/10921) [`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add the profile update screen to text branding
+
+### Patch Changes
+
+- Updated dependencies [[`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe)]:
+  - @wso2is/common.branding.v1@2.30.0
+
+## 5.9.1
+
+### Patch Changes
+
+- [#10918](https://github.com/wso2/identity-apps/pull/10918) [`e0e7c4b6c7f92b3699313e625bfe70c5cf6cc6c5`](https://github.com/wso2/identity-apps/commit/e0e7c4b6c7f92b3699313e625bfe70c5cf6cc6c5) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Store the A/B testing key of the execution flow page under `abTestingKey`, without binding it to the tenant
+
+## 5.9.0
+
+### Minor Changes
+
+- [#10899](https://github.com/wso2/identity-apps/pull/10899) [`e1738f423b89abc29af96cb9a3de0b001bdcf16f`](https://github.com/wso2/identity-apps/commit/e1738f423b89abc29af96cb9a3de0b001bdcf16f) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add flow handoff and profile update support to the execution flow page
+
+## 5.8.2
+
+### Patch Changes
+
+- [#10897](https://github.com/wso2/identity-apps/pull/10897) [`0be42c3f32828bf0768e32b4e01774f5ded16772`](https://github.com/wso2/identity-apps/commit/0be42c3f32828bf0768e32b4e01774f5ded16772) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Fix the organization handle input loading spinner and validation icon states.
+
+- Updated dependencies [[`0be42c3f32828bf0768e32b4e01774f5ded16772`](https://github.com/wso2/identity-apps/commit/0be42c3f32828bf0768e32b4e01774f5ded16772)]:
+  - @wso2is/theme@2.11.4
+
+## 5.8.1
+
+### Patch Changes
+
+- [#10787](https://github.com/wso2/identity-apps/pull/10787) [`6f9d70514f7abb0bc92e0a31e02e6725927e5fff`](https://github.com/wso2/identity-apps/commit/6f9d70514f7abb0bc92e0a31e02e6725927e5fff) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Resume a redirected flow in the accounts portal with the parameters its executor declared as required, when the external service returns them instead of a code and state
+
+## 5.8.0
+
+### Minor Changes
+
+- [#10890](https://github.com/wso2/identity-apps/pull/10890) [`575de49e6d88789969d548c53cd8683d7186c749`](https://github.com/wso2/identity-apps/commit/575de49e6d88789969d548c53cd8683d7186c749) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Register another device by scanning a QR code and entering the pairing code shown on it. Add a QR code component, per-phase component rules and device registration widgets and templates to the flow builders.
+
+## 5.7.0
+
+### Minor Changes
+
+- [#10838](https://github.com/wso2/identity-apps/pull/10838) [`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add flow variables for headers and runtime values, with an A/B testing key in the accounts portal
+
+## 5.6.4
+
+### Patch Changes
+
+- [#10792](https://github.com/wso2/identity-apps/pull/10792) [`05db050336fb115ddf7497c425e71b4a6b370ec3`](https://github.com/wso2/identity-apps/commit/05db050336fb115ddf7497c425e71b4a6b370ec3) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Add i18n strings for Incode identity verification errors to the accounts and authentication portals
+
+## 5.6.3
+
+### Patch Changes
+
+- [#10802](https://github.com/wso2/identity-apps/pull/10802) [`9e0935e4d069d8eeb9a34e3a02f82d97060e05da`](https://github.com/wso2/identity-apps/commit/9e0935e4d069d8eeb9a34e3a02f82d97060e05da) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Align organization handle validation rules with password validation styling in self-registration, including muted text, grey indicators, consistent spacing, and aligned wrapped text.
+
+- Updated dependencies [[`9e0935e4d069d8eeb9a34e3a02f82d97060e05da`](https://github.com/wso2/identity-apps/commit/9e0935e4d069d8eeb9a34e3a02f82d97060e05da)]:
+  - @wso2is/theme@2.11.2
+
+## 5.6.2
+
+### Patch Changes
+
+- [#10804](https://github.com/wso2/identity-apps/pull/10804) [`4c99902b93e4e51aa3756b9c342b7a667f5327db`](https://github.com/wso2/identity-apps/commit/4c99902b93e4e51aa3756b9c342b7a667f5327db) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Show the required indicator on radio group labels in the registration flow designer and signup page.
+
+## 5.6.1
+
+### Patch Changes
+
+- [#10796](https://github.com/wso2/identity-apps/pull/10796) [`d86e22bc107d065e7303291785ab3c2dcbfdb5e2`](https://github.com/wso2/identity-apps/commit/d86e22bc107d065e7303291785ab3c2dcbfdb5e2) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! -
+
+## 5.6.0
+
+### Minor Changes
+
+- [#10746](https://github.com/wso2/identity-apps/pull/10746) [`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Add organization onboarding fields, provisioning settings, role selection, and organization attribute selection in flow-extension access configuration.
+
 ## 5.5.6
 
 ### Patch Changes

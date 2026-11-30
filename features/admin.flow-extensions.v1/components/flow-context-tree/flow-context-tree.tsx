@@ -43,6 +43,7 @@ import { FlowExtensionConstants } from "../../constants/flow-extension-constants
 import { ReactComponent as LockIcon } from "../../resources/assets/images/icons/lock.svg";
 import AddClaimModal from "./add-claim-modal";
 import FlowContextTreeNode from "./flow-context-tree-node";
+import FlowExtensionAccessUtils from "./flow-extension-access-utils";
 import {
     AddEntryModalStateInterface,
     ContextPathOutputInterface,
@@ -180,6 +181,11 @@ const FieldConfigPanel: FunctionComponent<FieldConfigPanelProps> = ({
     const displayDataType: string = selectedNode?.dataType ?? "";
 
     const canDeleteNode: boolean = !readOnly && !!selectedNode?.canDelete;
+    // A runtime value or header applies to its flow type; the organization a flow onboards applies
+    // to registration only.
+    const hintFlowTypes: string[] = selectedNode?.flowType
+        ? [ selectedNode.flowType ]
+        : selectedNode?.applicableFlowTypes ?? [];
 
     const canExposeOp: boolean = !!selectedNode?.allowedOperations.includes("EXPOSE") && isLeaf;
     const canModifyOp: boolean = !!selectedNode?.allowedOperations.includes("MODIFY")
@@ -357,6 +363,26 @@ const FieldConfigPanel: FunctionComponent<FieldConfigPanelProps> = ({
                         </Alert>
                     ) }
 
+                    { hintFlowTypes.length > 0 && (
+                        <Alert
+                            severity={ selectedNode.notInFlow ? "warning" : "info" }
+                            sx={ { mt: 2 } }
+                            data-componentid={ `${componentId}-flow-type-hint` }
+                        >
+                            { t(
+                                selectedNode.notInFlow
+                                    ? "flowExtension:contextTree.fieldConfig.notInFlowWarning"
+                                    : "flowExtension:contextTree.fieldConfig.flowTypeHint",
+                                {
+                                    flowType: hintFlowTypes
+                                        .map((flowType: string) =>
+                                            FlowExtensionAccessUtils.getFlowTypeLabel(t, flowType))
+                                        .join(", ")
+                                }
+                            ) }
+                        </Alert>
+                    ) }
+
                     { showIdentityClaimWriteWarning && (
                         <Alert
                             severity="warning"
@@ -424,6 +450,10 @@ const FlowContextTree: FunctionComponent<FlowContextTreePropsInterface> = ({
     const [ allClaims, setAllClaims ] = useState<Claim[]>([]);
     const [ isClaimsLoading, setIsClaimsLoading ] = useState<boolean>(true);
 
+    /**
+     * Display names of claims, keyed by claim URI. An access config stores paths only, so a claim
+     * restored on reload has nothing but its URI to be named after.
+     */
     const claimDisplayNames: Map<string, string> = useMemo(() => {
         const map: Map<string, string> = new Map();
 
@@ -557,7 +587,9 @@ const FlowContextTree: FunctionComponent<FlowContextTreePropsInterface> = ({
     }, []);
 
     const handleDelete = useCallback((key: string): void => {
-        setTree((prev: TreeNodeStateInterface[]) => deleteNode(prev, key));
+        // A flow type group goes with its last runtime value or header.
+        setTree((prev: TreeNodeStateInterface[]) =>
+            FlowExtensionAccessUtils.pruneEmptyFlowTypeGroups(deleteNode(prev, key)));
     }, []);
 
     const handleAddChild = useCallback((node: TreeNodeStateInterface): void => {

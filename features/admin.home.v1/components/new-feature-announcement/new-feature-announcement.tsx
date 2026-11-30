@@ -23,7 +23,7 @@ import Paper from "@oxygen-ui/react/Paper";
 import Typography from "@oxygen-ui/react/Typography";
 import { ChevronRightIcon } from "@oxygen-ui/react-icons";
 import { FeatureAccessConfigInterface, FeatureFlagsInterface } from "@wso2is/access-control";
-import { CDSConfig, useCDSConfig } from "@wso2is/admin.cds.v1";
+import { UseCDSEnabledReturnInterface, useCDSEnabled } from "@wso2is/admin.cds.v1";
 import { isCDSUnifiedProfileViewEnabled } from "@wso2is/admin.cds.v1/utils/ui-mode-utils";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
 import { history } from "@wso2is/admin.core.v1/helpers/history";
@@ -212,10 +212,10 @@ export const FeatureCarousel = () => {
         state.config.ui.features?.customerDataService);
     const isCDSFeatureEnabled: boolean = customerDataServiceFeatureConfig?.enabled ?? false;
     const {
-        data: cdsConfig,
+        isEnabled: isCDSEnabled,
         isLoading: isCDSConfigFetchRequestLoading
-    } = useCDSConfig<CDSConfig>(isCDSFeatureEnabled);
-    const isCDSEnabledForOrganization: boolean = isCDSFeatureEnabled && (cdsConfig?.cds_enabled ?? false);
+    }: UseCDSEnabledReturnInterface = useCDSEnabled(isCDSFeatureEnabled);
+    const isCDSEnabledForOrganization: boolean = isCDSFeatureEnabled && isCDSEnabled;
     const isCDSUnifiedProfileView: boolean = isCDSUnifiedProfileViewEnabled();
 
 
@@ -276,7 +276,7 @@ export const FeatureCarousel = () => {
             id: CUSTOMER_DATA_SERVICE_FEATURE_ID,
             illustration: <Box className="customer-data-service-box">
                 <img
-                    alt="Customer data service"
+                    alt="Customer data directory"
                     data-componentid="customer-data-service-illustration"
                     src={ CustomerDataServiceIllustration }
                 />
@@ -299,7 +299,7 @@ export const FeatureCarousel = () => {
                 setSelectedPreviewFeatureToShow(CUSTOMER_DATA_SERVICE_FEATURE_ID);
                 setShowPreviewFeaturesModal(true);
             },
-            title: `Customer Data Services for ${ productName }`
+            title: `Customer Data Directory for ${ productName }`
         },
         agentFeatureConfig?.enabled && {
             description: "Extend your identity management to autonomous agents and AI systems",

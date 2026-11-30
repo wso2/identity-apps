@@ -25,6 +25,7 @@ import AppleExecution from "./apple-execution";
 import DigitalWalletExecution from "./digital-wallet-execution";
 import ExtensionExecution from "./extension-execution";
 import FacebookExecution from "./facebook-execution";
+import FlowHandoffExecution from "./flow-handoff-execution";
 import GithubExecution from "./github-execution";
 import GoogleExecution from "./google-execution";
 import FlowExtensionExecution from "./flow-extension-execution";
@@ -133,6 +134,12 @@ const ExecutionFactory: FC<ExecutionFactoryPropsInterface> = ({
         );
     }
 
+    if ((resource.data?.action as any)?.executor?.name === ExecutionTypes.FlowHandoff) {
+        return (
+            <FlowHandoffExecution resource={ resource } />
+        );
+    }
+
     if ((resource.data?.action as any)?.executor?.name === ExecutionTypes.FlowExtension) {
         return (
             <FlowExtensionExecution resource={ resource } />
@@ -149,7 +156,14 @@ const ExecutionFactory: FC<ExecutionFactoryPropsInterface> = ({
 
     if (isContributedByExtension) {
         return (
-            <ExtensionExecution resource={ resource } />
+            <ExtensionExecution
+                resource={ resource }
+                className={
+                    resource?.data?.action?.executor?.name === ExecutionTypes.DeviceRegistration
+                        ? "device-registration"
+                        : undefined
+                }
+            />
         );
     }
 

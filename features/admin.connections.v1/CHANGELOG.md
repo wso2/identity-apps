@@ -1,5 +1,55 @@
 # @wso2is/admin.connections.v1
 
+## 2.44.1
+
+### Patch Changes
+
+- [#10950](https://github.com/wso2/identity-apps/pull/10950) [`c5ae76c16c37a7769397ae075bb92141714c4042`](https://github.com/wso2/identity-apps/commit/c5ae76c16c37a7769397ae075bb92141714c4042) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Improve the spacing of the Authsignal connection settings form and label the regions by their data center location
+
+- Updated dependencies [[`c5ae76c16c37a7769397ae075bb92141714c4042`](https://github.com/wso2/identity-apps/commit/c5ae76c16c37a7769397ae075bb92141714c4042)]:
+  - @wso2is/admin.identity-providers.v1@2.30.1
+  - @wso2is/i18n@2.63.5
+
+## 2.44.0
+
+### Minor Changes
+
+- [#10903](https://github.com/wso2/identity-apps/pull/10903) [`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add Authsignal local authenticator tile to the connections page and its icon to the login page
+
+### Patch Changes
+
+- Updated dependencies [[`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e)]:
+  - @wso2is/admin.applications.v1@2.46.2
+  - @wso2is/admin.identity-providers.v1@2.30.0
+  - @wso2is/i18n@2.62.1
+
+## 2.43.6
+
+### Patch Changes
+
+- [#10858](https://github.com/wso2/identity-apps/pull/10858) [`0421a0db2edb71f2f0e7849325cafb9e1adce0bc`](https://github.com/wso2/identity-apps/commit/0421a0db2edb71f2f0e7849325cafb9e1adce0bc) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Explain the resident application association when a connection cannot be deleted
+
+- Updated dependencies [[`0421a0db2edb71f2f0e7849325cafb9e1adce0bc`](https://github.com/wso2/identity-apps/commit/0421a0db2edb71f2f0e7849325cafb9e1adce0bc)]:
+  - @wso2is/i18n@2.57.1
+
+## 2.43.5
+
+### Patch Changes
+
+- [#10811](https://github.com/wso2/identity-apps/pull/10811) [`d507890c640533f892f92547556c52b2dd3c936e`](https://github.com/wso2/identity-apps/commit/d507890c640533f892f92547556c52b2dd3c936e) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Hide the groups, outbound provisioning, Just-in-Time provisioning and advanced tabs for Incode identity verification
+  connections
+- Updated dependencies [[`d507890c640533f892f92547556c52b2dd3c936e`](https://github.com/wso2/identity-apps/commit/d507890c640533f892f92547556c52b2dd3c936e)]:
+  - @wso2is/admin.extensions.v1@2.44.3
+
+## 2.43.4
+
+### Patch Changes
+
+- Updated dependencies [[`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4)]:
+  - @wso2is/admin.flow-extensions.v1@0.2.0
+  - @wso2is/i18n@2.49.0
+  - @wso2is/admin.core.v1@2.61.1
+
 ## 2.43.3
 
 ### Patch Changes

@@ -16,6 +16,8 @@
  * under the License.
  */
 
+import { ResourceOrigin } from "./organization-management";
+
 /**
  * What kind of value an attribute holds. The type decides three things at once: how the
  * value is normalized, which comparison runs against it, and which keys it is indexed
@@ -114,10 +116,13 @@ export interface UnificationRuleModel {
      * Read-only. Derived from `attribute_type` by the server.
      */
     mismatch_strength?: EvidenceStrength;
+    // Organization management: OWNED, or SHARED by a parent organization.
+    origin?: ResourceOrigin;
 }
 
 /**
- * Only these fields can be updated.
+ * Only these fields can be updated. The rule name cannot change, because merges record it as
+ * the reason that two profiles were combined.
  *
  * Changing `attribute_type` or `unification_method` changes which keys the attribute is
  * indexed under, so the server rebuilds the blocking index for the rule when either moves.

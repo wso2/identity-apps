@@ -21,6 +21,8 @@ import TextField from "@oxygen-ui/react/TextField";
 import {
     CommonResourcePropertiesPropsInterface
 } from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/resource-properties";
+// eslint-disable-next-line max-len
+import AuthsignalProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/authsignal-properties/authsignal-properties";
 import FlowExtensionProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/flow-extension-properties/flow-extension-properties";
 import { FieldKey, FieldValue } from "@wso2is/admin.flow-builder-core.v1/models/base";
 import { Element, ElementCategories, ElementTypes } from "@wso2is/admin.flow-builder-core.v1/models/elements";
@@ -30,10 +32,11 @@ import useExtensionExecutor from "@wso2is/admin.flow-builder-core.v1/hooks/use-e
 import { ExtensionExecutorInterface } from "@wso2is/admin.flow-builder-core.v1/models/metadata";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import isEmpty from "lodash-es/isEmpty";
+// eslint-disable-next-line max-len
+import RuleDecisionProperties from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/rule-decision-properties/rule-decision-properties";
 import React, { ChangeEvent, FunctionComponent, ReactElement, useMemo } from "react";
 import ButtonExtendedProperties from "./extended-properties/button-extended-properties";
 import FieldExtendedProperties from "./extended-properties/field-extended-properties";
-import RulesProperties from "./nodes/rules-properties";
 import ResourcePropertyFactory from "./resource-property-factory";
 import FlowCompletionProperties from "./steps/end/flow-completion-properties";
 import FederationProperties from "./steps/execution/federation-properties";
@@ -160,13 +163,10 @@ const ResourceProperties: FunctionComponent<ResourcePropertiesPropsInterface> = 
                 </>
             );
         case StepCategories.Decision:
-            if (resource.type === StepTypes.Rule) {
-                return (
-                    <>
-                        { renderElementId() }
-                        <RulesProperties />
-                    </>
-                );
+            if (resource.type === StepTypes.RuleEvaluation) {
+                // The id is rendered by the branch list itself, so that opening a branch leaves the
+                // panel showing only that branch.
+                return <RuleDecisionProperties resource={ resource } />;
             }
 
             break;
@@ -178,6 +178,21 @@ const ResourceProperties: FunctionComponent<ResourcePropertiesPropsInterface> = 
                         <FlowExtensionProperties
                             resource={ resource }
                             data-componentid="flow-extension-properties"
+                            onChange={ onChange }
+                        />
+                        { renderElementPropertyFactory() }
+                    </>
+                );
+            }
+
+            // Matching against the server metadata keeps this to deployments with the Authsignal connector.
+            if (extensionExecutor?.name === ExecutionTypes.Authsignal) {
+                return (
+                    <>
+                        { renderElementId() }
+                        <AuthsignalProperties
+                            resource={ resource }
+                            data-componentid="authsignal-properties"
                             onChange={ onChange }
                         />
                         { renderElementPropertyFactory() }

@@ -1,5 +1,232 @@
 # @wso2is/admin.core.v1
 
+## 2.65.4
+
+### Patch Changes
+
+- [#10996](https://github.com/wso2/identity-apps/pull/10996) [`3ea9eddb45e90e749414d5dba12f85cd676c1ea3`](https://github.com/wso2/identity-apps/commit/3ea9eddb45e90e749414d5dba12f85cd676c1ea3) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Move the Customer Data Service profiles, profile attributes and unification rules pages under /customer-data, so that refreshing these pages no longer redirects to the getting started page
+
+## 2.65.3
+
+### Patch Changes
+
+- [#10990](https://github.com/wso2/identity-apps/pull/10990) [`e8e6a3e2b51a7f01014f05165c0470ec46c23046`](https://github.com/wso2/identity-apps/commit/e8e6a3e2b51a7f01014f05165c0470ec46c23046) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Let the Customer Data Service toggle enable CDS through the Identity Server when the Console cannot read the CDS configuration yet, as before the first enable with service credentials, and remove the Customer Data Service from the preview features
+
+- Updated dependencies [[`e8e6a3e2b51a7f01014f05165c0470ec46c23046`](https://github.com/wso2/identity-apps/commit/e8e6a3e2b51a7f01014f05165c0470ec46c23046)]:
+  - @wso2is/admin.cds.v1@1.14.1
+  - @wso2is/admin.users.v1@2.39.19
+
+## 2.65.2
+
+### Patch Changes
+
+- [#10782](https://github.com/wso2/identity-apps/pull/10782) [`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Allow organizations to create application roles and use their organization roles for shared applications when the owner enables organization custom roles.
+
+- Updated dependencies [[`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8)]:
+  - @wso2is/admin.applications.v1@2.46.3
+  - @wso2is/admin.extensions.v1@2.44.4
+  - @wso2is/admin.roles.v2@2.27.389
+  - @wso2is/i18n@2.63.7
+
+## 2.65.1
+
+### Patch Changes
+
+- [#10904](https://github.com/wso2/identity-apps/pull/10904) [`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add an option to get and set the CDS status with the Identity Server configuration API
+
+- Updated dependencies [[`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b)]:
+  - @wso2is/admin.cds.v1@1.14.0
+  - @wso2is/admin.users.v1@2.39.18
+
+## 2.65.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/admin.device-registration-flow-builder.v1@1.0.0
+  - @wso2is/admin.flows.v1@1.3.0
+  - @wso2is/admin.flow-builder-core.v1@0.18.0
+  - @wso2is/admin.sms-templates.v1@1.2.0
+  - @wso2is/i18n@2.63.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.4
+  - @wso2is/admin.branding.v1@2.34.1
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.6
+  - @wso2is/admin.profile-update-flow-builder.v1@1.0.1
+  - @wso2is/admin.registration-flow-builder.v1@0.16.4
+  - @wso2is/admin.users.v1@2.39.12
+
+## 2.64.0
+
+### Minor Changes
+
+- [#10780](https://github.com/wso2/identity-apps/pull/10780) [`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add profile update flow to the Console
+
+### Patch Changes
+
+- Updated dependencies [[`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83)]:
+  - @wso2is/admin.profile-update-flow-builder.v1@1.0.0
+  - @wso2is/admin.sms-templates.v1@1.1.0
+  - @wso2is/admin.flows.v1@1.2.0
+  - @wso2is/admin.branding.v1@2.33.0
+  - @wso2is/i18n@2.61.0
+
+## 2.63.7
+
+### Patch Changes
+
+- Updated dependencies [[`89d2dc5c4f601e2bea343ff4c598ccf39061d97e`](https://github.com/wso2/identity-apps/commit/89d2dc5c4f601e2bea343ff4c598ccf39061d97e)]:
+  - @wso2is/admin.flow-builder-core.v1@0.17.0
+  - @wso2is/admin.flows.v1@1.1.0
+  - @wso2is/i18n@2.60.0
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.5
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.3
+  - @wso2is/admin.branding.v1@2.32.182
+  - @wso2is/admin.registration-flow-builder.v1@0.16.3
+  - @wso2is/admin.users.v1@2.39.10
+
+## 2.63.6
+
+### Patch Changes
+
+- Updated dependencies [[`575de49e6d88789969d548c53cd8683d7186c749`](https://github.com/wso2/identity-apps/commit/575de49e6d88789969d548c53cd8683d7186c749)]:
+  - @wso2is/admin.flow-builder-core.v1@0.16.0
+  - @wso2is/admin.registration-flow-builder.v1@0.16.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.0
+  - @wso2is/i18n@2.59.0
+  - @wso2is/admin.branding.v1@2.32.181
+  - @wso2is/admin.flows.v1@1.0.186
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.2
+  - @wso2is/admin.users.v1@2.39.8
+
+## 2.63.5
+
+### Patch Changes
+
+- [#10878](https://github.com/wso2/identity-apps/pull/10878) [`4385d2245ec7a5ac2fe43ea2868d35630cb9301f`](https://github.com/wso2/identity-apps/commit/4385d2245ec7a5ac2fe43ea2868d35630cb9301f) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Enable the flow extension edit route in sub organizations
+
+## 2.63.4
+
+### Patch Changes
+
+- [#10751](https://github.com/wso2/identity-apps/pull/10751) [`3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07`](https://github.com/wso2/identity-apps/commit/3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add organization management support to the Customer Data Service pages: an Organization Settings page with the organization sync and the organization access, share settings for profile attributes and unification rules, shared and inherited attributes and rules, and the Customer Data pages in child organizations
+
+- Updated dependencies [[`3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07`](https://github.com/wso2/identity-apps/commit/3ae52dfac2943baf2b39db6e1f4b8a2b7414bc07)]:
+  - @wso2is/admin.cds.v1@1.8.0
+  - @wso2is/i18n@2.56.1
+  - @wso2is/admin.users.v1@2.39.3
+
+## 2.63.3
+
+### Patch Changes
+
+- [#10813](https://github.com/wso2/identity-apps/pull/10813) [`e49fb0139b22e75eb25bef49749386597ec719e3`](https://github.com/wso2/identity-apps/commit/e49fb0139b22e75eb25bef49749386597ec719e3) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - fix: Show billing portal and upgrade links for users with more than 15 tenants
+
+- Updated dependencies [[`e49fb0139b22e75eb25bef49749386597ec719e3`](https://github.com/wso2/identity-apps/commit/e49fb0139b22e75eb25bef49749386597ec719e3)]:
+  - @wso2is/admin.feature-gate.v1@1.12.1
+  - @wso2is/admin.subscription.v1@1.5.232
+  - @wso2is/admin.tenants.v1@2.29.34
+
+## 2.63.2
+
+### Patch Changes
+
+- [#10838](https://github.com/wso2/identity-apps/pull/10838) [`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add flow variables for headers and runtime values, with an A/B testing key in the accounts portal
+
+- Updated dependencies [[`c894cac48f1f9682f0718d71742986c10c0701b5`](https://github.com/wso2/identity-apps/commit/c894cac48f1f9682f0718d71742986c10c0701b5)]:
+  - @wso2is/admin.flow-builder-core.v1@0.15.0
+  - @wso2is/admin.registration-flow-builder.v1@0.15.0
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.4.0
+  - @wso2is/i18n@2.55.1
+  - @wso2is/admin.branding.v1@2.32.179
+  - @wso2is/admin.flows.v1@1.0.185
+  - @wso2is/admin.users.v1@2.39.2
+
+## 2.63.1
+
+### Patch Changes
+
+- Updated dependencies [[`eeacfebf1353235777742e170ea2f21b8e7e7471`](https://github.com/wso2/identity-apps/commit/eeacfebf1353235777742e170ea2f21b8e7e7471)]:
+  - @wso2is/admin.flow-builder-core.v1@0.14.0
+  - @wso2is/admin.registration-flow-builder.v1@0.14.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.3.0
+  - @wso2is/i18n@2.54.0
+  - @wso2is/admin.branding.v1@2.32.178
+  - @wso2is/admin.flows.v1@1.0.184
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.3.1
+  - @wso2is/admin.users.v1@2.39.1
+
+## 2.63.0
+
+### Minor Changes
+
+- [#10831](https://github.com/wso2/identity-apps/pull/10831) [`d65b384d67c8cde92c5a28396b03c4a0bccc746e`](https://github.com/wso2/identity-apps/commit/d65b384d67c8cde92c5a28396b03c4a0bccc746e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add a devices tab to the user edit page in the console
+
+### Patch Changes
+
+- Updated dependencies [[`d65b384d67c8cde92c5a28396b03c4a0bccc746e`](https://github.com/wso2/identity-apps/commit/d65b384d67c8cde92c5a28396b03c4a0bccc746e)]:
+  - @wso2is/admin.devices.v1@0.1.0
+  - @wso2is/admin.users.v1@2.39.0
+  - @wso2is/i18n@2.53.0
+
+## 2.62.1
+
+### Patch Changes
+
+- Updated dependencies [[`4329239b404cb7eafe34a2bd8e0f9045bb890250`](https://github.com/wso2/identity-apps/commit/4329239b404cb7eafe34a2bd8e0f9045bb890250)]:
+  - @wso2is/admin.device-policies.v1@0.2.0
+  - @wso2is/i18n@2.52.0
+
+## 2.62.0
+
+### Minor Changes
+
+- [#10814](https://github.com/wso2/identity-apps/pull/10814) [`f469c62110b3dc6ec52dcdf911ef0fbddda45443`](https://github.com/wso2/identity-apps/commit/f469c62110b3dc6ec52dcdf911ef0fbddda45443) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add device assurance policy list and view pages to the console
+
+### Patch Changes
+
+- Updated dependencies [[`f469c62110b3dc6ec52dcdf911ef0fbddda45443`](https://github.com/wso2/identity-apps/commit/f469c62110b3dc6ec52dcdf911ef0fbddda45443)]:
+  - @wso2is/admin.device-policies.v1@0.1.0
+  - @wso2is/admin.rules.v1@0.7.55
+  - @wso2is/admin.server-configurations.v1@2.40.0
+  - @wso2is/i18n@2.51.0
+
+## 2.61.2
+
+### Patch Changes
+
+- [#10784](https://github.com/wso2/identity-apps/pull/10784) [`82708b9dd3a1b64b899c0149b8f7d08b248bd62f`](https://github.com/wso2/identity-apps/commit/82708b9dd3a1b64b899c0149b8f7d08b248bd62f) Thanks [@ashanthamara](https://github.com/ashanthamara)! - Add decision steps to the flow builder, which route a flow to one of its branches by rules on the flow's data
+
+- Updated dependencies [[`82708b9dd3a1b64b899c0149b8f7d08b248bd62f`](https://github.com/wso2/identity-apps/commit/82708b9dd3a1b64b899c0149b8f7d08b248bd62f)]:
+  - @wso2is/admin.ask-password-flow-builder.v1@1.2.0
+  - @wso2is/admin.flow-builder-core.v1@0.13.0
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.3.0
+  - @wso2is/admin.registration-flow-builder.v1@0.13.0
+  - @wso2is/admin.rules.v1@0.7.54
+  - @wso2is/i18n@2.49.4
+  - @wso2is/admin.branding.v1@2.32.177
+  - @wso2is/admin.flows.v1@1.0.183
+  - @wso2is/admin.users.v1@2.38.62
+
+## 2.61.1
+
+### Patch Changes
+
+- Updated dependencies [[`15dfc4d39d846c90072e69d8759eeac0f216e5d4`](https://github.com/wso2/identity-apps/commit/15dfc4d39d846c90072e69d8759eeac0f216e5d4)]:
+  - @wso2is/admin.flow-builder-core.v1@0.12.0
+  - @wso2is/admin.registration-flow-builder.v1@0.12.0
+  - @wso2is/i18n@2.49.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.1.220
+  - @wso2is/admin.branding.v1@2.32.176
+  - @wso2is/admin.flows.v1@1.0.182
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.2.4
+  - @wso2is/admin.users.v1@2.38.61
+  - @wso2is/admin.connections.v1@2.43.4
+
 ## 2.61.0
 
 ### Minor Changes

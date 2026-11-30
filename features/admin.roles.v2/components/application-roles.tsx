@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2023-2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2023-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -16,6 +16,7 @@
  * under the License.
  */
 
+import { Theme } from "@mui/material/styles";
 import Autocomplete, {
     AutocompleteRenderGetTagProps,
     AutocompleteRenderInputParams
@@ -30,11 +31,10 @@ import { updateApplicationDetails } from "@wso2is/admin.applications.v1/api/appl
 import { useGetApplication } from "@wso2is/admin.applications.v1/api/use-get-application";
 import { ApplicationInterface } from "@wso2is/admin.applications.v1/models/application";
 import { history } from "@wso2is/admin.core.v1/helpers/history";
-import { RequestErrorInterface } from "@wso2is/admin.core.v1/hooks/use-request";
 import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { AlertLevels, IdentifiableComponentInterface,
-    HttpErrorResponseDataInterface
+    HttpErrorResponseDataInterface, RolePropertyInterface
 } from "@wso2is/core/models";
 import { addAlert } from "@wso2is/core/store";
 import {
@@ -50,9 +50,11 @@ import { AxiosError, AxiosResponse } from "axios";
 import React, {
     FunctionComponent,
     HTMLAttributes,
+    MutableRefObject,
     ReactElement,
     SyntheticEvent,
     useEffect,
+    useRef,
     useState
 } from "react";
 import { useTranslation } from "react-i18next";
@@ -61,14 +63,14 @@ import { Dispatch } from "redux";
 import { Grid, Icon } from "semantic-ui-react";
 import { AutoCompleteRenderOption } from "./auto-complete-render-option";
 import { ApplicationRoleWizard } from "./wizard-updated/application-role-wizard";
-import { getApplicationRolesByAudience } from "../api/roles";
-import { RoleAudienceTypes } from "../constants/role-constants";
-import useGetApplicationRolesByAudienceV3 from "../hooks/use-get-application-roles-by-audience-v3";
+import { deleteRoleById, deleteRoleByIdV3, getAllApplicationRolesByAudience } from "../api/roles";
+import { RoleAudienceTypes, RoleConstants } from "../constants/role-constants";
 import {
     AssociatedRolesPatchObjectInterface,
-    BasicRoleInterface, RolesV2Interface,
-    RolesV2ResponseInterface
+    BasicRoleInterface,
+    RolesV2Interface
 } from "../models/roles";
+import { addNewlyListedRoles, addRoleIfMissing } from "../utils/application-roles-utils";
 
 
 interface ApplicationRolesSettingsInterface extends IdentifiableComponentInterface {
@@ -80,6 +82,14 @@ interface ApplicationRolesSettingsInterface extends IdentifiableComponentInterfa
      * Make the component read only.
      */
     readOnly?: boolean;
+    /**
+     * Whether the application is a shared application in an organization.
+     */
+    isSharedApplication?: boolean;
+    /**
+     * Whether organization custom roles are enabled for the shared application.
+     */
+    isOrganizationCustomRolesEnabled?: boolean;
     /**
      * Original template ID of the application for which the roles are created.
      */
@@ -96,6 +106,8 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
 ): ReactElement => {
 
     const {
+        isOrganizationCustomRolesEnabled = false,
+        isSharedApplication = false,
         onUpdate,
         originalTemplateId,
         readOnly,
@@ -127,6 +139,13 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
     const [ activeOption, setActiveOption ] = useState<BasicRoleInterface>(undefined);
 
     const [ showWizard, setShowWizard ] = useState<boolean>(false);
+    // Null until the roles are fetched, as inherited roles cannot be identified before that.
+    const [ inheritedRoleIds, setInheritedRoleIds ] = useState<Set<string> | null>(null);
+
+    // IDs of the roles the selection already accounts for: the application's associated roles when the tab
+    // loaded, and every role listed since. A listed role that is not in it was associated with the application
+    // elsewhere, so it is added to the selection.
+    const knownRoleIdsRef: MutableRefObject<Set<string>> = useRef<Set<string>>(new Set<string>());
 
     const featureConfig: FeatureConfigInterface = useSelector((state: AppState) => state?.config?.ui?.features);
     const userRolesV3FeatureConfig: FeatureAccessConfigInterface = useSelector(
@@ -135,6 +154,11 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
     const userRolesV3FeatureEnabled: boolean = useSelector(
         (state: AppState) => state?.config?.ui?.features?.userRolesV3?.enabled
     );
+    const isOrganizationCustomRolesFeatureEnabled: boolean = useSelector(
+        (state: AppState) => state?.config?.ui?.isOrganizationCustomRolesFeatureEnabled
+    );
+    const isCustomRoleCreationAllowed: boolean = isOrganizationCustomRolesFeatureEnabled
+        && isOrganizationCustomRolesEnabled;
 
     const hasRoleCreatePermissions: boolean = useRequiredScopes(
         userRolesV3FeatureEnabled
@@ -142,32 +166,21 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
             : featureConfig?.userRoles?.scopes?.create
     );
 
-    // Use the SWR hook for V3 API or fallback to direct API call for legacy
-    const {
-        isLoading: isRolesV3Loading,
-        mutate: mutateRolesV3
-    } = useGetApplicationRolesByAudienceV3(
-        roleAudience,
-        appId,
-        null,
-        null,
-        null,
-        "users,groups,permissions,associatedApplications",
-        userRolesV3FeatureEnabled
-    );
-
     /**
      * Fetch application roles on component load and audience switch.
      */
     useEffect(() => {
+        const associatedRoles: BasicRoleInterface[] = roleAudience === application?.associatedRoles?.allowedAudience
+            ? application?.associatedRoles?.roles ?? []
+            : [];
+
+        knownRoleIdsRef.current = new Set<string>(
+            associatedRoles.map((role: BasicRoleInterface): string => role.id)
+        );
+        setSelectedRoles(associatedRoles);
+        setInitialSelectedRoles(associatedRoles);
+        setInheritedRoleIds(null);
         getApplicationRoles();
-        if (roleAudience === application?.associatedRoles?.allowedAudience) {
-            setSelectedRoles(application?.associatedRoles?.roles);
-            setInitialSelectedRoles(application?.associatedRoles?.roles);
-        } else {
-            setSelectedRoles([]);
-            setInitialSelectedRoles([]);
-        }
     }, [ roleAudience ]);
 
     /**
@@ -190,29 +203,92 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
     };
 
     /**
-     * Fetch application roles.
+     * Resolve the IDs of roles inherited from the parent organization.
+     *
+     * @param roles - Roles of the application.
+     * @returns IDs of the inherited roles.
      */
-    const getApplicationRoles = (shouldUpdateSelectedRolesList?: boolean): void => {
-        if (userRolesV3FeatureEnabled) {
-            // For V3 API, trigger fresh data fetch via SWR mutate
-            mutateRolesV3().then((response: AxiosResponse<RolesV2ResponseInterface>) => {
-                if (response?.data?.Resources) {
-                    const rolesArray: BasicRoleInterface[] = [];
+    const resolveInheritedRoleIds = (roles: RolesV2Interface[]): Set<string> => {
+        return new Set<string>(roles
+            ?.filter((role: RolesV2Interface) => role?.properties?.some(
+                (property: RolePropertyInterface) =>
+                    property?.name === RoleConstants.IS_SHARED_ROLE && property?.value === "true"))
+            .map((role: RolesV2Interface) => role.id) ?? []);
+    };
 
-                    response.data?.Resources?.forEach((role: RolesV2Interface) => {
-                        rolesArray.push({
-                            id: role?.id,
-                            name: role?.displayName
-                        });
-                    });
+    /**
+     * Check whether the role is inherited from the parent organization.
+     *
+     * @param role - Role to check.
+     * @returns True if the role is inherited.
+     */
+    const isInheritedRole = (role: BasicRoleInterface): boolean => {
+        // Treat every role as inherited until the roles are fetched, so none can be removed.
+        return isSharedApplication && (inheritedRoleIds === null || inheritedRoleIds.has(role?.id));
+    };
 
-                    setRoleList(rolesArray);
+    // Shared application roles are editable only for application audience custom roles.
+    const isRoleAssignmentReadOnly: boolean = readOnly || (isSharedApplication
+        && (inheritedRoleIds === null
+            || !isOrganizationCustomRolesFeatureEnabled
+            || roleAudience !== RoleAudienceTypes.APPLICATION
+            || (!isOrganizationCustomRolesEnabled
+                && !(initialSelectedRoles ?? []).some((role: BasicRoleInterface) => !isInheritedRole(role)))));
 
-                    if (shouldUpdateSelectedRolesList) {
-                        setSelectedRoles(rolesArray);
-                    }
+    /**
+     * Fetch all the roles of the selected audience.
+     *
+     * The server has already associated the listed roles that are not known yet, and the role created from this
+     * tab, with the application, so they are added to the selection. The listing is only used to add roles: it
+     * can miss a role, so it is not used to drop any.
+     *
+     * @param createdRole - Role created from this tab, if any.
+     * @param shouldReplaceSelectedRoles - Replace the selection with the listed roles. Only used for shared
+     * applications after deleting roles, as their update deletes roles explicitly and never sends the selection.
+     */
+    const getApplicationRoles = (createdRole?: BasicRoleInterface, shouldReplaceSelectedRoles?: boolean): void => {
+        // The role options are only used to edit the APPLICATION audience roles. Skip paging through the roles
+        // when they would not be used.
+        if (readOnly || roleAudience !== RoleAudienceTypes.APPLICATION) {
+            setRoleList([]);
+
+            return;
+        }
+
+        setIsLoading(true);
+
+        getAllApplicationRolesByAudience(roleAudience, appId, "users,groups,permissions,associatedApplications",
+            userRolesV3FeatureEnabled)
+            .then((roles: RolesV2Interface[]): void => {
+                const rolesArray: BasicRoleInterface[] = roles.map((role: RolesV2Interface): BasicRoleInterface => ({
+                    id: role?.id,
+                    name: role?.displayName
+                }));
+                const knownRoleIds: Set<string> = knownRoleIdsRef.current;
+                const addAssociatedRoles = (currentRoles: BasicRoleInterface[]): BasicRoleInterface[] =>
+                    addRoleIfMissing(addNewlyListedRoles(currentRoles, rolesArray, knownRoleIds), createdRole);
+
+                // Keep the earlier IDs too, so a role that a listing misses cannot look new in a later one.
+                knownRoleIdsRef.current = new Set<string>([
+                    ...Array.from(knownRoleIds),
+                    ...rolesArray.map((role: BasicRoleInterface): string => role.id)
+                ]);
+                setRoleList(rolesArray);
+                setInheritedRoleIds(resolveInheritedRoleIds(roles));
+
+                if (shouldReplaceSelectedRoles) {
+                    setSelectedRoles(rolesArray);
+                    setInitialSelectedRoles(rolesArray);
+
+                    return;
                 }
-            }).catch((error: AxiosError<RequestErrorInterface>) => {
+
+                setSelectedRoles(addAssociatedRoles);
+                setInitialSelectedRoles(addAssociatedRoles);
+            })
+            .catch((error: AxiosError<HttpErrorResponseDataInterface>) => {
+                setInheritedRoleIds(null);
+
                 if (error?.response?.data?.description) {
                     dispatch(addAlert({
                         description: error?.response?.data?.description ??
@@ -236,56 +312,90 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                 }));
 
                 setRoleList([]);
+            })
+            .finally((): void => {
+                setIsLoading(false);
             });
-        } else {
-            // For legacy API, use direct API call
-            setIsLoading(true);
-            getApplicationRolesByAudience(roleAudience, appId, null, null, null,
-                "users,groups,permissions,associatedApplications")
-                .then((response: RolesV2ResponseInterface) => {
-                    const rolesArray: BasicRoleInterface[] = [];
+    };
 
-                    response?.Resources?.forEach((role: RolesV2Interface) => {
-                        rolesArray.push({
-                            id: role?.id,
-                            name: role?.displayName
-                        });
-                    });
+    /**
+     * Handle shared application role updates, deleting the removed custom roles.
+     */
+    const handleSharedApplicationRolesUpdate = (): void => {
+        const removedRoles: BasicRoleInterface[] = (initialSelectedRoles ?? []).filter(
+            (initialRole: BasicRoleInterface) => !isInheritedRole(initialRole)
+                && !selectedRoles?.find((role: BasicRoleInterface) => role.id === initialRole.id));
 
-                    setRoleList(rolesArray);
+        if (removedRoles.length === 0) {
+            // Shared application roles are associated automatically, so only refresh them.
+            getApplicationRoles(undefined, true);
+            onUpdate(appId);
 
-                    if (shouldUpdateSelectedRolesList) {
-                        setSelectedRoles(rolesArray);
-                    }
-                }).catch((error: AxiosError<HttpErrorResponseDataInterface>) => {
-                    if (error?.response?.data?.description) {
-                        dispatch(addAlert({
-                            description: error?.response?.data?.description ??
-                                error?.response?.data?.detail ??
-                                t("extensions:develop.applications.edit.sections.roles.notifications." +
-                                    "fetchApplicationRoles.error.description"),
-                            level: AlertLevels.ERROR,
-                            message: error?.response?.data?.message ??
-                                t("extensions:develop.applications.edit.sections.roles.notifications." +
-                                    "fetchApplicationRoles.error.message")
-                        }));
+            return;
+        }
+        deleteSharedApplicationRoles(removedRoles);
+    };
 
-                        return;
-                    }
+    /**
+     * Delete the given custom roles of the shared application.
+     *
+     * @param roles - Roles to delete.
+     */
+    const deleteSharedApplicationRoles = (roles: BasicRoleInterface[]): void => {
+        const deleteRole: (roleId: string) => Promise<AxiosResponse> =
+            userRolesV3FeatureEnabled ? deleteRoleByIdV3 : deleteRoleById;
+
+        setIsSubmitting(true);
+        Promise.allSettled(roles.map((role: BasicRoleInterface) => deleteRole(role.id)))
+            .then((results: PromiseSettledResult<AxiosResponse>[]) => {
+                const failedRoles: BasicRoleInterface[] = roles.filter(
+                    (_role: BasicRoleInterface, index: number) => results[index].status === "rejected");
+
+                if (failedRoles.length === 0) {
                     dispatch(addAlert({
-                        description: t("extensions:develop.applications.edit.sections.roles.notifications." +
-                            "fetchApplicationRoles.genericError.description"),
-                        level: AlertLevels.ERROR,
-                        message: t("extensions:develop.applications.edit.sections.roles.notifications." +
-                            "fetchApplicationRoles.genericError.message")
+                        description: t("applications:edit.sections.roles.deleteSharedApplicationRoles." +
+                            "notifications.success.description"),
+                        level: AlertLevels.SUCCESS,
+                        message: t("applications:edit.sections.roles.deleteSharedApplicationRoles." +
+                            "notifications.success.message")
                     }));
 
-                    setRoleList([]);
-                })
-                .finally(() => {
-                    setIsLoading(false);
-                });
-        }
+                    return;
+                }
+
+                if (failedRoles.length < roles.length) {
+                    dispatch(addAlert({
+                        description: t("applications:edit.sections.roles.deleteSharedApplicationRoles." +
+                            "notifications.partialError.description", {
+                            roles: failedRoles.map((role: BasicRoleInterface) => role.name).join(", ")
+                        }),
+                        level: AlertLevels.WARNING,
+                        message: t("applications:edit.sections.roles.deleteSharedApplicationRoles." +
+                            "notifications.partialError.message")
+                    }));
+
+                    return;
+                }
+
+                const firstError: AxiosError<HttpErrorResponseDataInterface> =
+                    (results[0] as PromiseRejectedResult).reason;
+
+                dispatch(addAlert({
+                    description: firstError?.response?.data?.description ??
+                        t("applications:edit.sections.roles.deleteSharedApplicationRoles." +
+                            "notifications.error.description"),
+                    level: AlertLevels.ERROR,
+                    message: t(
+                        "applications:edit.sections.roles.deleteSharedApplicationRoles.notifications.error.message"
+                    )
+                }));
+            })
+            .finally(() => {
+                setIsSubmitting(false);
+                // Refresh the roles, as some deletions may have failed.
+                getApplicationRoles(undefined, true);
+                onUpdate(appId);
+            });
     };
 
     /**
@@ -360,17 +470,31 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
 
     /**
      * Handles the on role created callback.
+     *
+     * @param createdRole - The role that was created.
      */
-    const onRoleCreated = () => {
-        // Refresh the application roles for both V3 and legacy API
-        getApplicationRoles(true);
+    const onRoleCreated = (createdRole: BasicRoleInterface): void => {
+        // The server associates a new APPLICATION audience role with the application, so select it too.
+        // Otherwise the next update would send a role list without it and the role would be deleted.
+        const addCreatedRole = (currentRoles: BasicRoleInterface[]): BasicRoleInterface[] =>
+            addRoleIfMissing(currentRoles, createdRole);
+
+        // Record the role as known now, so a later listing does not select it again after the user removes it.
+        if (createdRole?.id) {
+            knownRoleIdsRef.current = new Set<string>([ ...Array.from(knownRoleIdsRef.current), createdRole.id ]);
+        }
+
+        setRoleList(addCreatedRole);
+        setSelectedRoles(addCreatedRole);
+        setInitialSelectedRoles(addCreatedRole);
+        getApplicationRoles(createdRole);
         onUpdate(appId);
     };
 
     return (
         <>
             <EmphasizedSegment
-                loading={ userRolesV3FeatureEnabled ? isRolesV3Loading : isLoading }
+                loading={ isLoading }
                 padded="very"
                 data-componentid={ componentId }
             >
@@ -412,12 +536,13 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                                                     "rolesV2.application")
                                                 }
                                                 data-componentid={ `${ componentId }-application-audience-checkbox` }
-                                                disabled={ readOnly }
+                                                disabled={ readOnly || isSharedApplication }
                                             />
                                         </Grid.Column>
                                         <Grid.Column width={ 6 }>
                                             {
                                                 !readOnly &&
+                                                (!isSharedApplication || isCustomRoleCreationAllowed) &&
                                                 roleAudience === RoleAudienceTypes.APPLICATION &&
                                                 hasRoleCreatePermissions
                                                     && (
@@ -448,7 +573,7 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                                                     "rolesV2.organization")
                                                 }
                                                 data-componentid={ `${ componentId }-organization-audience-checkbox` }
-                                                disabled={ readOnly }
+                                                disabled={ readOnly || isSharedApplication }
                                             />
                                         </Grid.Column>
                                     </Grid.Row>
@@ -481,8 +606,8 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                                 <Autocomplete
                                     multiple
                                     disableCloseOnSelect
-                                    readOnly={ readOnly }
-                                    loading={ userRolesV3FeatureEnabled ? isRolesV3Loading : isLoading }
+                                    readOnly={ isRoleAssignmentReadOnly }
+                                    loading={ isLoading }
                                     options={ roleList }
                                     value={ selectedRoles ?? [] }
                                     data-componentid={ `${ componentId }-assigned-roles-list` }
@@ -492,13 +617,23 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                                     renderInput={ (params: AutocompleteRenderInputParams) => (
                                         <TextField
                                             { ...params }
-                                            placeholder={ !readOnly && t("extensions:develop.applications.edit." +
-                                            "sections.rolesV2.searchPlaceholder") }
+                                            placeholder={ !isRoleAssignmentReadOnly
+                                                && t("extensions:develop.applications.edit." +
+                                                "sections.rolesV2.searchPlaceholder") }
                                         />
                                     ) }
                                     onChange={ (event: SyntheticEvent, roles: BasicRoleInterface[]) => {
-                                        setSelectedRoles(roles);
+                                        // Roles inherited from the parent organization cannot be removed.
+                                        const retainedInheritedRoles: BasicRoleInterface[] = (selectedRoles ?? [])
+                                            .filter((role: BasicRoleInterface) => isInheritedRole(role)
+                                                && !roles.find((newRole: BasicRoleInterface) =>
+                                                    newRole.id === role.id));
+
+                                        setSelectedRoles([ ...retainedInheritedRoles, ...roles ]);
                                     } }
+                                    getOptionDisabled={
+                                        (role: BasicRoleInterface) => isInheritedRole(role)
+                                    }
                                     isOptionEqualToValue={
                                         (option: BasicRoleInterface, value: BasicRoleInterface) =>
                                             option.id === value.id
@@ -514,6 +649,22 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                                             { /* @ts-ignore */ }
                                             <Chip
                                                 { ...getTagProps({ index }) }
+                                                // Roles inherited from the parent organization cannot be removed.
+                                                onDelete={
+                                                    isInheritedRole(option)
+                                                        ? undefined
+                                                        : getTagProps({ index }).onDelete
+                                                }
+                                                // Inherited role chips render with a smaller font size than
+                                                // removable chips, so match it to keep all chips the same size.
+                                                sx={
+                                                    isInheritedRole(option)
+                                                        ? {
+                                                            fontSize: (theme: Theme) =>
+                                                                theme.typography.pxToRem(13)
+                                                        }
+                                                        : undefined
+                                                }
                                                 key={ index }
                                                 label={ option.name }
                                                 activeOption={ activeOption }
@@ -544,13 +695,15 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                         </Grid.Row>
                     ) : null }
                     {
-                        !readOnly && (
+                        !isRoleAssignmentReadOnly && (
                             <Grid.Row className="mt-4">
                                 <Grid.Column width={ 16 }>
                                     <PrimaryButton
                                         size="small"
                                         loading={ isSubmitting }
-                                        onClick={ () => updateRoles() }
+                                        onClick={ () => isSharedApplication
+                                            ? handleSharedApplicationRolesUpdate()
+                                            : updateRoles() }
                                         ariaLabel="Roles update button"
                                         data-componentid={ `${ componentId }-update-button` }
                                     >
@@ -614,8 +767,11 @@ export const ApplicationRoles: FunctionComponent<ApplicationRolesSettingsInterfa
                     { tempRoleAudience === RoleAudienceTypes.APPLICATION
                         ? t("extensions:develop.applications.edit.sections." +
                         "rolesV2.switchRoleAudience.applicationConfirmationModal.content")
-                        : t("extensions:develop.applications.edit.sections." +
-                        "rolesV2.switchRoleAudience.organizationConfirmationModal.content")
+                        // Switching to organization audience also deletes application custom roles of organizations.
+                        : !isSharedApplication && application?.organizationCustomRolesEnabled
+                            ? t("applications:edit.sections.organizationCustomRoles.confirmation.audienceSwitch")
+                            : t("extensions:develop.applications.edit.sections." +
+                            "rolesV2.switchRoleAudience.organizationConfirmationModal.content")
                     }
                 </ConfirmationModal.Content>
             </ConfirmationModal>

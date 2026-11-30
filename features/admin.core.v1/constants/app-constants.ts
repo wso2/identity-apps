@@ -381,15 +381,21 @@ export class AppConstants {
             [ "MULTI_ATTRIBUTE_LOGIN", `${AppConstants.getAdminViewBasePath()}/multi-attribute-login` ],
             [ "UNAUTHORIZED", `${AppConstants.getMainViewBasePath()}/unauthorized` ],
             [ "CUSTOMER_DATA_PROFILE", `${AppConstants.getMainViewBasePath()}/customer-data` ],
-            [ "PROFILES", `${AppConstants.getMainViewBasePath()}/profiles` ],
-            [ "PROFILE", `${AppConstants.getMainViewBasePath()}/profiles/:id` ],
+            [ "CDS_ORGANIZATION_SETTINGS",
+                `${AppConstants.getMainViewBasePath()}/customer-data/organization-settings` ],
+            [ "PROFILES", `${AppConstants.getMainViewBasePath()}/customer-data/profiles` ],
+            [ "PROFILE", `${AppConstants.getMainViewBasePath()}/customer-data/profiles/:id` ],
             [ "CUSTOMER_DATA_SETTINGS", `${AppConstants.getMainViewBasePath()}/customer-data/settings` ],
             [ "CUSTOMER_DATA_REVIEW_TASKS", `${AppConstants.getMainViewBasePath()}/customer-data/review-tasks` ],
-            [ "UNIFICATION_RULES", `${AppConstants.getMainViewBasePath()}/unification-rules` ],
-            [ "UNIFICATION_RULE_CREATE", `${AppConstants.getMainViewBasePath()}/unification-rules/create` ],
-            [ "PROFILE_ATTRIBUTES", `${AppConstants.getMainViewBasePath()}/profile-attributes` ],
-            [ "PROFILE_ATTRIBUTE", `${AppConstants.getMainViewBasePath()}/profile-attributes/:scope/:id` ],
-            [ "PROFILE_ATTRIBUTE_CREATE", `${AppConstants.getMainViewBasePath()}/profile-attributes/create` ],
+            [ "UNIFICATION_RULES", `${AppConstants.getMainViewBasePath()}/customer-data/unification-rules` ],
+            [ "UNIFICATION_RULE_CREATE",
+                `${AppConstants.getMainViewBasePath()}/customer-data/unification-rules/create` ],
+            [ "UNIFICATION_RULE", `${AppConstants.getMainViewBasePath()}/customer-data/unification-rules/:id` ],
+            [ "PROFILE_ATTRIBUTES", `${AppConstants.getMainViewBasePath()}/customer-data/profile-attributes` ],
+            [ "PROFILE_ATTRIBUTE",
+                `${AppConstants.getMainViewBasePath()}/customer-data/profile-attributes/:scope/:id` ],
+            [ "PROFILE_ATTRIBUTE_CREATE",
+                `${AppConstants.getMainViewBasePath()}/customer-data/profile-attributes/create` ],
             [ "USERS", `${AppConstants.getAdminViewBasePath()}/users` ],
             [ "USER_EDIT", `${AppConstants.getAdminViewBasePath()}/users/:id` ],
             [ "USERSTORES", `${AppConstants.getAdminViewBasePath()}/user-stores` ],
@@ -435,6 +441,10 @@ export class AppConstants {
             [ "LOG_SETTINGS_DIAGNOSTICS", `${ AppConstants.getAdminViewBasePath() }/log-settings/diagnostics` ],
             [ "SESSION_MANAGEMENT",
                 `${AppConstants.getAdminViewBasePath()}/login-and-registration/session-management` ],
+            [ "DEVICE_ASSURANCE_POLICIES",
+                `${AppConstants.getAdminViewBasePath()}/login-and-registration/device-assurance-policies` ],
+            [ "DEVICE_POLICY_EDIT",
+                `${AppConstants.getAdminViewBasePath()}/login-and-registration/device-assurance-policies/:id` ],
             [ "SAML2_CONFIGURATION",
                 `${AppConstants.getAdminViewBasePath()}/login-and-registration/saml2-configuration` ],
             [ "CONSOLE_SETTINGS", `${AppConstants.getAdminViewBasePath()}/settings` ],
@@ -481,6 +491,10 @@ export class AppConstants {
                 `${ AppConstants.getDeveloperViewBasePath() }/edit-password-recovery-flow` ],
             [ "INVITE_USER_PASSWORD_SETUP_FLOW_BUILDER",
                 `${ AppConstants.getDeveloperViewBasePath() }/edit-invited-user-registration-flow` ],
+            [ "PROFILE_UPDATE_FLOW_BUILDER",
+                `${ AppConstants.getDeveloperViewBasePath() }/edit-profile-update-flow` ],
+            [ "DEVICE_REGISTRATION_FLOW_BUILDER",
+                `${ AppConstants.getDeveloperViewBasePath() }/edit-device-registration-flow` ],
             [ "AGENTS", `${AppConstants.getAdminViewBasePath()}/agents` ],
             [ "AGENT_EDIT", `${ AppConstants.getDeveloperViewBasePath() }/agents/:id` ],
             [ "VC_TEMPLATES", `${AppConstants.getAdminViewBasePath()}/verifiable-credentials` ],
@@ -556,7 +570,13 @@ export class AppConstants {
         "branding": "v0.0.0",
         "consents": "v0.0.0",
         "consoleSettings": "v0.0.0",
+        // Organization management: a sub organization uses the Customer Data Service of its root organization.
+        "customerDataProfileAttributes": "v0.0.0",
+        "customerDataProfiles": "v0.0.0",
+        "customerDataService": "v0.0.0",
+        "customerDataUnificationRules": "v0.0.0",
         "emailTemplates": "v0.0.0",
+        "flowExtensions": "v0.0.0",
         "flows": "v0.0.0",
         "gettingStarted": "v0.0.0",
         "governanceConnectors": "v0.0.0",
@@ -628,6 +648,11 @@ export class AppConstants {
     public static readonly VC_TEMPLATES_ROUTE: string = "verifiable-credentials";
 
     /**
+     * Route id of the customer data service landing page.
+     */
+    public static readonly CDS_ROUTE_ID: string = "customerDataService";
+
+    /**
      * Route id of the customer data service page.
      */
     public static readonly CDS_PROFILES_ROUTE_ID: string = "customerDataProfiles";
@@ -641,6 +666,11 @@ export class AppConstants {
     * Route id of the customer data service profile attributes page.
     */
     public static readonly CDS_PROFILE_ATTRIBUTES_ROUTE_ID: string = "customerDataProfileAttributes";
+
+    /**
+     * Route id of the customer data service organization settings page.
+     */
+    public static readonly CDS_ORGANIZATION_SETTINGS_ROUTE_ID: string = "customerDataOrganizationSettings";
 
     /**
      * Name of the root node

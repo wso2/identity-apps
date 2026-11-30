@@ -43,6 +43,7 @@
         },
         "cdsApplicationIdentifierType": "client_id",
         "cdsHost": "",
+        "cdsTenantConfigEnabled": false,
         "cdsUnifiedProfileView": false,
         "defaultBrandedLoginScreenCopyright": "${copyright} ${year} WSO2 LLC.",
         "emailTemplates": [
@@ -184,6 +185,16 @@
                 "description": "This email is sent when the user changes the email address",
                 "displayName": "Email Update Verification",
                 "id": "VmVyaWZ5RW1haWxPblVwZGF0ZQ"
+            }
+        ],
+        "mcpKnownClients": [
+            {
+                "clientId": "https://claude.ai/oauth/mcp-oauth-client-metadata",
+                "name": "Claude"
+            },
+            {
+                "clientId": "https://vscode.dev/oauth/client-metadata.json",
+                "name": "Visual Studio Code"
             }
         ],
         "outboundProvisioningConnectors": [],
@@ -1006,6 +1017,27 @@
                     "update": []
                 }
             },
+            "customerDataOrganizationSettings": {
+                "disabledFeatures": [],
+                "enabled": false,
+                "featureFlags": [
+                    {
+                        "feature": "customerDataOrganizationSettings",
+                        "flag": ""
+                    }
+                ],
+                "scopes": {
+                    "create": [],
+                    "delete": [],
+                    "feature": ["console:customerData"],
+                    "read": [
+                        "internal_cds_organization_view"
+                    ],
+                    "update": [
+                        "internal_cds_organization_update"
+                    ]
+                }
+            },
             "customerDataProfileAttributes": {
                 "disabledFeatures": [],
                 "enabled": false,
@@ -1108,6 +1140,48 @@
                     ]
                 }
             },
+            "devicePolicies": {
+                "disabledFeatures": [],
+                "enabled": true,
+                "featureFlags": [],
+                "scopes": {
+                    "create": [
+                        "internal_policy_mgt_create"
+                    ],
+                    "delete": [
+                        "internal_policy_mgt_delete"
+                    ],
+                    "feature": [
+                        "console:loginAndRegistration"
+                    ],
+                    "read": [
+                        "internal_policy_mgt_view"
+                    ],
+                    "update": [
+                        "internal_policy_mgt_update"
+                    ]
+                }
+            },
+            "devices": {
+                "disabledFeatures": [],
+                "enabled": true,
+                "featureFlags": [],
+                "scopes": {
+                    "create": [],
+                    "delete": [
+                        "internal_device_mgt_delete"
+                    ],
+                    "feature": [
+                        "console:users"
+                    ],
+                    "read": [
+                        "internal_device_mgt_view"
+                    ],
+                    "update": [
+                        "internal_device_mgt_update"
+                    ]
+                }
+            },
             "dynamicClientRegistration": {
                 "disabledFeatures": [],
                 "enabled": true,
@@ -1203,11 +1277,23 @@
                         "flag": ""
                     },
                     {
+                        "feature": "flows.registration.organizationOnboarding",
+                        "flag": ""
+                    },
+                    {
                         "feature": "flows.types.list.passwordRecovery",
                         "flag": ""
                     },
                     {
                         "feature": "flows.types.list.inviteUserToSetPassword",
+                        "flag": ""
+                    },
+                    {
+                        "feature": "flows.types.list.profileUpdate",
+                        "flag": ""
+                    },
+                    {
+                        "feature": "flows.types.list.deviceRegistration",
                         "flag": ""
                     }
                 ],
@@ -2259,6 +2345,7 @@
             },
             "webhooks": {
                 "disabledFeatures": [
+                    "webhooks.childOrgSubscription",
                     "webhooks.settings"
                 ],
                 "enabled": true,
@@ -2319,10 +2406,21 @@
             }
         },
         "flowExecution": {
+            "conditionalBranching": {
+                "maxDecisionNodes": 20,
+                "maxExpressionsCombinedWithAnd": 5,
+                "maxRulesCombinedWithOr": 10
+            },
             "enableLegacyFlows": false,
             "enableLegacyInvitedUserRegistrationFlow": false,
             "enableLegacyPasswordRecoveryFlow": false,
-            "enableLegacySelfRegistrationFlow": false
+            "enableLegacySelfRegistrationFlow": false,
+            "variables": {
+                "maxArraySize": 20,
+                "maxHeaders": 10,
+                "maxRuntimeValues": 20,
+                "maxValueLength": 255
+            }
         },
         "governanceConnectors": {
             "loginAttempts": {
@@ -2376,6 +2474,7 @@
         "isLeftNavigationCategorized": true,
         "isMarketingConsentBannerEnabled": false,
         "isMultipleEmailsAndMobileNumbersEnabled": true,
+        "isOrganizationCustomRolesFeatureEnabled": true,
         "isPasswordInputValidationEnabled": true,
         "isPasswordResetEnforcementScopeEnabled": false,
         "isRequestPathAuthenticationEnabled": false,
@@ -2422,6 +2521,7 @@
                 "consents": "v0.0.0",
                 "consoleSettings": "v0.0.0",
                 "emailTemplates": "v0.0.0",
+                "flowExtensions": "v0.0.0",
                 "flows": "v1.0.0",
                 "gettingStarted": "v0.0.0",
                 "governanceConnectors": "v0.0.0",

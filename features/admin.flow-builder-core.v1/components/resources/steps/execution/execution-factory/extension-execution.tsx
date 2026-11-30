@@ -21,6 +21,8 @@ import Code from "@oxygen-ui/react/Code/Code";
 import Typography from "@oxygen-ui/react/Typography";
 import loadStaticResource from "@wso2is/admin.core.v1/utils/load-static-resource";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
+import classNames from "classnames";
+import kebabCase from "lodash-es/kebabCase";
 import React, { ReactElement, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import useAuthenticationFlowBuilderCore from "../../../../../hooks/use-authentication-flow-builder-core-context";
@@ -32,13 +34,19 @@ import { ExecutionMinimalPropsInterface } from "../execution-minimal";
 /**
  * Props interface of ExtensionExecution.
  */
-type ExtensionExecutionPropsInterface = ExecutionMinimalPropsInterface & IdentifiableComponentInterface;
+interface ExtensionExecutionPropsInterface extends ExecutionMinimalPropsInterface, IdentifiableComponentInterface {
+    /**
+     * Additional class name of the execution, used to style the icon.
+     */
+    className?: string;
+}
 
 /**
  * Canvas node for an executor contributed by an extension deployed on the server.
  */
 const ExtensionExecution = ({
     resource,
+    className,
     "data-componentid": componentId = "extension-execution"
 }: ExtensionExecutionPropsInterface): ReactElement => {
     const { t } = useTranslation();
@@ -102,13 +110,18 @@ const ExtensionExecution = ({
             display="flex"
             gap={ 1 }
             data-componentid={ componentId }
-            className="flow-builder-execution extension-execution"
+            className={ classNames(
+                "flow-builder-execution",
+                "extension-execution",
+                kebabCase(executorName),
+                className
+            ) }
         >
             <img
                 src={ iconSrc }
                 alt={ displayName }
                 height="20"
-                style={ { filter: isDefaultIcon ? "invert(1)" : "none", objectFit: "contain" } }
+                style={ { filter: isDefaultIcon ? "invert(1)" : undefined, objectFit: "contain" } }
                 onError={ () => setHasIconFailed(true) }
             />
             <Typography variant="body1">{ displayName }</Typography>

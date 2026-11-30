@@ -330,7 +330,7 @@ export const extensions: Extensions = {
                                         alreadyExistsError: "Identifier already exists in the organization. Please choose a different one.",
                                         errorOccurred: "An error occurred while validating the identifier.",
                                         invalid: "Identifier cannot contain spaces",
-                                        hint: "We recommend using a URI as the identifier, but it does not need to be publicly accessible since {{productName}} will only use it as the audience (aud) claim in the issued JWT tokens and will not attempt to access your API. <1>This field should be unique. Once created, it is not editable.</1>",
+                                        hint: "We recommend using a URI as the identifier, but it does not need to be publicly accessible since {{productName}} will not attempt to access your API. <1>This field should be unique. Once created, it is not editable.</1>",
                                         label: "Identifier",
                                         placeholder: "https://api.bookmyhotel.com"
                                     },
@@ -1430,6 +1430,15 @@ export const extensions: Extensions = {
                                     label: "Background Color",
                                     placeholder: "Select a login page background color"
                                 },
+                                backgroundImage: {
+                                    hint: "The image is used as the page background and scaled to cover the "
+                                        + "screen. The background color is shown while the image loads.",
+                                    label: "Background Image URL",
+                                    placeholder: "Enter a background image URL",
+                                    validations: {
+                                        invalid: "Please enter a valid URL that starts with http:// or https://"
+                                    }
+                                },
                                 fontColor: {
                                     hint: "The font color for the text on login pages. This doesn't change the colors " +
                                         "of the hyperlinks and button text. More fine grained control on the " +
@@ -1932,6 +1941,40 @@ export const extensions: Extensions = {
                         selectSMSOTP: {
                             content: "Go to <1>Login Flow</1> tab and click on the <3>Username & Password + SMS OTP</3> option from the Multi-factor login section to configure a basic SMS OTP flow.",
                             heading: "Select <1>SMS OTP</1> option"
+                        }
+                    }
+                }
+            },
+            authsignal: {
+                quickStart: {
+                    addLoginModal: {
+                        heading: "Add Authsignal",
+                        subHeading: "Select an application to set up Authsignal authentication."
+                    },
+                    heading: "Authsignal Set Up Guide",
+                    subHeading: "Follow the instructions to set up Authsignal in your login flow.",
+                    steps: {
+                        addAuthsignal: {
+                            content: "Go to the <1>Login Flow</1> tab. Add <3>Authsignal</3> as the second step, " +
+                                "after a step that identifies the user, such as Username & Password or " +
+                                "Identifier First.",
+                            heading: "Add <1>Authsignal</1> to the login flow"
+                        },
+                        addToRegistration: {
+                            content: "To also use Authsignal at registration, go to <1>Flows</1> > <3>Registration</3>. " +
+                                "Add the <5>Authsignal</5> node after the form that collects the email address or " +
+                                "mobile number, and before the user onboarding step. The node uses the default " +
+                                "action code unless you set a different one in its properties.",
+                            heading: "Add <1>Authsignal</1> to the registration flow (optional)"
+                        },
+                        configureSettings: {
+                            content: "Go to the <1>Settings</1> tab and enter the secret key, region and other " +
+                                "details of your Authsignal tenant.",
+                            heading: "Configure Authsignal"
+                        },
+                        selectApplication: {
+                            content: "Choose the <1>application</1> for which you want to set up Authsignal.",
+                            heading: "Select Application"
                         }
                     }
                 }
@@ -3535,6 +3578,16 @@ export const extensions: Extensions = {
                                 label: "Reset link/OTP expiry time",
                                 hint: "Password Reset Link/OTP expiry time in minutes.",
                                 placeholder: "Enter expiry time"
+                            },
+                            otpLength: {
+                                label: "OTP Length",
+                                hint: "Set the number of characters in the generated OTP codes. " +
+                                    "Leave empty to use the default OTP code length.",
+                                placeholder: "Enter OTP length",
+                                validations: {
+                                    invalid: "OTP length should be an integer.",
+                                    range: "OTP length should be between 4 and 32."
+                                }
                             }
                         },
                         heading: {

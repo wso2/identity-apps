@@ -24,6 +24,25 @@ import { CustomerDataServiceNS } from "../../../models";
  */
 
 export const customerDataService: CustomerDataServiceNS = {
+    allowedOrigins: {
+        description: "Browser origins of this organization's apps that call Customer Data Directory, such as a web app using the SDK.",
+        emptyInherited: "The root organization has not added any origins.",
+        errors: {
+            duplicate: "This origin is already in the list.",
+            empty: "Enter an origin.",
+            invalid: "Enter a valid origin, such as https://app.example.com.",
+            notAnOrigin: "Enter only the scheme, host and port, without a path, query, fragment or credentials.",
+            scheme: "The origin must use http or https.",
+            tooLong: "The list is too long to store. Remove an origin before adding another.",
+            trailingSlash: "Remove the trailing slash.",
+            wildcard: "Wildcards are not supported. Add each origin separately."
+        },
+        field: {
+            placeholder: "https://app.example.com"
+        },
+        heading: "Allowed origins",
+        inherited: "This organization uses the allowed origins of its root organization."
+    },
     common: {
         buttons: {
             cancel: "Cancel",
@@ -36,11 +55,11 @@ export const customerDataService: CustomerDataServiceNS = {
             header: "Danger Zone"
         },
         featurePreview: {
-            action: "Try Customer Data Service",
-            description: "Customer Data Service (CDS) enables you to build and manage unified customer profiles by defining profile attributes, configuring unification rules, and tracking anonymous profiles — giving you a single, consistent view of every customer.",
-            message: "Once Customer Data Service (CDS) is enabled, you can configure profile attributes and unification rules, and start building unified customer profiles.",
-            name: "Customer Data Service",
-            updateError: "Failed to update Customer Data Service settings. Please try again."
+            action: "Try Customer Data Directory",
+            description: "Customer Data Directory (CDD) enables you to build and manage unified customer profiles by defining profile attributes, configuring unification rules, and tracking anonymous profiles — giving you a single, consistent view of every customer.",
+            message: "Once Customer Data Directory (CDD) is enabled, you can configure profile attributes and unification rules, and start building unified customer profiles.",
+            name: "Customer Data Directory",
+            updateError: "Failed to update Customer Data Directory settings. Please try again."
         },
         notifications: {
             error: "Error",
@@ -56,6 +75,10 @@ export const customerDataService: CustomerDataServiceNS = {
     landing: {
         backButton: "Go back to Customer Data",
         configuration: {
+            organizationSettings: {
+                description: "Select the organizations that can use Customer Data Directory",
+                title: "Organization Access Settings"
+            },
             profileAttributes: {
                 description: "Manage the attributes that make up the customer profiles",
                 title: "Profile Attributes"
@@ -70,16 +93,16 @@ export const customerDataService: CustomerDataServiceNS = {
             }
         },
         enable: {
-            label: "Enable Customer Data Service"
+            label: "Enable Customer Data Directory"
         },
         notifications: {
             update: {
                 error: {
-                    description: "Failed to update Customer Data Service settings. Please try again.",
+                    description: "Failed to update Customer Data Directory settings. Please try again.",
                     message: "Update error"
                 },
                 success: {
-                    description: "Customer Data Service configuration updated successfully.",
+                    description: "Customer Data Directory configuration updated successfully.",
                     message: "Update successful"
                 }
             }
@@ -92,6 +115,82 @@ export const customerDataService: CustomerDataServiceNS = {
             description: "Manage customer profiles which have identity, behavioural and application data.",
             heading: "Profiles"
         }
+    },
+    organizationAccess: {
+        confirmations: {
+            allOrganizations: {
+                assertionHint: "Please confirm your action.",
+                content: "All organizations below this organization, also the ones that you create later, can use Customer Data Directory.",
+                header: "Allow all organizations?",
+                message: "You are about to allow all organizations to use Customer Data Directory."
+            },
+            modeChange: {
+                content: "Customer Data Directory replaces the current organization access with the new one.",
+                header: "Change the organization access?",
+                message: "You are about to change between all organizations and selected organizations."
+            }
+        },
+        description: "Select the organizations that can use Customer Data Directory. This organization always uses it.",
+        heading: "Organization Access",
+        includeChildOrganizations: "Allow its existing and future child organizations",
+        notSynced: "Sync the organizations first. Customer Data Directory needs to sync organizations before you select the organizations that can use it.",
+        notifications: {
+            error: {
+                description: "Failed to save the organization access.",
+                message: "Organization access error"
+            },
+            noOrganizationsSelected: {
+                description: "Select at least one organization that can use Customer Data Directory.",
+                message: "No organizations selected"
+            },
+            success: {
+                description: "The organization access has been saved successfully.",
+                message: "Organization access saved"
+            }
+        },
+        options: {
+            all: "Allow all organizations to use Customer Data Directory",
+            none: "Do not allow other organizations to use Customer Data Directory",
+            selected: "Allow selected organizations to use Customer Data Directory",
+            selectedHint: "Select the child organizations of this organization."
+        }
+    },
+    organizationSelection: {
+        emptyDescription: "To manage an organization, select it from the left panel.",
+        emptyTitle: "Select an organization to manage",
+        noOrganizations: "There are no organizations at the moment.",
+        notSelected: "Select the checkbox of the organization to include it.",
+        notifications: {
+            fetch: {
+                error: {
+                    description: "Failed to load the organizations.",
+                    message: "Something went wrong"
+                }
+            }
+        },
+        settingsFor: "Settings for"
+    },
+    organizationSettings: {
+        childOrganization: "This organization gets the access to Customer Data Directory from the root organization. Only the root organization can enable or disable it.",
+        disabled: "Enable Customer Data Directory on the Customer Data page. Then select the organizations that can use it.",
+        page: {
+            description: "Select the organizations that can use Customer Data Directory",
+            title: "Organization Access Settings"
+        }
+    },
+    organizationSync: {
+        failed: "The organization sync failed at {{time}}: {{error}}",
+        notifications: {
+            error: {
+                description: "Failed to start the organization sync.",
+                message: "Organization sync error"
+            }
+        },
+        sync: "Sync organizations",
+        syncing: "The sync started at {{time}}. Wait until it completes."
+    },
+    organizations: {
+        toggleHint: "Only the root organization can change this setting."
     },
     profileAttributes: {
         create: {
@@ -136,7 +235,9 @@ export const customerDataService: CustomerDataServiceNS = {
                     fields: {
                         // NEW: application identifier field (application_data scope)
                         applicationIdentifier: {
+                            childOrganizationHint: "Shows the applications of this organization and the applications that a parent organization shares with it.",
                             label: "Application",
+                            loadError: "Failed to load the applications.",
                             loading: "Loading applications…",
                             noOptions: "No applications found.",
                             placeholder: "Select an application",
@@ -299,7 +400,8 @@ export const customerDataService: CustomerDataServiceNS = {
             },
             fields: {
                 applicationIdentifier: {
-                    hint: "The application identifier this attribute belongs to, as stored in the customer data service.",
+                    childOrganizationHint: "The ID of the application in the organization that owns it. For a shared application, this is the ID of the main application.",
+                    hint: "The application identifier this attribute belongs to, as stored in Customer Data Directory.",
                     label: "Application Identifier"
                 },
                 applicationName: {
@@ -635,6 +737,65 @@ export const customerDataService: CustomerDataServiceNS = {
             title: "Profiles"
         }
     },
+    sharing: {
+        complexAttributeNotice: "This is a complex attribute. Its sub-attributes are shared with it and follow its sharing policy.",
+        confirmations: {
+            shareAll: {
+                assertionHint: "Please confirm your action.",
+                content: "All organizations below this organization, also the ones that you create later, get the {{resource}}.",
+                header: "Share with all organizations?",
+                message: "You are about to share the {{resource}} with all organizations."
+            },
+            switchToSelected: {
+                content: "The {{resource}} is not shared now with the organizations that you do not select.",
+                header: "Switch to selective sharing?",
+                message: "You are about to switch from sharing with all organizations to selective sharing."
+            }
+        },
+        description: "Select how the {{resource}} is shared with organizations. An organization can use a shared {{resource}}, but it cannot change it.",
+        heading: "Sharing Policy",
+        includeChildOrganizations: "Share with its existing and future child organizations",
+        inherited: "Inherited",
+        inheritedNotice: "This organization inherits this identity attribute from the root organization. You cannot change it here.",
+        inheritedTooltip: "This organization inherits this from the root organization. You cannot change it here.",
+        notShareable: "You cannot share a sub-attribute alone. Share its parent attribute. The sub-attributes follow the sharing policy of the parent.",
+        notifications: {
+            error: {
+                description: "Failed to save the share settings.",
+                message: "Share error"
+            },
+            noOrganizationsSelected: {
+                description: "Select at least one organization to share the {{resource}} with.",
+                message: "No organizations selected"
+            },
+            stopped: {
+                description: "The {{resource}} is not shared now.",
+                message: "Share stopped"
+            },
+            success: {
+                description: "The share settings of the {{resource}} have been saved successfully.",
+                message: "Share settings saved"
+            }
+        },
+        options: {
+            all: "Share the {{resource}} with all organizations",
+            allHint: "Organizations that you create later also get it.",
+            none: "Do not share the {{resource}} with any organization",
+            selected: "Share the {{resource}} with selected organizations",
+            selectedHint: "Select the child organizations of this organization."
+        },
+        resource: {
+            attribute: "attribute",
+            rule: "rule"
+        },
+        shared: "Shared",
+        sharedNotice: {
+            attribute: "A parent organization owns this attribute and shares it with this organization. You cannot change or delete it here.",
+            ruleOwner: "A parent organization owns this rule and shares it with this organization. You cannot change or delete it here."
+        },
+        sharedTooltip: "A parent organization shares this with this organization. You cannot change it here.",
+        tab: "Sharing"
+    },
     sidePanel: {
         ProfileAttributes: "Profile Attributes",
         Profiles: "Profiles",
@@ -661,6 +822,66 @@ export const customerDataService: CustomerDataServiceNS = {
                 primaryAction: "Reject"
             }
         },
+        explanation: {
+            match: {
+                agree: "Match · {{score}}",
+                differs: "Different · {{score}}",
+                inconclusive: "Inconclusive · {{score}}",
+                inconclusiveHint: "The values are neither close enough to support the match nor different "
+                    + "enough to oppose it, so this comparison did not count either way.",
+                notCompared: "Not compared",
+                notComparedHint: "One profile has no usable value for this attribute, so it could not be "
+                    + "compared. It did not count for or against the match."
+            },
+            reasons: {
+                AUTO_MERGE_DISABLED: {
+                    label: "Automatic merge disabled",
+                    sentence: "These profiles qualified for an automatic merge, but automatic merging is "
+                        + "disabled for this organization."
+                },
+                AUTO_MERGE_FAILED: {
+                    label: "Automatic merge failed",
+                    sentence: "These profiles qualified for an automatic merge, but the merge could not be "
+                        + "completed."
+                },
+                COMMON_VALUE: {
+                    label: "Common value",
+                    sentence: "The matching {{attribute}} is shared by {{count}} or more profiles, so on its "
+                        + "own it may be a coincidence."
+                },
+                CONFLICTING_EVIDENCE: {
+                    label: "Conflicting evidence",
+                    sentence: "The values for {{attributes}} differ, which conflicts with other rules."
+                },
+                DISCRIMINATING_MISMATCH: {
+                    label: "Key attribute differs",
+                    sentence: "The values for {{attributes}} differ. A difference here is strong evidence of "
+                        + "two different people."
+                },
+                MERGED_WITH_ANOTHER_PROFILE: {
+                    label: "Profile merged elsewhere",
+                    sentence: "These profiles qualified for an automatic merge, but the profile was merged "
+                        + "with another match first."
+                },
+                REJECTION_RECONSIDERED: {
+                    label: "Previously rejected",
+                    sentence: "An administrator rejected this pair at a similarity of {{score}}. It was "
+                        + "reconsidered because of a new match on {{attributes}}.",
+                    sentenceStronger: "An administrator rejected this pair at a similarity of {{score}}. It "
+                        + "was reconsidered because the match is now materially stronger."
+                },
+                WEAK_SOLE_EVIDENCE: {
+                    label: "Insufficient alone",
+                    sentence: "This is the only rule that agrees, and a match on {{attribute}} alone cannot "
+                        + "justify an automatic merge."
+                },
+                unknown: {
+                    label: "Held for review",
+                    sentence: "This pair was held for review."
+                }
+            },
+            ruleHint: "Rule \"{{rule}}\" on {{property}}"
+        },
         list: {
             actions: {
                 approve: "Merge",
@@ -671,10 +892,9 @@ export const customerDataService: CustomerDataServiceNS = {
             columns: {
                 actions: "Actions",
                 attribute: "Attribute",
-                attributeMatch: "Attribute match",
+                attributeMatch: "Match",
                 candidateProfile: "Candidate profile",
-                profile: "Profile",
-                profileMatch: "Profile match"
+                profile: "Profile"
             },
             evidenceMissing: "One of these profiles could not be loaded, so there is nothing to "
                 + "check the match against. Reload the page to try again.",
@@ -719,31 +939,34 @@ export const customerDataService: CustomerDataServiceNS = {
             save: "Update",
             saving: "Updating..."
         },
-        description: "Every candidate pair is given a match score from 0 to 1, where 1 means the "
-            + "compared values are identical. These settings decide how high that score has to be "
-            + "before profiles are unified.",
+        description: "Configure when matching profiles require administrator review or can be unified "
+            + "automatically. Match scores range from 0 to 1, with higher scores indicating greater "
+            + "similarity.",
         errors: {
-            autoMergeRange: "The automatic unification score must be between 0 and 1.",
-            reviewRange: "The review score must be between 0 and 1.",
-            reviewTooHigh: "The review score must be at most {{highest}}. A match held back from automatic "
-                + "unification is scored just below that threshold, and it has to stay high enough to "
-                + "still be shared for review.",
-            reviewTooLow: "The review score must be above {{contradiction}}. It is also the bar a rule has "
+            autoMergeRange: "The automatic unification threshold must be between 0 and 1.",
+            reviewRange: "The review threshold must be between 0 and 1.",
+            reviewTooHigh: "The review threshold must be at most {{highest}}. A match held back from automatic "
+                + "unification is scored just below the automatic unification threshold, and it has to stay "
+                + "high enough to still be sent for review.",
+            reviewTooLow: "The review threshold must be above {{contradiction}}. It is also the bar a rule has "
                 + "to clear to count as agreeing, so a lower value lets barely-related values decide "
                 + "whether profiles are unified."
         },
         fields: {
             autoMerge: {
-                above: "When the match score is above",
-                hint: "A match score at or above this unifies the profiles without administrator review.",
-                label: "Unify profiles automatically",
-                never: "Never unify profiles automatically",
-                neverHint: "No profiles are unified without an administrator approving the match. The "
-                    + "score is still used: it sets the score given to a match held back by a "
-                    + "contradiction, and it limits how high the review score can be set."
+                above: "Automatically unify high-confidence matches",
+                aboveHint: "Unify profiles automatically when their match score reaches the configured threshold.",
+                never: "Always require administrator approval",
+                neverHint: "Matches <1>at or above the review threshold</1> are sent for administrator review "
+                    + "instead of being unified.",
+                threshold: "Automatic unification threshold",
+                thresholdHint: "Profiles scoring {{threshold}} to 1.00 are unified without review.",
+                thresholdHintMax: "Only profiles scoring exactly 1.00 are unified without review."
             },
             deterministicMatchDecisive: {
-                label: "An exact match is final",
+                hint: "Unify profiles immediately when an exact-match rule is satisfied. Other rules will not "
+                    + "be taken into consideration.",
+                label: "Automatically unify exact-rule matches",
                 offHint: "Other rules may object. Two profiles sharing an email but holding different phone "
                     + "numbers are shared for review instead of being unified. Tolerant rules are "
                     + "unaffected.",
@@ -751,26 +974,73 @@ export const customerDataService: CustomerDataServiceNS = {
                     + "rules being consulted."
             },
             manualReviewThreshold: {
-                hint: "A match score at or above this is shared for an administrator to review.",
-                label: "Share profiles for an administrator to review if the match is above"
+                hint: "Profiles scoring {{threshold}} to 1.00 are sent for review unless they qualify for "
+                    + "automatic unification. No action is taken on lower-scoring profiles.",
+                label: "Review threshold"
             }
+        },
+        groups: {
+            automatic: "Automatic unification",
+            outcome: "How matches will be handled",
+            review: "Administrator review"
         },
         heading: "Profile unification",
         notifications: {
             saveFailed: {
-                description: "The matching settings could not be updated.",
+                description: "The settings could not be updated.",
                 message: "Update failed"
             },
             saved: {
-                description: "The matching settings have been updated.",
+                description: "The settings have been updated.",
                 message: "Settings updated"
             }
         },
+        outcome: {
+            auto: "Automatic unification",
+            below: "Below {{to}}",
+            between: "{{from}} to below {{to}}",
+            exactRule: "Exact-rule matches are automatically unified and other rules will not be considered.",
+            none: "No action",
+            review: "Administrator review",
+            toMax: "{{from}} to 1.00"
+        },
         page: {
             backButton: "Go back to Customer Data",
-            description: "Configure how the Customer Data Service behaves for this organization.",
+            description: "Configure how the Customer Data Directory behaves for this organization.",
             title: "Settings"
         }
+    },
+    temporaryProfileRetention: {
+        description: "Temporary profiles that have not been updated for the retention period are deleted automatically. The cleanup never deletes profiles that belong to a user or that are merged with another profile.",
+        fields: {
+            intervalDays: {
+                hint: "How often temporary profiles are cleaned up. The default is {{default}}.",
+                label: "Cleanup interval",
+                option: "{{count}} days",
+                optionOne: "{{count}} day"
+            },
+            retentionDays: {
+                hint: "How long a temporary profile is kept without an update before it is deleted. The default is {{default}}.",
+                label: "Retention period",
+                option: "{{count}} days",
+                optionOne: "{{count}} day"
+            }
+        },
+        heading: "Temporary profile retention",
+        inherited: "This organization uses the retention period and the cleanup interval of its root organization."
+    },
+    trustedApplications: {
+        console: "Console",
+        description: "These applications are allowed to access all of the customer data on a profile.",
+        errors: {
+            loadApplications: "The applications could not be loaded. You can still remove the ones in the list.",
+            resolveConsole: "The Console could not be identified, so the list cannot be changed. Reload the page to try again."
+        },
+        field: {
+            noOptions: "No more applications to add.",
+            placeholder: "Add an application"
+        },
+        heading: "Applications with full profile access"
     },
     unificationRules: {
         common: {
@@ -857,7 +1127,8 @@ export const customerDataService: CustomerDataServiceNS = {
                     errors: {
                         required: "Rule name is required."
                     },
-                    hint: "Choose a rule name that describes the unification criteria, e.g., 'Unify on email'.",
+                    hint: "Choose a rule name that describes the unification criteria, e.g., 'Unify on email'. " +
+                        "The name cannot be changed after the rule is created.",
                     label: "Rule Name",
                     placeholder: "Enter a descriptive rule name."
                 },
@@ -892,13 +1163,68 @@ export const customerDataService: CustomerDataServiceNS = {
                 title: "Create Unification Rule"
             }
         },
+        edit: {
+            dangerZone: {
+                delete: {
+                    actionTitle: "Delete Rule",
+                    header: "Delete unification rule",
+                    subheader: "The rule stops taking part in profile unification. You cannot undo this action."
+                }
+            },
+            fields: {
+                attribute: {
+                    hint: "The attribute of a rule cannot change. To use another attribute, create a new rule.",
+                    label: "Attribute"
+                },
+                isActive: {
+                    hint: "An enabled rule takes part in profile matching and unification.",
+                    label: "Enabled"
+                },
+                priority: {
+                    hint: "Rules with a lower number run first. To change the priority, use the arrows in the rule list.",
+                    label: "Priority"
+                },
+                ruleName: {
+                    hint: "The rule name cannot be changed, because merged profiles record it as the reason " +
+                        "for the merge.",
+                    label: "Rule Name"
+                }
+            },
+            notifications: {
+                fetchRule: {
+                    error: {
+                        description: "Failed to load the unification rule.",
+                        message: "Loading failed"
+                    }
+                },
+                updateRule: {
+                    error: {
+                        description: "Failed to update the unification rule.",
+                        message: "Update failed"
+                    },
+                    success: {
+                        description: "The unification rule has been updated successfully.",
+                        message: "Rule updated"
+                    }
+                }
+            },
+            page: {
+                backButton: "Back to Unification Rules",
+                pageTitle: "Edit Unification Rule"
+            },
+            tabs: {
+                general: "General"
+            }
+        },
         list: {
             actions: {
                 delete: "Delete",
                 disable: "Disable",
+                edit: "Edit",
                 enable: "Enable",
                 moveDown: "Move Down",
-                moveUp: "Move Up"
+                moveUp: "Move Up",
+                view: "View"
             },
             buttons: {
                 add: "Add Unification Rule",
@@ -996,5 +1322,6 @@ export const customerDataService: CustomerDataServiceNS = {
                 search: "Search by Rule Name or Attribute Name"
             }
         }
-    }
+    },
+    unknownApplication: "Unknown application ({{identifier}})"
 };

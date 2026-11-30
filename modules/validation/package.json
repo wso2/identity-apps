@@ -1,7 +1,7 @@
 {
     "private": true,
     "name": "@wso2is/validation",
-    "version": "2.4.4",
+    "version": "2.4.5",
     "description": "Validator module for WSO2 Identity Server web-apps.",
     "keywords": [
         "WSO2",
@@ -39,7 +39,7 @@
         "vitest": "^3.2.4"
     },
     "dependencies": {
-        "axios": "^1.7.0",
+        "axios": "catalog:",
         "fastestsmallesttextencoderdecoder": "^1.0.22",
         "joi": "^17.2.0"
     }

@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2025-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -20,8 +20,10 @@ import FlowBuilder from "@wso2is/admin.flow-builder-core.v1/components/flow-buil
 import VisualFlowConstants from "@wso2is/admin.flow-builder-core.v1/constants/visual-flow-constants";
 import useAuthenticationFlowBuilderCore from
     "@wso2is/admin.flow-builder-core.v1/hooks/use-authentication-flow-builder-core-context";
+import { FlowVariablesInterface } from "@wso2is/admin.flow-builder-core.v1/models/variables";
 import {
     BlockTypes,
+    Branch,
     ButtonTypes,
     ButtonVariants,
     Element,
@@ -35,6 +37,7 @@ import { Widget } from "@wso2is/admin.flow-builder-core.v1/models/widget";
 import generateIdsForResources from "@wso2is/admin.flow-builder-core.v1/utils/generate-ids-for-templates";
 import resolveComponentMetadata from "@wso2is/admin.flow-builder-core.v1/utils/resolve-component-metadata";
 import resolveStepMetadata from "@wso2is/admin.flow-builder-core.v1/utils/resolve-step-metadata";
+import { withSupportedHeaderTypes } from "@wso2is/admin.flow-builder-core.v1/utils/variables";
 import updateTemplatePlaceholderReferences
     from
     "@wso2is/admin.flow-builder-core.v1/utils/update-template-placeholder-references";
@@ -76,6 +79,8 @@ import useDefaultFlow from "../hooks/use-default-flow";
 import useGenerateRegistrationFlow, {
     UseGenerateRegistrationFlowFunction
 } from "../hooks/use-generate-registration-flow";
+import useOrganizationAttributeValidation from "../hooks/use-organization-attribute-validation";
+import useOrganizationProvisioningExecutor from "../hooks/use-organization-provisioning-executor";
 import DEFAULT_END_NODE_TEMPLATE from "../migrations/templates/default-end-node.json";
 import { RegistrationStaticStepTypes } from "../models/flow";
 
@@ -94,7 +99,12 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
     "data-componentid": componentId = "registration-flow-builder-core",
     ...rest
 }: RegistrationFlowBuilderCorePropsInterface): ReactElement => {
-    const { addEmailVerificationEdges, addEmailVerificationNodes } = useDefaultFlow();
+    const {
+        addEmailVerificationEdges,
+        addEmailVerificationNodes,
+        applyEmailUsername,
+        isUsernameValidationLoaded
+    } = useDefaultFlow();
 
     const updateNodeInternals: UpdateNodeInternals = useUpdateNodeInternals();
     const flowUpdatesInProgress: MutableRefObject<boolean> = useRef<boolean>(false);
@@ -138,11 +148,14 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
 
     const { steps, templates } = resources;
 
+    useOrganizationProvisioningExecutor();
+    useOrganizationAttributeValidation();
+
     const INITIAL_FLOW_START_STEP_ID: string = StaticStepTypes.Start.toLowerCase();
     const INITIAL_FLOW_USER_ONBOARD_STEP_ID: string = StaticStepTypes.UserOnboard;
     const SAMPLE_PROMPTS: string[] = [
         "Ask the user to supply an email address and choose a strong password to begin the sign-up.",
-        "Prompt for a unique username and password, ensuring the password meets basic complexity rules.",
+        "Prompt for a unique username and password, ensuring the password meets basic complexity branches.",
         "In the first step provide option to Sign up with Password or Sign up with Email",
         "Gather basic personal details (e.g., first name, last name) plus an email and password up front.",
         "Offer the option to Sign up with password or Sign up with Google. If the password " +
@@ -273,9 +286,13 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
         );
     };
 
-    const generateSteps: (steps: Node[]) => Node[] = useCallback((steps: Node[]): Node[] => {
+    const generateSteps: (steps: Node[], variables?: FlowVariablesInterface) => Node[] = useCallback((
+        steps: Node[],
+        variables?: FlowVariablesInterface
+    ): Node[] => {
         const START_STEP: Node = {
             data: {
+                ...(variables && { variables: withSupportedHeaderTypes(variables) }),
                 displayOnly: true
             },
             deletable: false,
@@ -431,8 +448,9 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
                 return;
             }
 
-            // Check if the step has components with actions
-            if (step.data?.components) {
+            // Check if the step has components with actions. An execution step continues through its own
+            // action, so the buttons on its page get no edges.
+            if (step.data?.components && step.type !== StepTypes.Execution) {
                 // Look for forms and their buttons
                 step.data.components.forEach((component: Element) => {
                     if (component.type === BlockTypes.Form) {
@@ -453,8 +471,32 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
 
             // Check if the step has an action with a next step
             if (step.data?.action) {
-                // If next points to a valid step, create that edge
-                if (stepIds.includes(step.data.action.next)) {
+                // A rule decision carries one outgoing edge per branch instead of a single next
+                // step, each hung off a handle named for the branch it belongs to.
+                if (step.data.action.branches) {
+                    (step.data.action.branches as Branch[]).forEach((branch: Branch) => {
+                        if (!branch.next || !stepIds.includes(branch.next)) {
+                            return;
+                        }
+
+                        edges.push({
+                            animated: false,
+                            id: `${step.id}-${branch.id}`,
+                            markerEnd: {
+                                type: MarkerType.Arrow
+                            },
+                            source: step.id,
+                            sourceHandle:
+                                `${branch.id}${VisualFlowConstants.FLOW_BUILDER_NEXT_HANDLE_SUFFIX}`,
+                            target: branch.next,
+                            type: "base-edge"
+                        });
+
+                        if (branch.next === userOnboardStepId) {
+                            userOnboardEdgeCreated = true;
+                        }
+                    });
+                } else if (stepIds.includes(step.data.action.next)) {
                     edges.push({
                         animated: false,
                         id: `${step.id}-to-${step.data.action.next}`,
@@ -557,6 +599,8 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
         // Drop the last step from the template.
         const stepsWithoutLast: Step[] = templateSteps.slice(0, -1);
 
+        applyEmailUsername(stepsWithoutLast);
+
         // Resolve IDs and metadata for downstream usage.
         const withIds: Step[] = generateIdsForResources<Step[]>(stepsWithoutLast) as unknown as Step[];
 
@@ -575,7 +619,7 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
         });
 
         return resolveStepMetadata(resources, withResolvedComponents) as Step[];
-    }, [ templates, resources ]);
+    }, [ templates, resources, applyEmailUsername ]);
 
     const initialNodes: Node[] = useMemo<Node[]>(() => {
         // Try to seed from Basic template (without the last step).
@@ -687,9 +731,11 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
      * Effect that updates the flow with the registration flow steps.
      */
     useLayoutEffect(() => {
-        if (!isRegistrationFlowFetchRequestLoading && !isRegistrationFlowFetchRequestValidating) {
+        // Wait for the username validation, since it decides the fields of a new flow.
+        if (!isRegistrationFlowFetchRequestLoading && !isRegistrationFlowFetchRequestValidating
+            && isUsernameValidationLoaded) {
             if (!isEmpty(registrationFlow?.steps)) {
-                const steps: Node[] = generateSteps(registrationFlow.steps);
+                const steps: Node[] = generateSteps(registrationFlow.steps, registrationFlow.variables);
 
                 updateFlowWithSequence(steps);
             } else {
@@ -698,8 +744,10 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
         }
     }, [
         registrationFlow?.steps,
+        registrationFlow?.variables,
         isRegistrationFlowFetchRequestLoading,
         isRegistrationFlowFetchRequestValidating,
+        isUsernameValidationLoaded,
         initialNodes
     ]);
 
@@ -874,18 +922,34 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
             }
         });
 
-        const [ templateSteps ] = updateTemplatePlaceholderReferences(
-            generateSteps(template.config.data.steps as any),
-            replacers
-        );
+        const [ templateSteps, replacedPlaceholders ]: [ Node[], Map<string, string> ] =
+            updateTemplatePlaceholderReferences(
+                generateSteps(template.config.data.steps as any),
+                replacers
+            );
 
         const templateEdges: Edge[] = validateEdges(
             generateEdges(templateSteps as any),
             templateSteps
         ) as Edge[];
 
-        // Handle BASIC_FEDERATED and BASIC_WALLET template cases — auto-select the execution step
-        // so the IdP name property panel opens immediately after the template loads.
+        // Open the device step's property panel once the template loads, so the device policy can be set. The
+        // template names that step in `defaultPropertySelectorId`, as a placeholder that maps to the step's new id.
+        if (template.type === TemplateTypes.BasicDeviceRegistration
+            || template.type === TemplateTypes.BasicQrDeviceRegistration) {
+            const selectorKey: string = template.config.data.__generationMeta__?.defaultPropertySelectorId
+                ?.replace(/[{}]/g, "");
+            const selectedStep: Node | undefined = templateSteps.find(
+                (step: Node) => step.id === replacedPlaceholders.get(selectorKey)
+            );
+
+            if (selectedStep) {
+                return [ templateSteps, templateEdges, selectedStep as Resource, selectedStep.id ];
+            }
+        }
+
+        // Handle BASIC_FEDERATED and BASIC_WALLET template cases — auto-select the execution step so its property
+        // panel opens immediately after the template loads.
         if (template.type === TemplateTypes.BasicFederated || template.type === TemplateTypes.BasicWallet) {
             const executionStep: Node | undefined = templateSteps.find(
                 (step: Node) => step.type === StepTypes.Execution
@@ -940,7 +1004,8 @@ const RegistrationFlowBuilderCore: FunctionComponent<RegistrationFlowBuilderCore
                 return;
             };
 
-            if (node.data?.components) {
+            // An execution step continues through its own action, so the buttons on its page get no edges.
+            if (node.data?.components && node.type !== StepTypes.Execution) {
                 (node.data?.components as any).forEach((component: Element) => {
                     processAction(node.id, component.id, component.action);
 

@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2025-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -20,8 +20,10 @@ import FlowBuilder from "@wso2is/admin.flow-builder-core.v1/components/flow-buil
 import VisualFlowConstants from "@wso2is/admin.flow-builder-core.v1/constants/visual-flow-constants";
 import useAuthenticationFlowBuilderCore from
     "@wso2is/admin.flow-builder-core.v1/hooks/use-authentication-flow-builder-core-context";
+import { FlowVariablesInterface } from "@wso2is/admin.flow-builder-core.v1/models/variables";
 import {
     BlockTypes,
+    Branch,
     ButtonTypes,
     ButtonVariants,
     Element,
@@ -35,6 +37,7 @@ import { Widget } from "@wso2is/admin.flow-builder-core.v1/models/widget";
 import generateIdsForResources from "@wso2is/admin.flow-builder-core.v1/utils/generate-ids-for-templates";
 import resolveComponentMetadata from "@wso2is/admin.flow-builder-core.v1/utils/resolve-component-metadata";
 import resolveStepMetadata from "@wso2is/admin.flow-builder-core.v1/utils/resolve-step-metadata";
+import { withSupportedHeaderTypes } from "@wso2is/admin.flow-builder-core.v1/utils/variables";
 import updateTemplatePlaceholderReferences
     from
     "@wso2is/admin.flow-builder-core.v1/utils/update-template-placeholder-references";
@@ -138,7 +141,7 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
     const INITIAL_FLOW_USER_ONBOARD_STEP_ID: string = StepTypes.End;
     const SAMPLE_PROMPTS: string[] = [
         "Ask the user to supply an email address and choose a strong password to begin the sign-up.",
-        "Prompt for a unique username and password, ensuring the password meets basic complexity rules.",
+        "Prompt for a unique username and password, ensuring the password meets basic complexity branches.",
         "In the first step provide option to Sign up with Password or Sign up with Email",
         "Gather basic personal details (e.g., first name, last name) plus an email and password up front.",
         "Offer the option to Sign up with password or Sign up with Google. If the password " +
@@ -286,9 +289,10 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
         return isDeletable;
     };
 
-    const generateSteps = (steps: Node[]): Node[] => {
+    const generateSteps = (steps: Node[], variables?: FlowVariablesInterface): Node[] => {
         const START_STEP: Node = {
             data: {
+                ...(variables && { variables: withSupportedHeaderTypes(variables) }),
                 displayOnly: true
             },
             deletable: false,
@@ -429,8 +433,9 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
                 return;
             }
 
-            // Check if the step has components with actions
-            if (step.data?.components) {
+            // Check if the step has components with actions. An execution step continues through its own
+            // action, so the buttons on its page get no edges.
+            if (step.data?.components && step.type !== StepTypes.Execution) {
                 // Look for forms and their buttons
                 step.data.components.forEach((component: Element) => {
                     if (component.type === BlockTypes.Form) {
@@ -451,8 +456,32 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
 
             // Check if the step has an action with a next step
             if (step.data?.action) {
-                // If next points to a valid step, create that edge
-                if (stepIds.includes(step.data.action.next)) {
+                // A rule decision carries one outgoing edge per branch instead of a single next
+                // step, each hung off a handle named for the branch it belongs to.
+                if (step.data.action.branches) {
+                    (step.data.action.branches as Branch[]).forEach((branch: Branch) => {
+                        if (!branch.next || !stepIds.includes(branch.next)) {
+                            return;
+                        }
+
+                        edges.push({
+                            animated: false,
+                            id: `${step.id}-${branch.id}`,
+                            markerEnd: {
+                                type: MarkerType.Arrow
+                            },
+                            source: step.id,
+                            sourceHandle:
+                                `${branch.id}${VisualFlowConstants.FLOW_BUILDER_NEXT_HANDLE_SUFFIX}`,
+                            target: branch.next,
+                            type: "base-edge"
+                        });
+
+                        if (branch.next === userOnboardStepId) {
+                            userOnboardEdgeCreated = true;
+                        }
+                    });
+                } else if (stepIds.includes(step.data.action.next)) {
                     edges.push({
                         animated: false,
                         id: `${step.id}-to-${step.data.action.next}`,
@@ -647,7 +676,7 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
     useLayoutEffect(() => {
         if (!isAskPasswordFlowFetchRequestLoading && !isAskPasswordFlowFetchRequestValidating) {
             if (!isEmpty(askPasswordFlow?.steps)) {
-                const steps: Node[] = generateSteps(askPasswordFlow.steps);
+                const steps: Node[] = generateSteps(askPasswordFlow.steps, askPasswordFlow.variables);
 
                 updateFlowWithSequence(steps);
             } else {
@@ -656,6 +685,7 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
         }
     }, [
         askPasswordFlow?.steps,
+        askPasswordFlow?.variables,
         isAskPasswordFlowFetchRequestLoading,
         isAskPasswordFlowFetchRequestValidating
     ]);
@@ -821,15 +851,31 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
             }
         });
 
-        const [ templateSteps ] = updateTemplatePlaceholderReferences(
-            generateSteps(template.config.data.steps as any),
-            replacers
-        );
+        const [ templateSteps, replacedPlaceholders ]: [ Node[], Map<string, string> ] =
+            updateTemplatePlaceholderReferences(
+                generateSteps(template.config.data.steps as any),
+                replacers
+            );
 
         const templateEdges: Edge[] = validateEdges(
             generateEdges(templateSteps as any),
             templateSteps
         ) as Edge[];
+
+        // Open the device step's property panel once the template loads, so the device policy can be set. The
+        // template names that step in `defaultPropertySelectorId`, as a placeholder that maps to the step's new id.
+        if (template.type === TemplateTypes.BasicDeviceRegistration
+            || template.type === TemplateTypes.BasicQrDeviceRegistration) {
+            const selectorKey: string = template.config.data.__generationMeta__?.defaultPropertySelectorId
+                ?.replace(/[{}]/g, "");
+            const selectedStep: Node | undefined = templateSteps.find(
+                (step: Node) => step.id === replacedPlaceholders.get(selectorKey)
+            );
+
+            if (selectedStep) {
+                return [ templateSteps, templateEdges, selectedStep as Resource, selectedStep.id ];
+            }
+        }
 
         // Handle BASIC_FEDERATED template case.
         if (template.type === TemplateTypes.BasicFederated) {
@@ -888,7 +934,8 @@ const AskPasswordFlowBuilderCore: FunctionComponent<AskPasswordFlowBuilderCorePr
                 return;
             }
 
-            if (node.data?.components) {
+            // An execution step continues through its own action, so the buttons on its page get no edges.
+            if (node.data?.components && node.type !== StepTypes.Execution) {
                 (node.data?.components as any).forEach((component: Element) => {
                     processAction(node.id, component.id, component.action);
 

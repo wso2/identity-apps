@@ -16,54 +16,16 @@
  * under the License.
  */
 
-import { getApplicationList } from "@wso2is/admin.applications.v1/api/application";
-import { ApplicationListInterface } from "@wso2is/admin.applications.v1/models/application";
 import { AlertLevels } from "@wso2is/core/models";
 import { addAlert } from "@wso2is/core/store";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "redux";
-import { updateCDSConfig } from "../api/config";
-import { CDSApplicationIdentifierType, CDSConfig } from "../models/config";
-import { getCDSApplicationIdentifierType } from "../utils/application-identifier-utils";
-
-/**
- * Console system application client ID (reserved consumer key). Also the
- * identifier registered with CDS in legacy `client_id` mode.
- */
-const CDS_CONSOLE_APP: string = "CONSOLE";
-
-/**
- * Resolves the identifier used to register the Console as a CDS system application,
- * honoring the configured CDS application identifier type.
- *
- * In `client_id` mode this is the Console client ID (`CONSOLE`). In `app_id` mode
- * the Console application UUID is looked up via the application list API.
- *
- * @returns The Console system application identifier for the configured mode.
- * @throws If the Console application UUID cannot be resolved in `app_id` mode.
- */
-const resolveConsoleSystemApplicationIdentifier = async (): Promise<string> => {
-    if (getCDSApplicationIdentifierType() !== CDSApplicationIdentifierType.APP_ID) {
-        return CDS_CONSOLE_APP;
-    }
-
-    // Console is a system portal, so system portals must NOT be excluded from the lookup.
-    const response: ApplicationListInterface = await getApplicationList(
-        1,
-        0,
-        `clientId eq ${CDS_CONSOLE_APP}`,
-        false
-    );
-    const consoleApplicationId: string | undefined = response?.applications?.[0]?.id;
-
-    if (!consoleApplicationId) {
-        throw new Error("Unable to resolve the Console application UUID for the CDS system application list.");
-    }
-
-    return consoleApplicationId;
-};
+import { getCDSConfig, updateCDSConfig, updateCDSServerConfig, updateCDSStatus } from "../api/config";
+import { CDSConfig } from "../models/config";
+import { resolveConsoleSystemApplicationIdentifier } from "../utils/application-identifier-utils";
+import { isCDSServerConfigEnabled } from "../utils/ui-mode-utils";
 
 /**
  * Return type of the useCDSToggle hook.
@@ -75,7 +37,8 @@ interface UseCDSToggleReturnInterface {
     isUpdating: boolean;
 
     /**
-     * Enables or disables CDS. Resolves to `true` on success, `false` on failure.
+     * Enables or disables CDS. Resolves to `true` on success, `false` on failure or when the CDS
+     * configuration is not loaded and the Identity Server cannot enable CDS first.
      */
     toggleCDS: (enable: boolean) => Promise<boolean>;
 }
@@ -83,13 +46,21 @@ interface UseCDSToggleReturnInterface {
 /**
  * Hook that enables/disables the Customer Data Service via PATCH.
  *
- * Enabling  → set cds_enabled: true; add the Console system application identifier
+ * Enabling  → set the CDS status to true; add the Console system application identifier
  *             (resolved per the configured CDS application identifier type) if absent.
- * Disabling → set cds_enabled: false; remove the Console system application identifier
+ * Disabling → set the CDS status to false; remove the Console system application identifier
  *             (leave others intact).
  *
+ * See `updateCDSStatus` for the APIs that get the status.
+ *
+ * Before the first enable, CDS can have no configuration for the Console to read: with service
+ * credentials, CDS gets the credentials of the organization only when the Identity Server enables
+ * it, and it cannot introspect the Console token without them. When the server configuration API is
+ * enabled, enabling then goes through the Identity Server first, which creates the credentials and
+ * enables CDS. The hook then reads the CDS configuration and sets the system applications.
+ *
  * @param cdsConfig - Current CDS configuration.
- * @param mutateCDSConfig - Mutator of the CDS configuration SWR cache.
+ * @param mutateCDSConfig - Gets the CDS configuration and the CDS status again.
  * @returns The toggle handler and its in-flight state.
  */
 const useCDSToggle = (
@@ -103,7 +74,13 @@ const useCDSToggle = (
 
     const toggleCDS: (enable: boolean) => Promise<boolean> = useCallback(
         async (enable: boolean): Promise<boolean> => {
-            const currentApps: string[] = cdsConfig?.system_applications ?? [];
+            // Without the CDS configuration, the new list would drop the other system applications.
+            // Only an enable through the Identity Server can go on: it makes CDS answer the Console.
+            const isFirstEnable: boolean = !cdsConfig && enable && isCDSServerConfigEnabled();
+
+            if (!cdsConfig && !isFirstEnable) {
+                return false;
+            }
 
             setIsUpdating(true);
 
@@ -113,18 +90,27 @@ const useCDSToggle = (
                 // wrong identifier is never written to the CDS system application list.
                 const consoleAppIdentifier: string = await resolveConsoleSystemApplicationIdentifier();
 
+                let currentConfig: CDSConfig = cdsConfig;
+
+                if (isFirstEnable) {
+                    await updateCDSServerConfig(true);
+                    currentConfig = await getCDSConfig();
+                }
+
+                const currentApps: string[] = currentConfig?.system_applications ?? [];
+
                 const nextApps: string[] = enable
                     ? currentApps.includes(consoleAppIdentifier)
                         ? currentApps
                         : [ ...currentApps, consoleAppIdentifier ]
                     : currentApps.filter((app: string) => app !== consoleAppIdentifier);
 
-                await updateCDSConfig({
-                    cds_enabled: enable,
-                    system_applications: nextApps
-                });
-
-                mutateCDSConfig();
+                if (isFirstEnable) {
+                    // The Identity Server has already enabled CDS.
+                    await updateCDSConfig({ system_applications: nextApps });
+                } else {
+                    await updateCDSStatus(enable, nextApps);
+                }
 
                 return true;
             } catch {
@@ -136,10 +122,12 @@ const useCDSToggle = (
 
                 return false;
             } finally {
+                // Also after a failure: the Identity Server can store the status before the CDS request fails.
+                mutateCDSConfig();
                 setIsUpdating(false);
             }
         },
-        [ cdsConfig?.system_applications, dispatch, mutateCDSConfig, t ]
+        [ cdsConfig, dispatch, mutateCDSConfig, t ]
     );
 
     return {

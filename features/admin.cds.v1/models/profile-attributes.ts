@@ -16,6 +16,8 @@
  * under the License.
  */
 
+import { ResourceOrigin } from "./organization-management";
+
 type ProfileSchemaGroupedScope =
     | "identity_attributes"
     | "traits"
@@ -65,6 +67,9 @@ export interface ProfileSchemaAttribute {
 
     // Canonical values for attributes for options value type.
     canonical_values?: CanonicalValues[];
+
+    // Organization management: OWNED, SHARED by a parent organization, or INHERITED from the root organization.
+    origin?: ResourceOrigin;
 }
 
 interface ProfileSchemaCoreAttribute {

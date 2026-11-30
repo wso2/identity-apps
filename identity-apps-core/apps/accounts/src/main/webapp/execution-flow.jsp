@@ -1,5 +1,5 @@
 <%--
-  ~ Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
+  ~ Copyright (c) 2025-2026, WSO2 LLC. (https://www.wso2.com).
   ~
   ~ WSO2 LLC. licenses this file to you under the Apache License,
   ~ Version 2.0 (the "License"); you may not use this file except
@@ -37,6 +37,7 @@
     screenNames.add ("password-recovery");
     screenNames.add("password-reset");
     screenNames.add("password-reset-success");
+    screenNames.add("profile-update");
     screenNames.add("flow-extension");
 %>
 
@@ -71,6 +72,7 @@
     String confirmationCode = request.getParameter("confirmation");
     String flowType = request.getParameter("flowType");
     String mlt = request.getParameter("mlt");
+    String handoff = request.getParameter("handoff");
     String flowId = request.getParameter("flowId");
     String sessionDataKey = request.getParameter("sessionDataKey");
 
@@ -141,6 +143,11 @@
         @keyframes wallet-reg-spin { to { transform: rotate(360deg); } }
         .wallet-reg-steps { text-align: left; padding-left: 20px; }
         .wallet-reg-steps li { margin-bottom: 8px; color: #444; font-size: 13px; }
+        .spinner-stack { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .spinner-message {
+            margin-top: 16px; color: var(--asg-colors-text-secondary, #666);
+            font-size: 14px; font-weight: normal;
+        }
     </style>
 
 </head>
@@ -208,17 +215,19 @@
             }
 
             const { createElement, useEffect, useState, useRef } = React;
-            const { DynamicContent, GlobalContextProvider, I18nProvider, executeFido2FLow, PasskeyEnrollment } = ReactUICore;
+            const { DynamicContent, GlobalContextProvider, I18nProvider, executeFido2FLow, PasskeyEnrollment, PollView } = ReactUICore;
 
             const Content = () => {
                 const baseUrl = "<%= identityServerEndpointContextParam %>";
                 const accountsPortalUrl = "<%= accountsBaseURL %>";
                 const defaultMyAccountUrl = "<%= myaccountUrl %>";
                 const executionFlowApiProxyPath = accountsPortalUrl + "/util/execution-flow-api.jsp";
+                const executionFlowPollApiProxyPath = accountsPortalUrl + "/util/execution-flow-poll-api.jsp";
                 const code = "<%= Encode.forJavaScript(code) != null ? Encode.forJavaScript(code) : null %>";
                 const state = "<%= Encode.forJavaScript(state) != null ? Encode.forJavaScript(state) : null %>";
                 const confirmationCode = "<%= Encode.forJavaScript(confirmationCode) != null ? Encode.forJavaScript(confirmationCode) : null %>";
                 const mlt = "<%= Encode.forJavaScript(mlt) != null ? Encode.forJavaScript(mlt) : null %>";
+                const handoff = "<%= Encode.forJavaScript(handoff) != null ? Encode.forJavaScript(handoff) : null %>";
                 const flowId = "<%= Encode.forJavaScript(flowId) != null ? Encode.forJavaScript(flowId) : null %>";
                 const spId = "<%= !StringUtils.isBlank(spId) && spId != "null" ? Encode.forJavaScript(spId) : "new-application" %>";
                 const authError = "<%= Encode.forJavaScript(authError) != null ? Encode.forJavaScript(authError) : null %>";
@@ -226,10 +235,47 @@
                 const pageSessionDataKey = "<%= sessionDataKey != null ? Encode.forJavaScript(sessionDataKey) : null %>";
 
                 const anonymousProfileTracker = "<%= Encode.forJavaScript(anonymousProfileTracker) != null ? Encode.forJavaScript(anonymousProfileTracker) : null %>";
+
+                // A number from 0 to 99 kept for this browser, so conditions on the abTestingKey runtime value send the
+                // same user down the same branch each time. Without one, the flow uses the key's initial value.
+                const abTestingKeyStorageKey = "abTestingKey";
+                const getAbTestingKey = () => {
+                    try {
+                        let abTestingKey = localStorage.getItem(abTestingKeyStorageKey);
+
+                        if (!/^\d{1,2}$/.test(abTestingKey || "")) {
+                            abTestingKey = String(Math.floor(Math.random() * 100));
+                            localStorage.setItem(abTestingKeyStorageKey, abTestingKey);
+                        }
+
+                        return abTestingKey;
+                    } catch (error) {
+                        return null;
+                    }
+                };
+
+                /**
+                 * Clears what the flow kept in the browser, except the A/B testing key, which outlives a flow.
+                 */
+                const clearFlowStorage = () => {
+                    const abTestingKey = localStorage.getItem(abTestingKeyStorageKey);
+
+                    localStorage.clear();
+
+                    if (abTestingKey !== null) {
+                        localStorage.setItem(abTestingKeyStorageKey, abTestingKey);
+                    }
+                };
+
                 const extendedInputResolvers = [
                     (initiatingFlowType) => initiatingFlowType === "REGISTRATION" && anonymousProfileTracker !== "null"
                         ? { anonymous_profile_tracker: anonymousProfileTracker }
-                        : {}
+                        : {},
+                    () => {
+                        const abTestingKey = getAbTestingKey();
+
+                        return abTestingKey !== null ? { abTestingKey } : {};
+                    }
                 ];
                 const getExtendedFlowInputs = (initiatingFlowType) => {
                     const inputs = extendedInputResolvers.reduce(
@@ -237,6 +283,17 @@
                         {}
                     );
                     return Object.keys(inputs).length > 0 ? { inputs } : {};
+                };
+
+                const withAnonymousProfileTracker = (body) => {
+                    if (!body || !body.flowId || anonymousProfileTracker === "null") {
+                        return body;
+                    }
+
+                    return {
+                        ...body,
+                        inputs: { ...(body.inputs || {}), anonymous_profile_tracker: anonymousProfileTracker }
+                    };
                 };
 
                 const [ flowData, setFlowData ] = useState(null);
@@ -252,6 +309,48 @@
                 const [ countDownRedirection, setCountDownRedirection ] = useState(null);
                 const [ walletQR, setWalletQR ] = useState(null);
                 const walletPollRef = useRef(null);
+                const [ orgProvisioningDelayed, setOrgProvisioningDelayed ] = useState(false);
+
+                // Key of the parameters the executor of a redirection step expects back when the flow resumes.
+                const REDIRECTION_PARAMS_KEY = "redirectionParams";
+
+                // Time to wait before switching to the longer-wait message while the organization is provisioned.
+                const ORG_PROVISIONING_DELAY_THRESHOLD_MS = 5000;
+
+                /**
+                 * Read the parameters the executor of the last redirection step declared as required, and return them
+                 * from the return URL as the inputs to resume the flow with. Returns null unless every declared
+                 * parameter is present in the return URL, so a partial return falls through to the regular handling.
+                 * The saved list is removed on read, so it applies only to the page load right after the redirection.
+                 */
+                const readRedirectionInputs = () => {
+                    let declaredParams = null;
+
+                    try {
+                        declaredParams = JSON.parse(localStorage.getItem(REDIRECTION_PARAMS_KEY));
+                    } catch (e) {
+                        declaredParams = null;
+                    }
+                    localStorage.removeItem(REDIRECTION_PARAMS_KEY);
+
+                    if (!Array.isArray(declaredParams) || declaredParams.length === 0) {
+                        return null;
+                    }
+
+                    const queryParams = new URLSearchParams(window.location.search);
+                    const inputs = {};
+
+                    for (const param of declaredParams) {
+                        if (typeof param !== "string" || !queryParams.get(param)) {
+                            return null;
+                        }
+                        inputs[param] = queryParams.get(param);
+                    }
+
+                    return inputs;
+                };
+
+                const [ redirectionInputs ] = useState(readRedirectionInputs);
 
                 useEffect(() => {
                     const savedFlowId = localStorage.getItem("flowId");
@@ -279,8 +378,19 @@
                                 state
                             }
                         });
+
+                        return;
                     }
-                }, [code, state, authError]);
+
+                    // Return from a redirection whose executor declared its own required params instead of code and state.
+                    if (code === "null" && authError === "null" && redirectionInputs) {
+                        setPostBody({
+                            flowId: savedFlowId,
+                            actionId: "",
+                            inputs: redirectionInputs
+                        });
+                    }
+                }, [code, state, authError, redirectionInputs]);
 
                 useEffect(() => {
                     if (mlt !== "null" && flowId !== "null") {
@@ -295,11 +405,21 @@
                 }, [mlt, flowId]);
 
                 useEffect(() => {
+                    if (handoff === "true" && flowId !== "null") {
+                        setPostBody({
+                            flowId: flowId,
+                            actionId: ""
+                        });
+                    }
+                }, [handoff, flowId]);
+
+                useEffect(() => {
                     if (confirmationCode !== "null" && !confirmationEffectDone) {
                         setPostBody({
                             applicationId: spId,
                             flowType: flowType,
                             inputs: {
+                                ...getExtendedFlowInputs(flowType).inputs,
                                 confirmationCode: confirmationCode
                             }
                         });
@@ -308,9 +428,9 @@
                 }, [confirmationCode, confirmationEffectDone]);
 
                 useEffect(() => {
-                    if (!postBody && authError === "null" && code === "null" && confirmationCode === "null" && mlt === "null" && flowId === "null" && flowType == "null") {
+                    if (!postBody && !redirectionInputs && authError === "null" && code === "null" && confirmationCode === "null" && mlt === "null" && handoff === "null" && flowId === "null" && flowType == "null") {
                         setPostBody({ applicationId: spId, flowType: "REGISTRATION", ...getExtendedFlowInputs("REGISTRATION") });
-                    } else if (!postBody && authError === "null" && code === "null" && confirmationCode === "null" && mlt === "null" && flowId === "null" && flowType !== "null") {
+                    } else if (!postBody && !redirectionInputs && authError === "null" && code === "null" && confirmationCode === "null" && mlt === "null" && handoff === "null" && flowId === "null" && flowType !== "null") {
                         setPostBody({ applicationId: spId, flowType: flowType, ...getExtendedFlowInputs(flowType) });
                     }
                 }, []);
@@ -322,7 +442,7 @@
                     fetch(executionFlowApiProxyPath, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(postBody)
+                        body: JSON.stringify(withAnonymousProfileTracker(postBody))
                     })
                     .then((response) => {
                         if (!response.ok) {
@@ -331,39 +451,29 @@
 
                         return response.json();
                     })
-                    .then((data) => {
-                        if (data.error) {
-                            if (data.error.flowType) {
-                                setFlowType(data.error.flowType);
-                            }
-                            setError(data.error);
-
-                            return;
-                        }
-
-                        if (data.flowId) {
-                            localStorage.setItem("flowId", data.flowId);
-                        }
-
-                        if (data.flowType) {
-                            setFlowType(data.flowType);
-                        }
-
-                        const isFlowEnded = handleFlowStatus(data);
-
-                        if (isFlowEnded) {
-                            return;
-                        }
-
-                        handleStepType(data);
-                        setFlowData(data);
-                    })
+                    .then((data) => handleFlowResponse(data))
                     .catch((err) => {
                         console.error("Error fetching flow data:", err);
                         setError(err);
                     })
                     .finally(() => setLoading(false));
                 }, [ postBody ]);
+
+                // The organization is provisioned with the user and the roles, in one request.
+                const isOrganizationProvisioning = !!(loading && postBody && postBody.inputs
+                    && postBody.inputs.organizationName);
+
+                useEffect(() => {
+                    if (!isOrganizationProvisioning) {
+                        setOrgProvisioningDelayed(false);
+
+                        return;
+                    }
+
+                    const timer = setTimeout(() => setOrgProvisioningDelayed(true), ORG_PROVISIONING_DELAY_THRESHOLD_MS);
+
+                    return () => clearTimeout(timer);
+                }, [ isOrganizationProvisioning ]);
 
                 useEffect(() => {
                     if (!walletQR) return;
@@ -592,7 +702,8 @@
                             + "<%= Encode.forJavaScript(spId) %>" + "&" + "flowType=" + flowType + "&" + "confirmation="
                             + "<%= Encode.forJavaScript(confirmationCode) %>" + "&";
 
-                        if (errorDetails.portalUrlStatus === "true") {
+                        if (errorDetails.portalUrlStatus === "true"
+                            && flowType !== "PROFILE_UPDATE" && flowType !== "DEVICE_REGISTRATION") {
                             errorPageURL += "PORTAL_URL=" + portal_url + "&";
                         }
 
@@ -612,7 +723,40 @@
                     flowData && flowData.data && flowData.data.additionalData && flowData.data.additionalData.error,
                     flowData && flowData.data && flowData.data.messages ]);
 
+                const handleFlowResponse = (data) => {
+                    if (data.error) {
+                        if (data.error.flowType) {
+                            setFlowType(data.error.flowType);
+                        }
+                        setError(data.error);
+
+                        return;
+                    }
+
+                    if (data.flowId) {
+                        localStorage.setItem("flowId", data.flowId);
+                    }
+
+                    if (data.flowType) {
+                        setFlowType(data.flowType);
+                    }
+
+                    const isFlowEnded = handleFlowStatus(data);
+
+                    if (isFlowEnded) {
+                        return;
+                    }
+
+                    handleStepType(data);
+                    setFlowData(data);
+                };
+
                 const handleInternalPrompt = (flowData) => {
+                    if (flowData.data.requiredParams.some((param) => param !== "origin")) {
+                        setError({ code: "500" });
+                        return;
+                    }
+
                     let providedInputs = {};
                     flowData.data.requiredParams.map((param) => {
                         if (param === "origin") {
@@ -650,7 +794,7 @@
                                 return true;
                             }
 
-                            localStorage.clear();
+                            clearFlowStorage();
 
                             if (flow.type === "VIEW" && flow.data) {
                                 const components = flow.data.components || [];
@@ -694,6 +838,11 @@
                                 setWalletQR({ url: redirectURL, requestId: requestId, flowId: flow.flowId, sessionTtlMs: (ttlMs >= 30000 && ttlMs <= 180000 ? ttlMs : 0) });
                                 setLoading(false);
                             } else {
+                                // Remember what the executor expects back, so the flow can resume with it on return.
+                                if (Array.isArray(flow.data.requiredParams) && flow.data.requiredParams.length > 0) {
+                                    localStorage.setItem(REDIRECTION_PARAMS_KEY,
+                                        JSON.stringify(flow.data.requiredParams));
+                                }
                                 setLoading(true);
                                 window.location.href = redirectURL;
                             }
@@ -702,6 +851,10 @@
 
                         case "INTERNAL_PROMPT":
                             handleInternalPrompt(flow);
+                            break;
+
+                        case "POLL":
+                            // Rendered by PollView, which polls and continues the flow.
                             break;
 
                         case "WEBAUTHN":
@@ -748,6 +901,8 @@
                 }
 
                 const { useTranslations } = ReactUICore;
+                const { translations: flowTranslations } = useTranslations();
+                const getFlowText = (key, fallback) => (flowTranslations && flowTranslations[key]) || fallback;
 
                 const WalletQRView = function() {
                     var deepLinkTimerRef = useRef(null);
@@ -893,14 +1048,62 @@
                     );
                 }
 
+                if (flowData && flowData.type === "POLL") {
+                    return createElement(
+                        "div",
+                        { className: "registration-content-container loaded" },
+                        createElement(PollView, {
+                            contentData: flowData.data,
+                            pollUrl: executionFlowPollApiProxyPath,
+                            busy: loading,
+                            // Continue the flow; the response is the next step.
+                            onSuccess: () => setPostBody({ flowId: flowData.flowId, actionId: "" }),
+                            // The flow ended, so starting again restarts it. Other stored keys, such as the
+                            // login's sessionDataKey, are kept.
+                            onRestart: () => {
+                                localStorage.removeItem("flowId");
+                                window.location.reload();
+                            },
+                            onCancel: () => {
+                                clearFlowStorage();
+                                if (window.history.length > 1) {
+                                    window.history.back();
+                                } else {
+                                    window.location.href = defaultMyAccountUrl;
+                                }
+                            },
+                            // Shows the generic flow error.
+                            onError: () => setError({ code: "500" })
+                        })
+                    );
+                }
+
                 if ((loading || !components || components.length === 0) && !countDownRedirection) {
                     return createElement(
                         "div",
                         { className: `registration-content-container loading ${!loading ? "hidden" : ""}` },
-                        createElement(
-                            "div",
-                            { className: "spinner" }
-                        )
+                        isOrganizationProvisioning
+                            ? createElement(
+                                "div",
+                                { className: "spinner-stack" },
+                                createElement(
+                                    "div",
+                                    { className: "spinner" }
+                                ),
+                                createElement(
+                                    "div",
+                                    { className: "spinner-message", role: "status" },
+                                    orgProvisioningDelayed
+                                        ? getFlowText("organization.onboarding.waiting.delayed",
+                                            "Still setting up your organization. This may take a few seconds.")
+                                        : getFlowText("organization.onboarding.waiting.title",
+                                            "Setting up your organization...")
+                                )
+                            )
+                            : createElement(
+                                "div",
+                                { className: "spinner" }
+                            )
                     );
                 }
 
@@ -931,10 +1134,16 @@
             ReactDOM.render(
                 createElement(
                     GlobalContextProvider,
-                    { globalData: <%= reactGlobalContextJson %> },
+                    {
+                        globalData: Object.assign(
+                            {},
+                            <%= StringUtils.isNotBlank(reactGlobalContextJson) ? reactGlobalContextJson : "{}" %>,
+                            { organizations: { checkHandleUrl: "<%= accountsBaseURL %>" + "/util/org-handle-check-api.jsp" } }
+                        )
+                    },
                     createElement(
                         I18nProvider,
-                        { locale: "<%= Encode.forJavaScript(lang) %>", translationsObject: <%= i18nJsonString %> },
+                        { locale: "<%= Encode.forJavaScript(lang) %>", translationsObject: <%= StringUtils.isNotBlank(i18nJsonString) ? i18nJsonString : "{}" %> },
                         createElement(Content)
                     )
                 ),

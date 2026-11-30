@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2023-2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2023-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -323,6 +323,27 @@ export const getAppViewRoutes = (): RouteInterface[] => {
                     path: AppConstants.getPaths().get("INVITE_USER_PASSWORD_SETUP_FLOW_BUILDER"),
                     protected: true,
                     showOnSidePanel: false
+                },
+                {
+                    component: lazy(() => import(
+                        "@wso2is/admin.profile-update-flow-builder.v1/pages/profile-update-flow-builder-page")),
+                    exact: true,
+                    id: "profileUpdateFlowBuilder",
+                    name: "Profile Update Flow Builder",
+                    path: AppConstants.getPaths().get("PROFILE_UPDATE_FLOW_BUILDER"),
+                    protected: true,
+                    showOnSidePanel: false
+                },
+                {
+                    component: lazy(() => import(
+                        // eslint-disable-next-line max-len
+                        "@wso2is/admin.device-registration-flow-builder.v1/pages/device-registration-flow-builder-page")),
+                    exact: true,
+                    id: "deviceRegistrationFlowBuilder",
+                    name: "Device Registration Flow Builder",
+                    path: AppConstants.getPaths().get("DEVICE_REGISTRATION_FLOW_BUILDER"),
+                    protected: true,
+                    showOnSidePanel: false
                 }
             ],
             component: lazy(() => import("@wso2is/admin.flows.v1/pages/flows-page")),
@@ -347,6 +368,26 @@ export const getAppViewRoutes = (): RouteInterface[] => {
                     id: "sessionManagement",
                     name: "sessionManagement:title",
                     path: AppConstants.getPaths().get("SESSION_MANAGEMENT"),
+                    protected: true,
+                    showOnSidePanel: false
+                },
+                {
+                    component: lazy(() =>
+                        import("@wso2is/admin.device-policies.v1/pages/device-assurance-policies")),
+                    exact: true,
+                    id: "devicePolicies",
+                    name: "devices:assurancePolicies.title",
+                    path: AppConstants.getPaths().get("DEVICE_ASSURANCE_POLICIES"),
+                    protected: true,
+                    showOnSidePanel: false
+                },
+                {
+                    component: lazy(() =>
+                        import("@wso2is/admin.device-policies.v1/pages/device-policy-edit")),
+                    exact: true,
+                    id: "devicePolicies",
+                    name: "devices:assurancePolicies.title",
+                    path: AppConstants.getPaths().get("DEVICE_POLICY_EDIT"),
                     protected: true,
                     showOnSidePanel: false
                 },
@@ -1885,6 +1926,18 @@ export const getAppViewRoutes = (): RouteInterface[] => {
                         showOnSidePanel: false
                     },
                     {
+                        component: lazy(() => import("@wso2is/admin.cds.v1/pages/organization-settings")),
+                        exact: true,
+                        icon: {
+                            icon: getSidePanelIcons().childIcon
+                        },
+                        id: "customerDataOrganizationSettings",
+                        name: "customerDataService:organizationSettings.page.title",
+                        path: AppConstants.getPaths().get("CDS_ORGANIZATION_SETTINGS"),
+                        protected: true,
+                        showOnSidePanel: false
+                    },
+                    {
                         component: lazy(() => import("@wso2is/admin.cds.v1/pages/profile-attributes")),
                         exact: true,
                         icon: {
@@ -1965,6 +2018,18 @@ export const getAppViewRoutes = (): RouteInterface[] => {
                         id: "customerDataSettings",
                         name: "customerDataService:resolutionSettings.page.title",
                         path: AppConstants.getPaths().get("CUSTOMER_DATA_SETTINGS"),
+                        protected: true,
+                        showOnSidePanel: false
+                    },
+                    {
+                        component: lazy(() => import("@wso2is/admin.cds.v1/pages/unification-rule-edit-page")),
+                        exact: true,
+                        icon: {
+                            icon: getSidePanelIcons().childIcon
+                        },
+                        id: "editUnificationRule",
+                        name: "customerDataService:unificationRules.edit.page.pageTitle",
+                        path: AppConstants.getPaths().get("UNIFICATION_RULE"),
                         protected: true,
                         showOnSidePanel: false
                     }
@@ -2071,6 +2136,18 @@ export const getAppViewRoutes = (): RouteInterface[] => {
                         id: "createUnificationRule",
                         name: "Create Unification Rule",
                         path: AppConstants.getPaths().get("UNIFICATION_RULE_CREATE"),
+                        protected: true,
+                        showOnSidePanel: false
+                    },
+                    {
+                        component: lazy(() => import("@wso2is/admin.cds.v1/pages/unification-rule-edit-page")),
+                        exact: true,
+                        icon: {
+                            icon: getSidePanelIcons().childIcon
+                        },
+                        id: "editUnificationRule",
+                        name: "customerDataService:unificationRules.edit.page.pageTitle",
+                        path: AppConstants.getPaths().get("UNIFICATION_RULE"),
                         protected: true,
                         showOnSidePanel: false
                     }
