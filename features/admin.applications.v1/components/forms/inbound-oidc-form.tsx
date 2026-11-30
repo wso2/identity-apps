@@ -1633,7 +1633,8 @@ export const InboundOIDCForm: FunctionComponent<InboundOIDCFormPropsInterface> =
                     accessTokenAttributes: selectedAccessTokenAttributes?.map((claim: ExternalClaim) => claim.claimURI),
                     applicationAccessTokenExpiryInSeconds: values.get("applicationAccessTokenExpiryInSeconds")
                         ? Number(values.get("applicationAccessTokenExpiryInSeconds"))
-                        : Number(metadata?.defaultApplicationAccessTokenExpiryTime),
+                        : Number(initialValues?.accessToken?.applicationAccessTokenExpiryInSeconds
+                            ?? metadata?.defaultApplicationAccessTokenExpiryTime),
                     bindingType: values.get("bindingType"),
                     revokeTokensWhenIDPSessionTerminated: values.get("RevokeAccessToken")?.length > 0,
                     type: isMcpClientApplication ? JWT : values.get("type"),
@@ -1676,7 +1677,8 @@ export const InboundOIDCForm: FunctionComponent<InboundOIDCFormPropsInterface> =
                     return {
                         expiryInSeconds: values.get("expiryInSeconds")
                             ? parseInt(values.get("expiryInSeconds"), 10)
-                            : Number(metadata?.defaultRefreshTokenExpiryTime),
+                            : Number(initialValues?.refreshToken?.expiryInSeconds
+                                ?? metadata?.defaultRefreshTokenExpiryTime),
                         extendRenewedRefreshTokenExpiryTime:
                             isRenew && values.get("extendExpiryTime")?.includes("extendExpiryTime"),
                         gracefulRefreshTokenReuseLimit: isGraceful
@@ -1950,7 +1952,10 @@ export const InboundOIDCForm: FunctionComponent<InboundOIDCFormPropsInterface> =
         let inboundConfigFormValues: any = {
             accessToken: {
                 accessTokenAttributes: selectedAccessTokenAttributes?.map((claim: ExternalClaim) => claim.claimURI),
-                applicationAccessTokenExpiryInSeconds: Number(metadata?.defaultApplicationAccessTokenExpiryTime),
+                applicationAccessTokenExpiryInSeconds: Number(
+                    initialValues?.accessToken?.applicationAccessTokenExpiryInSeconds
+                        ?? metadata?.defaultApplicationAccessTokenExpiryTime
+                ),
                 bindingType: values.get("bindingType"),
                 revokeTokensWhenIDPSessionTerminated: getRevokeStateForSPA(values),
                 type: values.get("type"),
@@ -1979,7 +1984,8 @@ export const InboundOIDCForm: FunctionComponent<InboundOIDCFormPropsInterface> =
                 return {
                     expiryInSeconds: values.get("expiryInSeconds")
                         ? parseInt(values.get("expiryInSeconds"), 10)
-                        : Number(metadata?.defaultRefreshTokenExpiryTime),
+                        : Number(initialValues?.refreshToken?.expiryInSeconds
+                            ?? metadata?.defaultRefreshTokenExpiryTime),
                     extendRenewedRefreshTokenExpiryTime:
                         isRenew && values.get("extendExpiryTime")?.includes("extendExpiryTime"),
                     gracefulRefreshTokenReuseLimit: isGraceful
