@@ -77,7 +77,8 @@ const useGetCustomTextPreferenceResolve = <
         swrMutate(
             (key: string) => typeof key === "string" && key.includes(endpointUrl),
             undefined,
-            { revalidate: false }
+            // Re-fetch the cleared custom text, so that the re-resolved custom text is shown without a page reload.
+            { revalidate: true }
         );
     };
 
