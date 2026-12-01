@@ -765,6 +765,21 @@ const UserProfileForm: FunctionComponent<UserProfileFormPropsInterface> = ({
                     patchValue.push({ type, value });
                 }
 
+                // The replace operation overwrites the whole attribute. Keep the stored values of
+                // sub-attributes that are not in the form, such as those hidden from the profile.
+                const registeredFields: string[] = formObj.getRegisteredFields();
+                const storedValues: unknown = profileData?.[fieldName];
+
+                if (Array.isArray(storedValues)) {
+                    for (const storedValue of storedValues as Array<{ type: string; value: unknown }>) {
+                        if (storedValue?.type
+                            && !registeredFields.includes(`${fieldName}.${storedValue.type}`)
+                            && !patchValue.some((item: { type: string }) => item.type === storedValue.type)) {
+                            patchValue.push({ type: storedValue.type, value: storedValue.value });
+                        }
+                    }
+                }
+
                 data.Operations.push({
                     op: "replace",
                     value: {

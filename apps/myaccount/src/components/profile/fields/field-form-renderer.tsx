@@ -73,6 +73,9 @@ const ProfileFieldFormRenderer: FunctionComponent<
     const profileSchemas: ProfileSchema[] = useSelector(
         (state: AppState) => state.authenticationInformation.profileSchemas
     );
+    const profileInfo: Record<string, unknown> = useSelector(
+        (state: AppState) => state.authenticationInformation.profileInfo as unknown as Record<string, unknown>
+    );
 
     /**
      * Returns true if the given top-level attribute name corresponds to a complex,
@@ -160,6 +163,19 @@ const ProfileFieldFormRenderer: FunctionComponent<
                     }
                 } else {
                     patchArray.push({ type: subAttributeName, value: subAttributeValue });
+                }
+
+                // The replace operation overwrites the whole attribute. Keep the stored values of
+                // sub-attributes that are not in the schema, such as those hidden from every profile.
+                const storedValues: unknown = profileInfo?.[parentAttributeName];
+
+                if (Array.isArray(storedValues)) {
+                    for (const storedValue of storedValues as Array<{ type: string; value: unknown }>) {
+                        if (storedValue?.type
+                            && !patchArray.some((item: { type: string }) => item.type === storedValue.type)) {
+                            patchArray.push({ type: storedValue.type, value: storedValue.value });
+                        }
+                    }
                 }
 
                 tempPatchValue = {
