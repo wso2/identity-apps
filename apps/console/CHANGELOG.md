@@ -1,5 +1,14 @@
 # @wso2is/console
 
+## 4.41.1
+
+### Patch Changes
+
+- [#10987](https://github.com/wso2/identity-apps/pull/10987) [`65873ea389b713d7a0f713e7eeed77e45c5bce81`](https://github.com/wso2/identity-apps/commit/65873ea389b713d7a0f713e7eeed77e45c5bce81) Thanks [@Gladiator000007](https://github.com/Gladiator000007)! - Reduce redundant workflow association API calls on the approval workflow view from three to one
+
+- Updated dependencies [[`65873ea389b713d7a0f713e7eeed77e45c5bce81`](https://github.com/wso2/identity-apps/commit/65873ea389b713d7a0f713e7eeed77e45c5bce81)]:
+  - @wso2is/admin.approval-workflows.v1@1.4.1
+
 ## 4.41.0
 
 ### Minor Changes

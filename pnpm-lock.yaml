@@ -332,7 +332,7 @@ importers:
         specifier: ^2.46.3
         version: link:../../features/admin.applications.v1
       '@wso2is/admin.approval-workflows.v1':
-        specifier: ^1.4.0
+        specifier: ^1.4.1
         version: link:../../features/admin.approval-workflows.v1
       '@wso2is/admin.ask-password-flow-builder.v1':
         specifier: workspace:^
