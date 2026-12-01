@@ -1,5 +1,16 @@
 # @wso2is/admin.branding.v1
 
+## 2.36.0
+
+### Minor Changes
+
+- [#10986](https://github.com/wso2/identity-apps/pull/10986) [`7875f0fc4e1e6eec0c02496a8f02257a9e5c212e`](https://github.com/wso2/identity-apps/commit/7875f0fc4e1e6eec0c02496a8f02257a9e5c212e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add application level text customization support for branding
+
+### Patch Changes
+
+- Updated dependencies [[`7875f0fc4e1e6eec0c02496a8f02257a9e5c212e`](https://github.com/wso2/identity-apps/commit/7875f0fc4e1e6eec0c02496a8f02257a9e5c212e)]:
+  - @wso2is/common.branding.v1@2.32.0
+
 ## 2.35.3
 
 ### Patch Changes
