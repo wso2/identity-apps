@@ -47,7 +47,10 @@ const useGetCustomTextPreferenceResolve = <
         ? `${store.getState().config.endpoints.brandingTextPreferenceSubOrg}/resolve`
         : `${store.getState().config.endpoints.brandingTextPreference}/resolve`;
 
-    const tenantDomain: string = organizationType === OrganizationType.SUBORGANIZATION
+    // App-level custom text is identified by the application ID. Hence the organization ID is only used for the
+    // organization-level custom text of sub organizations.
+    const tenantDomain: string = type === BrandingPreferenceTypes.ORG
+        && organizationType === OrganizationType.SUBORGANIZATION
         ? store.getState()?.organization?.organization?.id
         : name;
 
@@ -74,7 +77,8 @@ const useGetCustomTextPreferenceResolve = <
         swrMutate(
             (key: string) => typeof key === "string" && key.includes(endpointUrl),
             undefined,
-            { revalidate: false }
+            // Re-fetch the cleared custom text, so that the re-resolved custom text is shown without a page reload.
+            { revalidate: true }
         );
     };
 
