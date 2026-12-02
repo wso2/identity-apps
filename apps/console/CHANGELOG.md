@@ -1,5 +1,14 @@
 # @wso2is/console
 
+## 4.41.2
+
+### Patch Changes
+
+- [#11022](https://github.com/wso2/identity-apps/pull/11022) [`389cbace811bacb0659b4f7c12f9d4a619a74074`](https://github.com/wso2/identity-apps/commit/389cbace811bacb0659b4f7c12f9d4a619a74074) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Keep the values of hidden sub-attributes when updating complex multi-valued attributes in the user profile.
+
+- Updated dependencies [[`389cbace811bacb0659b4f7c12f9d4a619a74074`](https://github.com/wso2/identity-apps/commit/389cbace811bacb0659b4f7c12f9d4a619a74074)]:
+  - @wso2is/admin.users.v1@2.39.23
+
 ## 4.41.1
 
 ### Patch Changes
