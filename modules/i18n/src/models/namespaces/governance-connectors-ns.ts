@@ -337,6 +337,35 @@ export interface governanceConnectorsNS {
                         };
                     };
                 };
+                botChallengeService: {
+                    title: string;
+                    description: string;
+                    fields: {
+                        enable: { label: string; hint: string; };
+                        uri: { label: string; hint: string; placeholder: string; };
+                        authType: {
+                            label: string;
+                            options: { none: string; basic: string; bearer: string; apiKey: string; };
+                        };
+                        username: { label: string; };
+                        headerName: { label: string; hint: string; };
+                        password: { label: string; };
+                        token: { label: string; };
+                        apiKey: { label: string; };
+                        allowedHeaders: { label: string; hint: string; placeholder: string; };
+                        timeoutMs: { label: string; hint: string; };
+                        sendUsername: { label: string; hint: string; };
+                        allowOnError: { label: string; hint: string; };
+                        allowOnVerifyError: { label: string; hint: string; };
+                    };
+                    validations: { required: string; uri: string; timeout: string; };
+                    notifications: {
+                        update: {
+                            success: { message: string; description: string; };
+                            error: { message: string; description: string; };
+                        };
+                    };
+                };
                 siftConnector: {
                     title: string;
                     properties: {

@@ -275,6 +275,87 @@ export const governanceConnectors: governanceConnectorsNS = {
                         }
                     }
                 },
+                botChallengeService: {
+                    title: "Challenge service",
+                    description: "Let an external bot challenge service decide whether a protected page shows " +
+                        "reCAPTCHA, and verify the reCAPTCHA token. The service checks the token with Google " +
+                        "using its own secret.",
+                    fields: {
+                        enable: {
+                            label: "Use a challenge service",
+                            hint: "When off, reCAPTCHA follows the settings above."
+                        },
+                        uri: {
+                            label: "Endpoint URL",
+                            hint: "HTTPS URL of the challenge service. Its host must be allowed in the server " +
+                                "configuration.",
+                            placeholder: "https://bot.example.com/challenge"
+                        },
+                        authType: {
+                            label: "Authentication",
+                            options: {
+                                none: "None",
+                                basic: "Basic",
+                                bearer: "Bearer token",
+                                apiKey: "API key"
+                            }
+                        },
+                        username: {
+                            label: "Username"
+                        },
+                        headerName: {
+                            label: "Header name",
+                            hint: "The request header that carries the API key, for example X-API-Key."
+                        },
+                        password: {
+                            label: "Password"
+                        },
+                        token: {
+                            label: "Token"
+                        },
+                        apiKey: {
+                            label: "API key"
+                        },
+                        allowedHeaders: {
+                            label: "Forwarded request headers",
+                            hint: "Comma-separated request headers sent to the service.",
+                            placeholder: "x-correlation-id"
+                        },
+                        timeoutMs: {
+                            label: "Timeout (ms)",
+                            hint: "Time to wait for each call. The server may cap it."
+                        },
+                        sendUsername: {
+                            label: "Send the username",
+                            hint: "Include the username when it is already known."
+                        },
+                        allowOnError: {
+                            label: "Allow when a decision fails",
+                            hint: "When off, the user gets reCAPTCHA if the service can't be reached."
+                        },
+                        allowOnVerifyError: {
+                            label: "Allow when a token check fails",
+                            hint: "When off, the submit is rejected if the token can't be checked."
+                        }
+                    },
+                    validations: {
+                        required: "This field is required.",
+                        uri: "Enter an HTTPS URL.",
+                        timeout: "Enter a number of milliseconds greater than 0."
+                    },
+                    notifications: {
+                        update: {
+                            success: {
+                                message: "Update successful",
+                                description: "The challenge service settings were updated."
+                            },
+                            error: {
+                                message: "Update failed",
+                                description: "The challenge service settings couldn't be updated."
+                            }
+                        }
+                    }
+                },
                 siftConnector: {
                     title: "Sift Integration",
                     eventPublishing: {

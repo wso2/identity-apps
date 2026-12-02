@@ -155,6 +155,11 @@ const ConnectorListingPage: FunctionComponent<ConnectorListingPageInterface> = (
                     return false;
                 }
 
+                // Shown as a section of the bot detection page instead of a card of its own.
+                if (connector.id === ServerConfigurationsConstants.BOT_CHALLENGE_SERVICE_CONNECTOR_ID) {
+                    return false;
+                }
+
                 if (connector.id === ServerConfigurationsConstants.POLICY_CONSENTS_CONNECTOR_ID
                     && (!featureConfig?.consents?.enabled || !hasConsentsReadPermission)) {
                     return false;
@@ -325,7 +330,8 @@ const ConnectorListingPage: FunctionComponent<ConnectorListingPageInterface> = (
             .then((response: GovernanceConnectorCategoryInterface) => {
                 let connectorList: GovernanceConnectorInterface[] = response?.connectors?.filter(
                     (connector: GovernanceConnectorInterface) =>
-                        !serverConfigurationConfig.connectorsToHide.includes(connector.id));
+                        !serverConfigurationConfig.connectorsToHide.includes(connector.id)
+                        && connector.id !== ServerConfigurationsConstants.BOT_CHALLENGE_SERVICE_CONNECTOR_ID);
                 const connectorOverrides: ConnectorOverrideConfig[] = GovernanceConnectorUtils
                     .getConnectorPropertyOverrides();
 
