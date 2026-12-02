@@ -2334,6 +2334,9 @@
                     "delete": [
                             "internal_vc_template_delete"
                     ],
+                    "feature": [
+                            "console:vc_templates"
+                    ],
                     "read": [
                             "internal_vc_template_view"
                     ],
