@@ -325,17 +325,10 @@ export const governanceConnectors: governanceConnectorsNS = {
                             label: "Timeout (ms)",
                             hint: "Time to wait for each call. The server may cap it."
                         },
-                        sendUsername: {
-                            label: "Send the username",
-                            hint: "Include the username when it is already known."
-                        },
                         allowOnError: {
                             label: "Allow when a decision fails",
-                            hint: "When off, the user gets reCAPTCHA if the service can't be reached."
-                        },
-                        allowOnVerifyError: {
-                            label: "Allow when a token check fails",
-                            hint: "When off, the submit is rejected if the token can't be checked."
+                            hint: "When off, the user gets reCAPTCHA if the service can't be reached. A token " +
+                                "that can't be checked is always rejected."
                         }
                     },
                     validations: {

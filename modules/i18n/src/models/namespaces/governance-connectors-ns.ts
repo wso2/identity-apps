@@ -354,9 +354,7 @@ export interface governanceConnectorsNS {
                         apiKey: { label: string; };
                         allowedHeaders: { label: string; hint: string; placeholder: string; };
                         timeoutMs: { label: string; hint: string; };
-                        sendUsername: { label: string; hint: string; };
                         allowOnError: { label: string; hint: string; };
-                        allowOnVerifyError: { label: string; hint: string; };
                     };
                     validations: { required: string; uri: string; timeout: string; };
                     notifications: {

@@ -62,9 +62,7 @@ interface BotChallengeServiceFormValuesInterface {
     authSecret: string;
     allowedHeaders: string;
     timeoutMs: string;
-    sendUsername: boolean;
     allowOnError: boolean;
-    allowOnVerifyError: boolean;
 }
 
 /**
@@ -72,19 +70,17 @@ interface BotChallengeServiceFormValuesInterface {
  */
 const PROPERTY_NAMES: Record<keyof BotChallengeServiceFormValuesInterface, string> = {
     allowOnError: "botChallenge.allowOnError",
-    allowOnVerifyError: "botChallenge.allowOnVerifyError",
     allowedHeaders: "botChallenge.endpoint.allowedHeaders",
     authSecret: "__secret__botChallenge.endpoint.authSecret",
     authType: "botChallenge.endpoint.authType",
     authUsername: "botChallenge.endpoint.authUsername",
     enable: "botChallenge.enable",
-    sendUsername: "botChallenge.sendUsername",
     timeoutMs: "botChallenge.timeoutMs",
     uri: "botChallenge.endpoint.uri"
 };
 
 const BOOLEAN_FIELDS: Array<keyof BotChallengeServiceFormValuesInterface> = [
-    "enable", "sendUsername", "allowOnError", "allowOnVerifyError"
+    "enable", "allowOnError"
 ];
 
 /**
@@ -150,13 +146,11 @@ const BotChallengeServiceSection: FunctionComponent<BotChallengeServiceSectionPr
 
         return {
             allowOnError: flag("allowOnError"),
-            allowOnVerifyError: flag("allowOnVerifyError"),
             allowedHeaders: text("allowedHeaders"),
             authSecret: text("authSecret"),
             authType: text("authType").toUpperCase() || "NONE",
             authUsername: text("authUsername"),
             enable: flag("enable"),
-            sendUsername: flag("sendUsername"),
             timeoutMs: text("timeoutMs") || "1000",
             uri: text("uri")
         };
@@ -380,9 +374,7 @@ const BotChallengeServiceSection: FunctionComponent<BotChallengeServiceSectionPr
                                     disabled={ fieldsDisabled }
                                 />
                             </Box>
-                            <Box mb={ 1 }>{ renderCheckbox("sendUsername", fieldsDisabled) }</Box>
-                            <Box mb={ 1 }>{ renderCheckbox("allowOnError", fieldsDisabled) }</Box>
-                            <Box mb={ 3 }>{ renderCheckbox("allowOnVerifyError", fieldsDisabled) }</Box>
+                            <Box mb={ 3 }>{ renderCheckbox("allowOnError", fieldsDisabled) }</Box>
                             <PrimaryButton
                                 size="small"
                                 type="submit"
