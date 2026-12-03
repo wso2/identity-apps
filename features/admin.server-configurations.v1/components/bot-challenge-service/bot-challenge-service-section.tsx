@@ -62,6 +62,7 @@ interface BotChallengeServiceFormValuesInterface {
     authSecret: string;
     allowedHeaders: string;
     timeoutMs: string;
+    retryCount: string;
     allowOnError: boolean;
 }
 
@@ -75,6 +76,7 @@ const PROPERTY_NAMES: Record<keyof BotChallengeServiceFormValuesInterface, strin
     authType: "botChallenge.endpoint.authType",
     authUsername: "botChallenge.endpoint.authUsername",
     enable: "botChallenge.enable",
+    retryCount: "botChallenge.retryCount",
     timeoutMs: "botChallenge.timeoutMs",
     uri: "botChallenge.endpoint.uri"
 };
@@ -151,6 +153,7 @@ const BotChallengeServiceSection: FunctionComponent<BotChallengeServiceSectionPr
             authType: text("authType").toUpperCase() || "NONE",
             authUsername: text("authUsername"),
             enable: flag("enable"),
+            retryCount: text("retryCount") || "0",
             timeoutMs: text("timeoutMs") || "1000",
             uri: text("uri")
         };
@@ -176,6 +179,9 @@ const BotChallengeServiceSection: FunctionComponent<BotChallengeServiceSectionPr
         }
         if (values.timeoutMs && !(/^\d+$/.test(values.timeoutMs) && parseInt(values.timeoutMs, 10) > 0)) {
             errors.timeoutMs = t(I18N_PREFIX + "validations.timeout");
+        }
+        if (values.retryCount && !/^[0-3]$/.test(values.retryCount)) {
+            errors.retryCount = t(I18N_PREFIX + "validations.retryCount");
         }
 
         return errors;
@@ -370,6 +376,18 @@ const BotChallengeServiceSection: FunctionComponent<BotChallengeServiceSectionPr
                                     component={ TextFieldAdapter }
                                     label={ t(I18N_PREFIX + "fields.timeoutMs.label") }
                                     helperText={ t(I18N_PREFIX + "fields.timeoutMs.hint") }
+                                    readOnly={ fieldsDisabled }
+                                    disabled={ fieldsDisabled }
+                                />
+                            </Box>
+                            <Box width="30%" mb={ 3 }>
+                                <FinalFormField
+                                    ariaLabel={ t(I18N_PREFIX + "fields.retryCount.label") }
+                                    data-componentid={ `${ componentId }-retry-count` }
+                                    name="retryCount"
+                                    component={ TextFieldAdapter }
+                                    label={ t(I18N_PREFIX + "fields.retryCount.label") }
+                                    helperText={ t(I18N_PREFIX + "fields.retryCount.hint") }
                                     readOnly={ fieldsDisabled }
                                     disabled={ fieldsDisabled }
                                 />

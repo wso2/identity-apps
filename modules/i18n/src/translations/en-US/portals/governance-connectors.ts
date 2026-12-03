@@ -325,6 +325,11 @@ export const governanceConnectors: governanceConnectorsNS = {
                             label: "Timeout (ms)",
                             hint: "Time to wait for each call. The server may cap it."
                         },
+                        retryCount: {
+                            label: "Retries",
+                            hint: "Extra attempts, from 0 to 3, when the service can't be reached, times out or " +
+                                "returns a server error. Each attempt can take the full timeout."
+                        },
                         allowOnError: {
                             label: "Allow when a decision fails",
                             hint: "When off, the user gets reCAPTCHA if the service can't be reached. A token " +
@@ -334,7 +339,8 @@ export const governanceConnectors: governanceConnectorsNS = {
                     validations: {
                         required: "This field is required.",
                         uri: "Enter an HTTPS URL.",
-                        timeout: "Enter a number of milliseconds greater than 0."
+                        timeout: "Enter a number of milliseconds greater than 0.",
+                        retryCount: "Enter a number from 0 to 3."
                     },
                     notifications: {
                         update: {
