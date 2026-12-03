@@ -61,7 +61,7 @@ const SecretDescriptionForm: FC<SecretDescriptionFormProps> = (
 
     const [ copyOfEditingSecret, setCopyOfEditingSecret ] = useState<SecretModel>();
     const [ loading, setLoading ] = useState<boolean>(false);
-    const [ canUpdateDescription, setCanUpdateDescription ] = useState<boolean>(false);
+    
     const [ secretDescription, setSecretDescription ] = useState<string>();
 
     useEffect(() => {
@@ -69,18 +69,11 @@ const SecretDescriptionForm: FC<SecretDescriptionFormProps> = (
     }, []);
 
     /**
-     * This is used only for validation. Even though `secretDescription`
-     * and form submission value is equal, we use the submission's `values`.
-     */
-    useEffect(() => {
-        if (!secretDescription ||
-            !secretDescription?.trim() ||
-            secretDescription === copyOfEditingSecret?.description) {
-            setCanUpdateDescription(false);
-        } else {
-            setCanUpdateDescription(true);
-        }
-    }, [ secretDescription, copyOfEditingSecret ]);
+    * This is used only for validation. Even though `secretDescription`
+    * and form submission value is equal, we use the submission's `values`.
+    */
+    const canUpdateDescription: boolean = !!secretDescription?.trim() &&
+    secretDescription !== copyOfEditingSecret?.description;
 
     /**
      * Updates a secret. To update both `value` and `description` must
