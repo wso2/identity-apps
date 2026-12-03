@@ -80,7 +80,6 @@ import CreatePasswordOption from "./create-password-option";
 import DynamicFieldRenderer from "./dynamic-field-renderer";
 import MultiValuedEmailField from "./multi-valued-email-field";
 import MultiValuedMobileField from "./multi-valued-mobile-field";
-import { getUsersList } from "../../../../api/users";
 import {
     AskPasswordOptionTypes,
     AttributeDataType,
@@ -89,10 +88,10 @@ import {
     UserFeatureDictionaryKeys,
     UserManagementConstants
 } from "../../../../constants";
-import {
-    BasicUserDetailsInterface,
-    UserListInterface
-} from "../../../../models/user";
+import useUsernameExistenceCheck, {
+    UseUsernameExistenceCheckInterface
+} from "../../../../hooks/use-username-existence-check";
+import { BasicUserDetailsInterface } from "../../../../models/user";
 import {
     getConfiguration,
     getDisplayOrder,
@@ -242,6 +241,16 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
             maxLength: usernameConfig?.maxLength,
             minLength: usernameConfig?.minLength
         });
+
+    const {
+        cancelPendingUsernameExistenceCheck,
+        checkUsernameExistence
+    }: UseUsernameExistenceCheckInterface = useUsernameExistenceCheck({
+        invalidCharactersErrorMessage: USERNAME_HAS_INVALID_CHARS_ERROR_MESSAGE,
+        setLoading: setBasicDetailsLoading,
+        userExistsErrorMessage: USER_ALREADY_EXIST_ERROR_MESSAGE,
+        userStore: selectedUserStore
+    });
 
     /**
      * Fetch the details of the selected user store.
@@ -605,10 +614,8 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
         // Email as username enabled.
         if (UIConfig?.enableEmailDomain) {
             const validate = async (value: string): Promise<string> => {
-                setBasicDetailsLoading(true);
-
                 if (isEmpty(value)) {
-                    setBasicDetailsLoading(false);
+                    cancelPendingUsernameExistenceCheck();
 
                     return t("user:forms.addUserForm.inputs.email.validations.empty");
                 }
@@ -616,41 +623,12 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
                 // Check username validity against userstore regex.
                 if (!SharedUserStoreUtils.validateInputAgainstRegEx(value, userStoreUsernameRegEx) ||
                         !SharedUserStoreUtils.validateInputAgainstRegEx(value, emailClaimRegex)) {
-                    setBasicDetailsLoading(false);
+                    cancelPendingUsernameExistenceCheck();
 
                     return USERNAME_REGEX_VIOLATION_ERROR_MESSAGE;
                 }
 
-                try {
-                    // Check for the existence of users in the userstore by the username.
-                    // Some characters disallowed by username
-                    // -regex cause failure in below request.
-                    // Therefore, existence of duplicates is
-                    // -checked only post regex validation success.
-                    const usersList: UserListInterface
-                        = await getUsersList(null, null, "userName eq " + value, null, selectedUserStore);
-
-                    if (usersList?.totalResults > 0) {
-                        setBasicDetailsLoading(false);
-
-                        return USER_ALREADY_EXIST_ERROR_MESSAGE;
-                    }
-
-                    setBasicDetailsLoading(false);
-                } catch (error) {
-                    // Some non ascii characters are not accepted by DBs
-                    // with certain charsets.
-                    // Hence, the API sends a `500` status code.
-                    // see below issue for more context.
-                    // https://github.com/wso2/product-is/issues/10190#issuecomment-719760318
-                    if (error?.response?.status === 500) {
-                        setBasicDetailsLoading(false);
-
-                        return USERNAME_HAS_INVALID_CHARS_ERROR_MESSAGE;
-                    }
-                }
-
-                return undefined;
+                return checkUsernameExistence(value);
             };
 
             return (
@@ -676,10 +654,8 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
         if (!hiddenFields.includes(HiddenFieldNames.USERNAME)
             && !isAlphanumericUsernameEnabled()) {
             const validate = async (value: string): Promise<string> => {
-                setBasicDetailsLoading(true);
-
                 if (isEmpty(value)) {
-                    setBasicDetailsLoading(false);
+                    cancelPendingUsernameExistenceCheck();
 
                     return t("user:forms.addUserForm.inputs.email.validations.empty");
                 }
@@ -687,43 +663,12 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
                 // Check username validity against userstore regex.
                 if (!SharedUserStoreUtils.validateInputAgainstRegEx(value, userStoreUsernameRegEx) ||
                         !SharedUserStoreUtils.validateInputAgainstRegEx(value, emailClaimRegex)) {
-                    setBasicDetailsLoading(false);
+                    cancelPendingUsernameExistenceCheck();
 
                     return USERNAME_REGEX_VIOLATION_ERROR_MESSAGE;
                 }
 
-                try {
-                    // Check for the existence of users in the userstore by the username.
-                    // Some characters disallowed by username
-                    // -regex cause failure in below request.
-                    // Therefore, existence of duplicates is
-                    // -checked only post regex validation success.
-                    const usersList: UserListInterface
-                        = await getUsersList(null, null, "userName eq " + value, null, selectedUserStore);
-
-                    if (usersList?.totalResults > 0) {
-                        setBasicDetailsLoading(false);
-
-                        return USER_ALREADY_EXIST_ERROR_MESSAGE;
-                    }
-
-                    setBasicDetailsLoading(false);
-                } catch (error) {
-                    // Some non ascii characters are not accepted by DBs
-                    // with certain charsets.
-                    // Hence, the API sends a `500` status code.
-                    // see below issue for more context.
-                    // https://github.com/wso2/product-is/issues/10190#issuecomment-719760318
-                    if (error?.response?.status === 500) {
-                        setBasicDetailsLoading(false);
-
-                        return USERNAME_HAS_INVALID_CHARS_ERROR_MESSAGE;
-                    }
-
-                    setBasicDetailsLoading(false);
-                }
-
-                return undefined;
+                return checkUsernameExistence(value);
             };
 
             return (
@@ -811,32 +756,10 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
             }
 
             if (isEmpty(errorMessage)) {
-                try {
-                    setBasicDetailsLoading(true);
-                    // Check for the existence of users in the userstore by the username.
-                    // Some characters disallowed by username
-                    // -regex cause failure in below request.
-                    // Therefore, existence of duplicates is
-                    // -checked only post regex validation success.
-                    const usersList: UserListInterface
-                        = await getUsersList(null, null, "userName eq " + value, null, selectedUserStore);
-
-                    if (usersList?.totalResults > 0) {
-                        errorMessage = USER_ALREADY_EXIST_ERROR_MESSAGE;
-                    }
-                } catch (error) {
-                    // Some non ascii characters are not accepted by DBs
-                    // with certain charsets.
-                    // Hence, the API sends a `500` status code.
-                    // see below issue for more context.
-                    // https://github.com/wso2/product-is/issues/
-                    // 10190#issuecomment-719760318
-                    if (error?.response?.status === 500) {
-                        errorMessage = USERNAME_HAS_INVALID_CHARS_ERROR_MESSAGE;
-                    }
-                }
+                errorMessage = await checkUsernameExistence(value);
+            } else {
+                cancelPendingUsernameExistenceCheck();
             }
-            setBasicDetailsLoading(false);
 
             return errorMessage;
         };
