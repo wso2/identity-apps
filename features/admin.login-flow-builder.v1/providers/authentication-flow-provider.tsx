@@ -605,7 +605,8 @@ const AuthenticationFlowProvider = (props: PropsWithChildren<AuthenticationFlowP
      * Handles step option delete action.
      *
      * @param stepIndex - Index of the step.
-     * @param optionIndex - Index of the option.
+     * @param authenticatorId - Authenticator name of the option to remove.
+     * @param idp - IdP of the option to remove. When given, only the option of that IdP is removed.
      */
     const removeSignInOption = (stepIndex: number, authenticatorId: string, idp?: string): void => {
         const steps: AuthenticationStepInterface[] = [ ...authenticationSequence?.steps ];

@@ -360,7 +360,7 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
                             onSignInOptionRemove(e, {
                                 idp: option.idp,
                                 stepIndex,
-                                toRemove: authenticator?.defaultAuthenticator?.name
+                                toRemove: option.authenticator
                             });
                         } }
                         className="remove-button"
