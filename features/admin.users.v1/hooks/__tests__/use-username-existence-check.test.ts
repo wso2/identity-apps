@@ -25,7 +25,7 @@ import useUsernameExistenceCheck, {
     UsernameExistenceCheckOptionsInterface
 } from "../use-username-existence-check";
 
-vi.mock("../../api/users", () => ({
+vi.mock("../../api/users", (): { getUsersList: Mock } => ({
     getUsersList: vi.fn()
 }));
 
@@ -34,13 +34,14 @@ const USER_EXISTS_ERROR: string = "user-exists";
 const INVALID_CHARACTERS_ERROR: string = "invalid-characters";
 const USER_STORE: string = "PRIMARY";
 
-describe("useUsernameExistenceCheck", () => {
+describe("useUsernameExistenceCheck", (): void => {
     const getUsersListMock: Mock = getUsersList as Mock;
     let setLoading: Mock;
 
     const renderUsernameExistenceCheck = (): RenderHookResult<UseUsernameExistenceCheckInterface,
         UsernameExistenceCheckOptionsInterface> => {
-        return renderHook((options: UsernameExistenceCheckOptionsInterface) => useUsernameExistenceCheck(options), {
+        return renderHook((options: UsernameExistenceCheckOptionsInterface): UseUsernameExistenceCheckInterface =>
+            useUsernameExistenceCheck(options), {
             initialProps: {
                 invalidCharactersErrorMessage: INVALID_CHARACTERS_ERROR,
                 setLoading,
@@ -50,18 +51,18 @@ describe("useUsernameExistenceCheck", () => {
         });
     };
 
-    beforeEach(() => {
+    beforeEach((): void => {
         vi.useFakeTimers();
         setLoading = vi.fn();
         getUsersListMock.mockReset();
         getUsersListMock.mockResolvedValue({ totalResults: 0 });
     });
 
-    afterEach(() => {
+    afterEach((): void => {
         vi.useRealTimers();
     });
 
-    it("sends a single request for the last username once typing stops", async () => {
+    it("sends a single request for the last username once typing stops", async (): Promise<void> => {
         const { result } = renderUsernameExistenceCheck();
 
         const firstCheck: Promise<string> = result.current.checkUsernameExistence("j");
@@ -74,18 +75,19 @@ describe("useUsernameExistenceCheck", () => {
 
         await vi.advanceTimersByTimeAsync(DEBOUNCE_TIMEOUT - 1);
         expect(getUsersListMock).not.toHaveBeenCalled();
-        // The loading state is turned on once, not once per keystroke.
-        expect(setLoading.mock.calls).toEqual([ [ true ] ]);
+        // The loading state is not turned off between keystrokes.
+        expect(setLoading).not.toHaveBeenCalledWith(false);
 
         await vi.advanceTimersByTimeAsync(1);
 
         await expect(lastCheck).resolves.toBeUndefined();
         expect(getUsersListMock).toHaveBeenCalledTimes(1);
         expect(getUsersListMock).toHaveBeenCalledWith(null, null, "userName eq john", null, USER_STORE);
-        expect(setLoading.mock.calls).toEqual([ [ true ], [ false ] ]);
+        expect(setLoading).toHaveBeenCalledTimes(4);
+        expect(setLoading).toHaveBeenLastCalledWith(false);
     });
 
-    it("keeps the loading state on until the latest check finishes", async () => {
+    it("keeps the loading state on until the latest check finishes", async (): Promise<void> => {
         let resolveRequest: (value: { totalResults: number }) => void;
 
         getUsersListMock.mockReturnValue(new Promise((resolve: (value: { totalResults: number }) => void) => {
@@ -107,7 +109,7 @@ describe("useUsernameExistenceCheck", () => {
         expect(setLoading.mock.calls).toEqual([ [ true ], [ false ] ]);
     });
 
-    it("returns the user exists error when the username is taken", async () => {
+    it("returns the user exists error when the username is taken", async (): Promise<void> => {
         getUsersListMock.mockResolvedValue({ totalResults: 1 });
 
         const { result } = renderUsernameExistenceCheck();
@@ -119,7 +121,7 @@ describe("useUsernameExistenceCheck", () => {
         expect(setLoading).toHaveBeenLastCalledWith(false);
     });
 
-    it("returns the invalid characters error when the request fails with a 500", async () => {
+    it("returns the invalid characters error when the request fails with a 500", async (): Promise<void> => {
         getUsersListMock.mockRejectedValue({ response: { status: 500 } });
 
         const { result } = renderUsernameExistenceCheck();
@@ -131,7 +133,7 @@ describe("useUsernameExistenceCheck", () => {
         expect(setLoading).toHaveBeenLastCalledWith(false);
     });
 
-    it("turns the loading state off when the request fails with any other error", async () => {
+    it("turns the loading state off when the request fails with any other error", async (): Promise<void> => {
         getUsersListMock.mockRejectedValue({ response: { status: 401 } });
 
         const { result } = renderUsernameExistenceCheck();
@@ -143,7 +145,7 @@ describe("useUsernameExistenceCheck", () => {
         expect(setLoading).toHaveBeenLastCalledWith(false);
     });
 
-    it("does not send a request for a cancelled check and turns the loading state off", async () => {
+    it("does not send a request for a cancelled check and turns the loading state off", async (): Promise<void> => {
         const { result } = renderUsernameExistenceCheck();
         const check: Promise<string> = result.current.checkUsernameExistence("john");
 
@@ -155,7 +157,16 @@ describe("useUsernameExistenceCheck", () => {
         expect(setLoading.mock.calls).toEqual([ [ true ], [ false ] ]);
     });
 
-    it("does not change the loading state when cancelling while no check is running", () => {
+    it("turns the loading state back on with each check, in case it was turned off elsewhere", (): void => {
+        const { result } = renderUsernameExistenceCheck();
+
+        result.current.checkUsernameExistence("j");
+        result.current.checkUsernameExistence("jo");
+
+        expect(setLoading.mock.calls).toEqual([ [ true ], [ true ] ]);
+    });
+
+    it("does not change the loading state when cancelling while no check is running", (): void => {
         const { result } = renderUsernameExistenceCheck();
 
         result.current.cancelPendingUsernameExistenceCheck();
@@ -163,7 +174,7 @@ describe("useUsernameExistenceCheck", () => {
         expect(setLoading).not.toHaveBeenCalled();
     });
 
-    it("ignores a running request that was cancelled", async () => {
+    it("ignores a running request that was cancelled", async (): Promise<void> => {
         let resolveRequest: (value: { totalResults: number }) => void;
 
         getUsersListMock.mockReturnValue(new Promise((resolve: (value: { totalResults: number }) => void) => {
@@ -185,33 +196,35 @@ describe("useUsernameExistenceCheck", () => {
         expect(setLoading.mock.calls).toEqual([ [ true ], [ false ], [ true ] ]);
     });
 
-    it("keeps the loading state on when an older request finishes after a newer one started", async () => {
-        const resolvers: ((value: { totalResults: number }) => void)[] = [];
+    it("keeps the loading state on when an older request finishes after a newer one started",
+        async (): Promise<void> => {
+            const resolvers: ((value: { totalResults: number }) => void)[] = [];
 
-        getUsersListMock.mockImplementation(() => new Promise((resolve: (value: { totalResults: number }) => void) => {
-            resolvers.push(resolve);
-        }));
+            getUsersListMock.mockImplementation((): Promise<{ totalResults: number }> =>
+                new Promise((resolve: (value: { totalResults: number }) => void) => {
+                    resolvers.push(resolve);
+                }));
 
-        const { result } = renderUsernameExistenceCheck();
-        const olderCheck: Promise<string> = result.current.checkUsernameExistence("john");
+            const { result } = renderUsernameExistenceCheck();
+            const olderCheck: Promise<string> = result.current.checkUsernameExistence("john");
 
-        await vi.advanceTimersByTimeAsync(DEBOUNCE_TIMEOUT);
+            await vi.advanceTimersByTimeAsync(DEBOUNCE_TIMEOUT);
 
-        const newerCheck: Promise<string> = result.current.checkUsernameExistence("johnny");
+            const newerCheck: Promise<string> = result.current.checkUsernameExistence("johnny");
 
-        await vi.advanceTimersByTimeAsync(DEBOUNCE_TIMEOUT);
-        expect(getUsersListMock).toHaveBeenCalledTimes(2);
+            await vi.advanceTimersByTimeAsync(DEBOUNCE_TIMEOUT);
+            expect(getUsersListMock).toHaveBeenCalledTimes(2);
 
-        resolvers[0]({ totalResults: 0 });
-        await olderCheck;
-        expect(setLoading.mock.calls).toEqual([ [ true ] ]);
+            resolvers[0]({ totalResults: 0 });
+            await olderCheck;
+            expect(setLoading.mock.calls).toEqual([ [ true ], [ true ] ]);
 
-        resolvers[1]({ totalResults: 0 });
-        await newerCheck;
-        expect(setLoading.mock.calls).toEqual([ [ true ], [ false ] ]);
-    });
+            resolvers[1]({ totalResults: 0 });
+            await newerCheck;
+            expect(setLoading.mock.calls).toEqual([ [ true ], [ true ], [ false ] ]);
+        });
 
-    it("does not send a request after the component unmounts", async () => {
+    it("does not send a request after the component unmounts", async (): Promise<void> => {
         const { result, unmount } = renderUsernameExistenceCheck();
 
         result.current.checkUsernameExistence("john");

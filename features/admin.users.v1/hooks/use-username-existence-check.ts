@@ -62,8 +62,8 @@ export interface UseUsernameExistenceCheckInterface {
  *
  * The check is sent only after the user stops typing for
  * `UserManagementConstants.USERNAME_EXISTENCE_CHECK_DEBOUNCE_TIMEOUT` milliseconds, so a request is not sent on
- * every keystroke. The loading state is turned on once when a check is scheduled and turned off once when the
- * latest check finishes, so it does not toggle on every keystroke and stays on until the username is checked.
+ * every keystroke. The loading state stays on from the first scheduled check until the latest check finishes,
+ * so it does not toggle on every keystroke and stays on until the username is checked.
  *
  * @param options - Hook options.
  * @returns Functions to run and cancel the username existence check.
@@ -121,10 +121,9 @@ const useUsernameExistenceCheck = (
 
             const checkId: number = latestCheckIdRef.current;
 
-            if (!isCheckActiveRef.current) {
-                isCheckActiveRef.current = true;
-                setLoading(true);
-            }
+            // Set on every check, so the loading state is restored if anything else turned it off meanwhile.
+            isCheckActiveRef.current = true;
+            setLoading(true);
 
             return new Promise((resolve: (errorMessage: string) => void) => {
                 pendingCheckRef.current = resolve;

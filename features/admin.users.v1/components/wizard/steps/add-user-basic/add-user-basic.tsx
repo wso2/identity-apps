@@ -830,8 +830,6 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
         }
 
         const validate = (value: string): string => {
-            setBasicDetailsLoading(true);
-
             let errorMessage: string = undefined;
 
             if (isEmailRequired && isEmpty(value)) {
@@ -842,7 +840,6 @@ export const AddUserBasic: React.FunctionComponent<AddUserBasicProps> = ({
             }
 
             setIsValidEmail(isEmpty(errorMessage));
-            setBasicDetailsLoading(false);
 
             return errorMessage;
         };
