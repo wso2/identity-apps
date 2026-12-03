@@ -125,6 +125,7 @@ export interface SignInBoxNodePropsInterface extends IdentifiableComponentInterf
             data: {
                 stepIndex: number;
                 toRemove: string;
+                idp?: string;
             }
         ) => void;
         /**
@@ -357,6 +358,7 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
                                 return newSet;
                             });
                             onSignInOptionRemove(e, {
+                                idp: option.idp,
                                 stepIndex,
                                 toRemove: authenticator?.defaultAuthenticator?.name
                             });

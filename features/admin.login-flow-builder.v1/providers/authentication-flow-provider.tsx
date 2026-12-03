@@ -607,13 +607,16 @@ const AuthenticationFlowProvider = (props: PropsWithChildren<AuthenticationFlowP
      * @param stepIndex - Index of the step.
      * @param optionIndex - Index of the option.
      */
-    const removeSignInOption = (stepIndex: number, authenticatorId: string): void => {
+    const removeSignInOption = (stepIndex: number, authenticatorId: string, idp?: string): void => {
         const steps: AuthenticationStepInterface[] = [ ...authenticationSequence?.steps ];
 
+        // Several connections can share one authenticator (e.g. two Google connections both use
+        // `GoogleOIDCAuthenticator`), so match on the IdP too when it is known.
+        const isOptionToRemove = (option: AuthenticatorInterface): boolean =>
+            option.authenticator === authenticatorId && (!idp || option.idp === idp);
+
         const currentStep: AuthenticationStepInterface = steps[stepIndex];
-        const currentAuthenticator: AuthenticatorInterface = currentStep.options?.find(
-            (option: AuthenticatorInterface) => option.authenticator === authenticatorId
-        );
+        const currentAuthenticator: AuthenticatorInterface = currentStep.options?.find(isOptionToRemove);
         let backupCodeAuthenticatorIndex: number = -1;
 
         // If the authenticator to be deleted is a 2FA.
@@ -762,9 +765,7 @@ const AuthenticationFlowProvider = (props: PropsWithChildren<AuthenticationFlowP
             steps[stepIndex].options.splice(backupCodeAuthenticatorIndex, 1);
         }
 
-        const optionIndex: number = steps[stepIndex].options.findIndex(
-            (option: AuthenticatorInterface) => option.authenticator === authenticatorId
-        );
+        const optionIndex: number = steps[stepIndex].options.findIndex(isOptionToRemove);
 
         if (optionIndex !== -1) {
             steps[stepIndex].options.splice(optionIndex, 1);
