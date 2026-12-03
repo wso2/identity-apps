@@ -1,5 +1,11 @@
 # @wso2is/react-components
 
+## 2.10.7
+
+### Patch Changes
+
+- [#10994](https://github.com/wso2/identity-apps/pull/10994) [`1b89f7baa4fd1011e0ffdc9c8a1b1d91cbe65efc`](https://github.com/wso2/identity-apps/commit/1b89f7baa4fd1011e0ffdc9c8a1b1d91cbe65efc) Thanks [@AfraHussaindeen](https://github.com/AfraHussaindeen)! - Keep the `regexp=` prefix of a regex callback URL when the OIDC Protocol tab is saved. A single `regexp=(...)` callback is no longer unwrapped to a plain URL, a regex stored without parentheses is shown as one chip and saved with enclosing parentheses, and one with a numbered backreference is kept unchanged.
+
 ## 2.10.6
 
 ### Patch Changes
