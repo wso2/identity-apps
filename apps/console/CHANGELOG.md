@@ -1,5 +1,14 @@
 # @wso2is/console
 
+## 4.41.3
+
+### Patch Changes
+
+- [#11017](https://github.com/wso2/identity-apps/pull/11017) [`d4e8abbfcb239863bbb9d70ec2dd558f5a863130`](https://github.com/wso2/identity-apps/commit/d4e8abbfcb239863bbb9d70ec2dd558f5a863130) Thanks [@AfraHussaindeen](https://github.com/AfraHussaindeen)! - Keep the stored application access token and refresh token expiry values when their fields are hidden on the OIDC protocol tab, instead of replacing them with the server defaults on update.
+
+- Updated dependencies [[`d4e8abbfcb239863bbb9d70ec2dd558f5a863130`](https://github.com/wso2/identity-apps/commit/d4e8abbfcb239863bbb9d70ec2dd558f5a863130)]:
+  - @wso2is/admin.applications.v1@2.46.4
+
 ## 4.41.2
 
 ### Patch Changes
