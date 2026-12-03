@@ -260,9 +260,9 @@ const AuthenticationFlowVisualEditor: FunctionComponent<AuthenticationFlowVisual
                     },
                     onSignInOptionRemove: (
                         _: SyntheticEvent<HTMLButtonElement | HTMLInputElement>,
-                        { stepIndex, toRemove }: { stepIndex: number; toRemove: string }
+                        { idp, stepIndex, toRemove }: { idp?: string; stepIndex: number; toRemove: string }
                     ) => {
-                        removeSignInOption(stepIndex, toRemove);
+                        removeSignInOption(stepIndex, toRemove, idp);
                     },
                     onSignInOptionSwitch: (
                         _: SyntheticEvent<HTMLButtonElement | HTMLInputElement>,

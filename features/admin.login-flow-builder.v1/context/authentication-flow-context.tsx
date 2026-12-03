@@ -124,8 +124,10 @@ export type AuthenticationFlowContextProps = {
      * Callback to be fired when a sign-in option needs to be removed.
      * @param stepIndex - Index of the step.
      * @param authenticatorId - ID of the authenticator.
+     * @param idp - Name of the IdP the option belongs to. Required to tell apart connections that
+     * share the same authenticator.
      */
-    removeSignInOption: (stepIndex: number, authenticatorId: string) => void;
+    removeSignInOption: (stepIndex: number, authenticatorId: string, idp?: string) => void;
     /**
      * Callback to be fired when a sign-in step needs to be removed.
      * @param stepIndex - Index of the step.
