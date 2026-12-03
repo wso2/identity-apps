@@ -339,38 +339,42 @@ const SMSProviders: FunctionComponent<SMSProviderPageInterface> = (
         }
 
         // Add authentication data for Custom SMS Provider
-        // For initial setup: include if authType is provided
-        // For updates: only include if the auth box is explicitly expanded (isAuthenticationUpdateFormState)
+        // For initial setup, or when the existing config has no authentication: always include it,
+        // defaulting to NONE when no scheme is selected.
+        // For updates of a config with authentication: only include if the auth box is explicitly expanded
+        // (isAuthenticationUpdateFormState)
         const isInitialSetup: boolean = !existingSMSProviders.includes("CustomSMSProvider");
+        const hasConfiguredAuthentication: boolean =
+            !!smsProviderSettings?.providerParams[SMSProviderConstants.CUSTOM_SMS_PROVIDER]?.authType;
+        const authType: AuthType = values.authType ?? AuthType.NONE;
 
         if (selectedProvider === SMSProviderConstants.CUSTOM_SMS_PROVIDER &&
-            values.authType &&
-            (isInitialSetup || isAuthenticationUpdateFormState)) {
+            (isInitialSetup || isAuthenticationUpdateFormState || !hasConfiguredAuthentication)) {
             submittingValues.authentication = {
                 properties: {},
-                type: values.authType
+                type: authType
             };
 
-            if (values.authType === AuthType.NONE) {
+            if (authType === AuthType.NONE) {
                 // No properties for NONE type
-            } else if (values.authType === AuthType.BASIC) {
+            } else if (authType === AuthType.BASIC) {
                 submittingValues.authentication.properties.username = values.userName;
                 submittingValues.authentication.properties.password = values.password;
-            } else if (values.authType === AuthType.CLIENT_CREDENTIAL) {
+            } else if (authType === AuthType.CLIENT_CREDENTIAL) {
                 submittingValues.authentication.properties.clientId = values.clientId;
                 submittingValues.authentication.properties.clientSecret = values.clientSecret;
                 submittingValues.authentication.properties.tokenEndpoint = values.tokenEndpoint;
                 submittingValues.authentication.properties.scopes = values.scopes;
-            } else if (values.authType === AuthType.PASSWORD_CREDENTIAL) {
+            } else if (authType === AuthType.PASSWORD_CREDENTIAL) {
                 submittingValues.authentication.properties.clientId = values.clientId;
                 submittingValues.authentication.properties.clientSecret = values.clientSecret;
                 submittingValues.authentication.properties.username = values.userName;
                 submittingValues.authentication.properties.password = values.password;
                 submittingValues.authentication.properties.tokenEndpoint = values.tokenEndpoint;
                 submittingValues.authentication.properties.scopes = values.scopes;
-            } else if (values.authType === AuthType.BEARER) {
+            } else if (authType === AuthType.BEARER) {
                 submittingValues.authentication.properties.accessToken = values.accessToken;
-            } else if (values.authType === AuthType.API_KEY) {
+            } else if (authType === AuthType.API_KEY) {
                 submittingValues.authentication.properties.header = values.header;
                 submittingValues.authentication.properties.value = values.value;
             }
@@ -407,6 +411,7 @@ const SMSProviders: FunctionComponent<SMSProviderPageInterface> = (
 
         handleSMSConfigValues.then((updatedData: SMSProviderAPIInterface) => {
             const updatedSMSProvider: SMSProviderInterface = {
+                authType: updatedData.authentication?.type as AuthType,
                 contentType: updatedData.contentType as ContentType,
                 headers: updatedData.properties.find(
                     (property: SMSProviderPropertiesInterface) => property.key === "http.headers")?.value,
@@ -542,7 +547,10 @@ const SMSProviders: FunctionComponent<SMSProviderPageInterface> = (
             // When authentication box is expanded (isAuthenticationUpdateFormState=true),
             // secrets are always required since backend doesn't return existing secrets
             const hasExistingConfig: boolean = existingSMSProviders.includes("CustomSMSProvider");
-            const requireSecrets: boolean = !hasExistingConfig || isAuthenticationUpdateFormState;
+            const hasConfiguredAuthentication: boolean =
+                !!smsProviderSettings?.providerParams[SMSProviderConstants.CUSTOM_SMS_PROVIDER]?.authType;
+            const requireSecrets: boolean = !hasExistingConfig || isAuthenticationUpdateFormState ||
+                !hasConfiguredAuthentication;
 
             if (values?.authType === AuthType.NONE) {
                 // No validation needed for NONE type
