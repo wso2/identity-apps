@@ -1,5 +1,11 @@
 # @wso2is/console
 
+## 4.41.5
+
+### Patch Changes
+
+- [#11026](https://github.com/wso2/identity-apps/pull/11026) [`bee724a6c618cbb24a85afcfdeedce36dd63b8ad`](https://github.com/wso2/identity-apps/commit/bee724a6c618cbb24a85afcfdeedce36dd63b8ad) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Fix removing a sign-in option in the login flow visual editor removing a different connection that shares the same authenticator
+
 ## 4.41.4
 
 ### Patch Changes
