@@ -1,5 +1,11 @@
 # @wso2is/admin.sms-providers.v1
 
+## 2.26.1
+
+### Patch Changes
+
+- [#11027](https://github.com/wso2/identity-apps/pull/11027) [`1da6db7adc7ddaedf5d83965afda9c79127ca9e0`](https://github.com/wso2/identity-apps/commit/1da6db7adc7ddaedf5d83965afda9c79127ca9e0) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Persist the authentication of a Custom SMS provider that was created without one. The authentication is now sent when the saved provider has none, and defaults to `NONE` when no scheme is selected.
+
 ## 2.26.0
 
 ### Minor Changes

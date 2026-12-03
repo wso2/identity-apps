@@ -467,7 +467,7 @@ importers:
         specifier: ^2.26.8
         version: link:../../features/admin.session-management.v1
       '@wso2is/admin.sms-providers.v1':
-        specifier: ^2.25.211
+        specifier: ^2.26.1
         version: link:../../features/admin.sms-providers.v1
       '@wso2is/admin.sms-templates.v1':
         specifier: ^1.2.0
