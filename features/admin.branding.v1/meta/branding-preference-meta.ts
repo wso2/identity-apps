@@ -317,7 +317,7 @@ export class BrandingPreferenceMeta {
     ------------------------------*/
 
     /* Anchor Tags */
-    a {
+    a, .preview-link {
         color: var(--asg-colors-primary-main);
     }
 

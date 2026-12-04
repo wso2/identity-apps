@@ -16,6 +16,7 @@
  * under the License.
  */
 
+import Link from "@oxygen-ui/react/Link";
 import { SAMLApplicationConfigurationInterface } from "@wso2is/admin.applications.v1/models/application";
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
@@ -128,12 +129,17 @@ export const TraditionalSAMLWebApplicationCustomConfiguration: FC<TWASAMLCustomC
                         >
                             Use the following configurations to integrate your application with Asgardeo.
                             For more details on configurations, go to the
-                            <a
+                            <Link
+                                component="button"
+                                type="button"
+                                variant="inherit"
+                                underline="none"
+                                sx={ { "&:focus-visible": { outline: "auto" } } }
                                 className="link pointing"
                                 onClick={ onProtocolTabClick }
                             >
                                 Protocols
-                            </a> tab.
+                            </Link> tab.
                         </Trans>
                     </Heading>
                 </div>
@@ -202,12 +208,17 @@ export const TraditionalSAMLWebApplicationCustomConfiguration: FC<TWASAMLCustomC
                             }
                         >
                             Details on the server endpoints are available in the
-                            <a
+                            <Link
+                                component="button"
+                                type="button"
+                                variant="inherit"
+                                underline="none"
+                                sx={ { "&:focus-visible": { outline: "auto" } } }
                                 className="link pointing"
                                 onClick={ onServerEndpointConfigTabClick }
                             >
                                 Info
-                            </a> tab.
+                            </Link> tab.
                         </Trans>
                     </Heading>
                 </div>

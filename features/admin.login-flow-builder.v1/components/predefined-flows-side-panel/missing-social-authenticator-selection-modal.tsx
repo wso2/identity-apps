@@ -18,11 +18,11 @@
 
 import { AuthenticatorCreateWizardFactory } from "@wso2is/admin.connections.v1";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
-import { history } from "@wso2is/admin.core.v1/helpers/history";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import { Code, ConfirmationModal, ConfirmationModalPropsInterface } from "@wso2is/react-components";
 import React, { FunctionComponent, MouseEvent, ReactElement, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { ModalProps } from "semantic-ui-react";
 import useAuthenticationFlow from "../../hooks/use-authentication-flow";
 
@@ -159,12 +159,10 @@ const MissingSocialAuthenticatorSelectionModal: FunctionComponent<
                         You do not have an active Social Connection configured with
                         <Code> { authenticatorCategoryDisplayName }
                         Authenticator</Code>. Click on the <strong>Configure</strong> button to register a new
-                        <Code>{ authenticatorCategoryDisplayName } Social Connection</Code> or navigate to the <a
-                            onClick={ () => {
-                                history.push(AppConstants.getPaths().get("IDP"));
-                            } }
+                        <Code>{ authenticatorCategoryDisplayName } Social Connection</Code> or navigate to the <Link
+                            to={ AppConstants.getPaths().get("IDP") }
                             className="external-link link pointing primary"
-                        >Connections</a> section manually.
+                        >Connections</Link> section manually.
                     </Trans>
                 </ConfirmationModal.Content>
             </ConfirmationModal>

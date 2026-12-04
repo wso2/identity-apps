@@ -71,9 +71,9 @@ const RichTextDescription: typeof Box = styled(Box)(({ theme }: { theme: Theme }
     "& .rich-text-align-right": { textAlign: "right" },
     "& .rich-text-bold": { fontWeight: "bold" },
     "& .rich-text-italic": { fontStyle: "italic" },
+    "& .rich-text-link": { color: theme.palette.primary.main, textDecoration: "none" },
     "& .rich-text-pre-wrap": { whiteSpace: "pre-wrap" },
     "& .rich-text-underline": { textDecoration: "underline" },
-    "& a.rich-text-link": { color: theme.palette.primary.main, textDecoration: "none" },
     "& a.rich-text-link:hover": { textDecoration: "underline" },
     color: theme.palette.text.primary,
     fontSize: theme.typography.body2.fontSize,
@@ -197,7 +197,7 @@ export const PolicyConsentPreview: FunctionComponent<PolicyConsentPreviewPropsIn
                                             i18nKey="consents:policyConsents.wizard.create.preview.exampleDescription"
                                             values={ { policyName } }
                                             components={ [
-                                                <a className="rich-text-link" />
+                                                <span className="rich-text-link" />
                                             ] }
                                         />
                                         { mandatory && <MandatoryMarker /> }

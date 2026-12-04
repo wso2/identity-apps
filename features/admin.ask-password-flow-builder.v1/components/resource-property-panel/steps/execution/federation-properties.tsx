@@ -23,7 +23,6 @@ import Stack from "@oxygen-ui/react/Stack";
 import TextField from "@oxygen-ui/react/TextField";
 import Typography from "@oxygen-ui/react/Typography";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
-import { history } from "@wso2is/admin.core.v1/helpers/history";
 import {
     CommonResourcePropertiesPropsInterface
 } from "@wso2is/admin.flow-builder-core.v1/components/resource-property-panel/resource-properties";
@@ -33,6 +32,7 @@ import useValidationStatus from "@wso2is/admin.flow-builder-core.v1/hooks/use-va
 import { ExecutorConnectionInterface } from "@wso2is/admin.flow-builder-core.v1/models/metadata";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import React, { ChangeEvent, FunctionComponent, ReactElement, useMemo } from "react";
+import { Link } from "react-router-dom";
 import "./federation-properties.scss";
 
 /**
@@ -97,10 +97,6 @@ const FederationProperties: FunctionComponent<FederationPropertiesPropsInterface
         ) || null;
     }, [ availableConnections, resource?.data?.action?.executor?.meta?.idpName ]);
 
-    const handleCreateConnection = (): void => {
-        history.push(AppConstants.getPaths().get("CONNECTION_TEMPLATES"));
-    };
-
     return (
         <Stack gap={ 2 } data-componentid={ componentId } className="flow-builder-execution-federation-properties">
             <Typography variant="body2">
@@ -136,7 +132,7 @@ const FederationProperties: FunctionComponent<FederationPropertiesPropsInterface
             { !availableConnections?.length && (
                 <Alert severity="warning" data-componentid={ `${componentId}-no-connections-warning` }>
                     No connections available. Please create a
-                    <a style={ { cursor: "pointer" } } onClick={ handleCreateConnection }> connection </a>
+                    { " " }<Link to={ AppConstants.getPaths().get("CONNECTION_TEMPLATES") }>connection</Link>{ " " }
                     to link with the invited registration flow.
                 </Alert>
             ) }

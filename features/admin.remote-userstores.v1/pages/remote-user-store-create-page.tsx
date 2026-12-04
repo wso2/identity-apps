@@ -59,6 +59,7 @@ import React, { FunctionComponent, MutableRefObject, ReactElement, useEffect, us
 import { Trans, useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { RouteComponentProps } from "react-router";
+import { Link } from "react-router-dom";
 import { Dispatch } from "redux";
 import ConfigurationsForm, { ConfigurationsFormRef } from "../components/create/configurations-form";
 import GeneralUserStoreDetailsForm, {
@@ -379,15 +380,10 @@ const RemoteUserStoreCreatePage: FunctionComponent<RemoteCustomerUserStoreCreate
     };
 
     const renderUserStoreImplMessageContent = () => {
-        const onNavigate = () => {
-            history.push(
-                `${remoteUserStoreCreatePath}?${queryParamKey}=${
-                    userStoreImplType === RemoteUserStoreImplType.OPTIMIZED
-                        ? RemoteUserStoreImplType.CLASSIC
-                        : RemoteUserStoreImplType.OPTIMIZED
-                }`
-            );
-        };
+        const alternateType: RemoteUserStoreImplType = userStoreImplType === RemoteUserStoreImplType.OPTIMIZED
+            ? RemoteUserStoreImplType.CLASSIC
+            : RemoteUserStoreImplType.OPTIMIZED;
+        const alternatePath: string = `${ remoteUserStoreCreatePath }?${ queryParamKey }=${ alternateType }`;
 
         if (userStoreImplType === RemoteUserStoreImplType.OPTIMIZED) {
             return (
@@ -395,7 +391,7 @@ const RemoteUserStoreCreatePage: FunctionComponent<RemoteCustomerUserStoreCreate
                     This configuration supports Authentication and User Attribute retrieval
                     only. User and group management features are not
                     available in this setup. If user management is an essential requirement, please use
-                    the <a onClick={ onNavigate }>Classic User Store Connection</a> instead.
+                    the <Link to={ alternatePath }>Classic User Store Connection</Link> instead.
                 </Trans>
             );
         }
@@ -403,7 +399,7 @@ const RemoteUserStoreCreatePage: FunctionComponent<RemoteCustomerUserStoreCreate
         return (
             <Trans i18nKey="remoteUserStores:pages.create.message.classic">
                 If your requirement is only for authentication, we recommend using
-                the <a onClick={ onNavigate }>Optimized User Store Connection</a> for efficiency.
+                the <Link to={ alternatePath }>Optimized User Store Connection</Link> for efficiency.
             </Trans>
         );
     };
