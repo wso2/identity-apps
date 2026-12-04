@@ -35,7 +35,6 @@ import { LocalAuthenticatorConstants } from "@wso2is/admin.connections.v1/consta
 import { ConnectionsManagementUtils }
     from "@wso2is/admin.connections.v1/utils/connection-utils";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
-import { history } from "@wso2is/admin.core.v1/helpers/history";
 import useUIConfig from "@wso2is/admin.core.v1/hooks/use-ui-configs";
 import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
@@ -69,6 +68,7 @@ import isEmpty from "lodash-es/isEmpty";
 import React, { FunctionComponent, ReactElement, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { Dispatch } from "redux";
 import { Divider } from "semantic-ui-react";
 import { ApplicationManagementConstants } from "../../../../constants/application-management";
@@ -752,12 +752,10 @@ export const SignOnMethodsCore: FunctionComponent<SignOnMethodsCorePropsInterfac
                     >
                         You do not have an active Social Connection configured with <Code> { authenticatorName }
                             Authenticator</Code>. Click on the <strong>Configure</strong> button to register a new
-                        <Code>{ authenticatorName } Social Connection</Code> or navigate to the <a
-                            onClick={ () => {
-                                history.push(AppConstants.getPaths().get("IDP"));
-                            } }
+                        <Code>{ authenticatorName } Social Connection</Code> or navigate to the <Link
+                            to={ AppConstants.getPaths().get("IDP") }
                             className="external-link link pointing primary"
-                        >Connections</a> section manually.
+                        >Connections</Link> section manually.
                     </Trans>
                 </ConfirmationModal.Content>
             </ConfirmationModal>

@@ -18,7 +18,6 @@
 
 import { useRequiredScopes } from "@wso2is/access-control";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
-import { history } from "@wso2is/admin.core.v1/helpers/history";
 import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { SharedUserStoreUtils } from "@wso2is/admin.core.v1/utils/user-store-utils";
@@ -51,6 +50,7 @@ import React,
 } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { Grid, Icon, Modal, SemanticCOLORS } from "semantic-ui-react";
 import { updateUserInfo } from "../api";
 import { getConfiguration } from "../utils";
@@ -305,14 +305,6 @@ export const ChangePasswordComponent: FunctionComponent<ChangePasswordPropsInter
             });
     };
 
-    const handleLoginAndRegistrationPageRedirect = () => {
-        history.push(AppConstants.getPaths().get("GOVERNANCE_CONNECTOR_EDIT")
-            .replace(":categoryId",
-                ServerConfigurationsConstants.ACCOUNT_MANAGEMENT_CATEGORY_ID)
-            .replace(":connectorId",
-                ServerConfigurationsConstants.ADMIN_FORCED_PASSWORD_RESET));
-    };
-
     const resolveConfigurationList = (): ReactNode => {
         if (isForcePasswordResetEnable) {
             const warningMessage: string = "extensions:manage.users.editUserProfile.resetPassword.changePasswordModal."
@@ -353,12 +345,16 @@ export const ChangePasswordComponent: FunctionComponent<ChangePasswordPropsInter
                                         {
                                             hasLoginAndRegistrationFeaturePermissions
                                                 ? (
-                                                    <a
-                                                        onClick={ handleLoginAndRegistrationPageRedirect }
+                                                    <Link
+                                                        to={ AppConstants.getPaths().get("GOVERNANCE_CONNECTOR_EDIT")
+                                                            .replace(":categoryId", ServerConfigurationsConstants
+                                                                .ACCOUNT_MANAGEMENT_CATEGORY_ID)
+                                                            .replace(":connectorId", ServerConfigurationsConstants
+                                                                .ADMIN_FORCED_PASSWORD_RESET) }
                                                         className="ml-1 external-link link pointing primary"
                                                     >
                                                         Login and Registration
-                                                    </a>
+                                                    </Link>
                                                 ) : "Login and Registration"
                                         } configurations
                                     </Trans>

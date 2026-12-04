@@ -505,7 +505,7 @@ const SignUpFragment: FunctionComponent<SignUpFragmentInterface> = (props: SignU
                     <div className="buttons mt-2">
                         <div className="field external-link-container text-small">
                             Already have an account?
-                            <a href="">Sign in</a>
+                            <span className="preview-link">Sign in</span>
                         </div>
                     </div>
                 </form>

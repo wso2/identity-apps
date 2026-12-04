@@ -121,9 +121,9 @@ const SMSOTP: FunctionComponent<SMSOTPInterface> = (props: SMSOTPInterface): Rea
                         <button type="button" className="ui fluid large button secondary mt-2" id="resend">
                             Resend Code
                         </button>
-                        <a className="ui fluid large button secondary mt-2" id="goBackLink">
+                        <span className="ui fluid large button secondary mt-2" id="goBackLink">
                             Choose a different option
-                        </a>
+                        </span>
                     </div>
                 </form>
             </div>
