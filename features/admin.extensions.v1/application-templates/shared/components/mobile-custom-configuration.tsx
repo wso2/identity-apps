@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import Link from "@oxygen-ui/react/Link";
+import OxygenLink from "@oxygen-ui/react/Link";
 import { OIDCApplicationConfigurationInterface } from "@wso2is/admin.applications.v1/models/application";
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
@@ -151,7 +151,7 @@ export const MobileCustomConfiguration: FC<MobileCustomConfigurationPropsInterfa
                         >
                             Use the following configurations to integrate your application with Asgardeo.
                             For more details on configurations, go to the
-                            <Link
+                            <OxygenLink
                                 component="button"
                                 type="button"
                                 variant="inherit"
@@ -161,7 +161,7 @@ export const MobileCustomConfiguration: FC<MobileCustomConfigurationPropsInterfa
                                 onClick={ onProtocolTabClick }
                             >
                                 Protocol
-                            </Link> tab.
+                            </OxygenLink> tab.
                         </Trans>
                     </Heading>
                 </div>
@@ -313,7 +313,7 @@ export const MobileCustomConfiguration: FC<MobileCustomConfigurationPropsInterfa
                             }
                         >
                             Details on the server endpoints are available in the
-                            <Link
+                            <OxygenLink
                                 component="button"
                                 type="button"
                                 variant="inherit"
@@ -323,7 +323,7 @@ export const MobileCustomConfiguration: FC<MobileCustomConfigurationPropsInterfa
                                 onClick={ onServerEndpointConfigTabClick }
                             >
                                 Info
-                            </Link> tab.
+                            </OxygenLink> tab.
                         </Trans>
                     </Heading>
                 </div>
