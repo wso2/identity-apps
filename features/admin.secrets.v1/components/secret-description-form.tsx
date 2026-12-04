@@ -61,7 +61,7 @@ const SecretDescriptionForm: FC<SecretDescriptionFormProps> = (
 
     const [ copyOfEditingSecret, setCopyOfEditingSecret ] = useState<SecretModel>();
     const [ loading, setLoading ] = useState<boolean>(false);
-    
+
     const [ secretDescription, setSecretDescription ] = useState<string>();
 
     useEffect(() => {
