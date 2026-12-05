@@ -4,4 +4,4 @@
 "@wso2is/console": patch
 ---
 
-Register the rich-text link editors' scroll listeners as passive so they don't block scrolling.
+Use the `{ passive: true }` option for the scroll event listeners in the rich-text link editors.
