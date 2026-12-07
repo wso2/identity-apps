@@ -589,8 +589,8 @@ const ProfileUpdateFlowBuilderCore: FunctionComponent<ProfileUpdateFlowBuilderCo
             });
         }
 
-        // Check inside `forms`, if there is a form with an OTP field and there's only one submit button,
-        // Set the `"action": { "type": "EXECUTOR", "executor": { "name": "EmailOTPExecutor"}, "next": "" }`
+        // Check inside `forms`, if there is a form with a password field and there's only one submit button,
+        // Set the `"action": { "type": "EXECUTOR", "executor": { "name": "PasswordProvisioningExecutor"}, "next": "" }`
         modifiedComponents = modifiedComponents.map((component: Element) => {
             if (component.type === BlockTypes.Form) {
                 // Set all the `PRIMARY` buttons inside the form type to `submit`.
@@ -611,6 +611,11 @@ const ProfileUpdateFlowBuilderCore: FunctionComponent<ProfileUpdateFlowBuilderCo
                     return formComponent;
                 });
 
+                const hasPasswordField: boolean = component.components?.some(
+                    (formComponent: Element) =>
+                        formComponent.type === ElementTypes.Input && formComponent.variant === InputVariants.Password
+                );
+
                 const hasOtpField: boolean = component.components?.some(
                     (formComponent: Element) =>
                         formComponent.type === ElementTypes.Input && formComponent.variant === InputVariants.OTP
@@ -623,7 +628,20 @@ const ProfileUpdateFlowBuilderCore: FunctionComponent<ProfileUpdateFlowBuilderCo
 
                 if (submitButtons?.length === 1) {
                     component.components = component.components.map((formComponent: Element) => {
-                        if (hasOtpField) {
+                        if (hasPasswordField) {
+                            if (formComponent.type === ElementTypes.Button) {
+                                return {
+                                    ...formComponent,
+                                    action: {
+                                        ...(formComponent?.action ?? {}),
+                                        executor: {
+                                            name: ProfileUpdateFlowExecutorConstants.PASSWORD_PROVISIONING_EXECUTOR
+                                        },
+                                        type: "EXECUTOR"
+                                    }
+                                };
+                            }
+                        } else if (hasOtpField) {
                             if (formComponent.type === ElementTypes.Button) {
                                 return {
                                     ...formComponent,
