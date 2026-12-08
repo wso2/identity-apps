@@ -304,6 +304,12 @@
                         sessionStorage.setItem(key, JSON.stringify({ flowData: flowData, token: token }));
                     } catch (error) {
                         // A full or blocked session storage only costs the restore on reload; the flow goes on.
+                        // Whatever step was kept before is now the older one, so drop it rather than restore it.
+                        try {
+                            sessionStorage.removeItem(key);
+                        } catch (removeError) {
+                            // Session storage is unavailable, so nothing was kept to begin with.
+                        }
                     }
                 };
 
