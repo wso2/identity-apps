@@ -253,6 +253,7 @@
             <jsp:include page="includes/footer.jsp"/>
         <% } %>
 
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
 
             var checkbox = $("#checkbox");
@@ -269,14 +270,7 @@
 
             $(document).ready(function() {
                 checkbox.prop('checked',false);
-                registerForm.on("submit", function (e) {
-                    if ($(this).data("submitted") === true) {
-                        console.warn("Prevented a possible double submit event");
-                        e.preventDefault();
-                        return false;
-                    }
-                    $(this).data("submitted", true);
-                });
+                FormSubmitGuard.guard("register_form");
                 continueBtn.click(function() {
                     document.getElementById("scenario").value = "PUSH_DEVICE_ENROLLMENT";
                     registerForm.submit();

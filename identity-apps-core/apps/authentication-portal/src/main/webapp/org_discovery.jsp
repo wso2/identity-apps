@@ -161,7 +161,7 @@
                      if ("orgHandle".equals(defaultDiscoveryParam)) {
                      %>
                         <div class="social-login blurring social-dimmer">
-                           <input type="submit" id="orgHandleButton" onclick="enterOrgHandle();"
+                           <input type="submit" id="orgHandleButton" onclick="enterOrgHandle(); return false;"
                                   class="ui primary basic button link-button"
                                   value="<%=i18n(resourceBundle, customText, "provide.organization.handle")%>"/>
                         </div>
@@ -169,7 +169,7 @@
                      } else {
                      %>
                         <div class="social-login blurring social-dimmer">
-                           <input type="submit" id="orgNameButton" onclick="enterOrgName();"
+                           <input type="submit" id="orgNameButton" onclick="enterOrgName(); return false;"
                                   class="ui primary basic button link-button"
                                   value="<%=i18n(resourceBundle, customText, "provide.organization.name")%>"/>
                         </div>
@@ -213,15 +213,9 @@
         }
         %>
 
+      <script src="util/form-submit-guard.js"></script>
       <script type="text/javascript">
-         $("#org_form").on("submit", function (e) {
-            if ($(this).data("submitted") === true) {
-                console.warn("Prevented a possible double submit event");
-                e.preventDefault();
-                return false;
-            }
-            $(this).data("submitted", true);
-         });
+         FormSubmitGuard.guard("org_form");
 
          function enterOrgName() {
             document.getElementById("login_hint").disabled = true;

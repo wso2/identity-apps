@@ -102,7 +102,6 @@
                         <div class="column align-right buttons">
                             <button
                                     type="submit"
-                                    onclick="submitCredentials(event)"
                                     class="ui primary large fluid button"
                                     role="button">
                                 <%=AuthenticationEndpointUtil.i18n(resourceBundle, "continue")%>
@@ -138,15 +137,9 @@
     <jsp:include page="includes/footer.jsp"/>
     <% } %>
 
+    <script src="util/form-submit-guard.js"></script>
     <script type="text/javascript">
-        document.getElementById("loginForm").addEventListener("submit", function (e) {
-            if (this.dataset.submitted === "true") {
-                console.warn("Prevented a possible double submit event");
-                e.preventDefault();
-                return;
-            }
-            this.dataset.submitted = "true";
-        });
+        FormSubmitGuard.guard("loginForm");
 
         var userCode;
 

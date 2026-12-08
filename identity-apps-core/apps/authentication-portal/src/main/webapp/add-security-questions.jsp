@@ -184,17 +184,11 @@
         <jsp:include page="includes/footer.jsp"/>
     <% } %>
 
+    <script src="util/form-submit-guard.js"></script>
     <script>
         $('select.dropdown').dropdown();
 
-        $('#profile').on('submit', function(e) {
-            if ($(this).data("submitted") === true) {
-                console.warn("Prevented a possible double submit event");
-                e.preventDefault();
-                return false;
-            }
-            $(this).data("submitted", true);
-        });
+        FormSubmitGuard.guard("profile");
     </script>
 
 </body>

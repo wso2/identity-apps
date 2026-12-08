@@ -104,8 +104,7 @@
                         <%=AuthenticationEndpointUtil.i18n(resourceBundle, "multiple.active.sessions.found")%>
                     </h3>
 
-                    <form class="segment-form" name="sessionsForm" action="<%=commonauthURL%>" method="POST"
-                            onsubmit="return submitSessionsForm(this.submitted)">
+                    <form class="segment-form" name="sessionsForm" action="<%=commonauthURL%>" method="POST">
 
                         <h5>
                             <%=AuthenticationEndpointUtil.i18n(resourceBundle, "you.have.reached.maximum.active.sessions.1")%> <fmt:formatNumber><e:forHtmlContent value='${requestScope.data["MaxSessionCount"]}'/></fmt:formatNumber>
@@ -197,6 +196,7 @@
         <jsp:include page="includes/footer.jsp"/>
     <% } %>
 
+    <script src="util/form-submit-guard.js"></script>
     <script>
         $(document).ready(function() {
             <c:forEach items='${requestScope.data["sessions"]}' var="session" varStatus="loop">
@@ -320,28 +320,16 @@
             return false;
         }
 
-        /*
-         * Validates the selected action and prevents the form from being submitted again while the first
-         * request is in flight. The flag is set only after validation passes so the user can retry.
-         */
-        function submitSessionsForm(submittedAction) {
-            if ($(document.sessionsForm).data("submitted") === true) {
-                console.warn("Prevented a possible double submit event");
-                return false;
+        FormSubmitGuard.guard(document.sessionsForm, {
+            validate: function () {
+                return validateForm(document.sessionsForm.submitted);
             }
-            if (!validateForm(submittedAction)) {
-                return false;
-            }
-            $(document.sessionsForm).data("submitted", true);
-            return true;
-        }
+        });
 
         function setRefreshActionAndSubmitForm() {
 
             document.sessionsForm.submitted = "refreshActiveSessionsAction";
-            if (submitSessionsForm("refreshActiveSessionsAction")) {
-                document.sessionsForm.submit();
-            }
+            $(document.sessionsForm).submit();
         }
     </script>
 </body>

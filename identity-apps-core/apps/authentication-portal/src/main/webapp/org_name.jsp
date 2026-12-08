@@ -151,7 +151,7 @@
                         <% if (isOrgDiscoveryEnabled) { %>
                             <div class="ui horizontal divider"><%= i18n(resourceBundle, customText, "or")%></div>
                             <div class="social-login blurring social-dimmer">
-                                <input type="submit" id="discoveryButton" onclick="promptDiscovery();" class="ui primary basic button link-button"
+                                <input type="submit" id="discoveryButton" onclick="promptDiscovery(); return false;" class="ui primary basic button link-button"
                                     value="<%= i18n(resourceBundle, customText, "provide.email.address")%>">
                             </div>
                         <% } %>
@@ -192,16 +192,10 @@
         <%
             }
         %>
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
 
-            $("#pin_form").on("submit", function (e) {
-                if ($(this).data("submitted") === true) {
-                    console.warn("Prevented a possible double submit event");
-                    e.preventDefault();
-                    return false;
-                }
-                $(this).data("submitted", true);
-            });
+            FormSubmitGuard.guard("pin_form");
 
             function goBack() {
                 window.history.back();
