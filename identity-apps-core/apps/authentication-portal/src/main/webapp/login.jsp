@@ -274,6 +274,19 @@
         reCaptchaEnabled = true;
     }
 
+    // Bot detection, when enabled, decides for this login session instead of the reCaptcha parameter.
+    if (!isCaptchaDisabledForApp) {
+        String botDetectionAction = CaptchaUtil.getBotDetectionLoginAction(request,
+                request.getParameter("sessionDataKey"));
+        if ("BLOCK".equals(botDetectionAction)) {
+            response.sendRedirect(CaptchaUtil.getBotDetectionAccessDeniedPage());
+            return;
+        }
+        if (botDetectionAction != null) {
+            reCaptchaEnabled = "CAPTCHA".equals(botDetectionAction);
+        }
+    }
+
     boolean reCaptchaResendEnabled = false;
     if (request.getParameter("reCaptchaResend") != null && Boolean.parseBoolean(request.getParameter("reCaptchaResend"))) {
         reCaptchaResendEnabled = true;

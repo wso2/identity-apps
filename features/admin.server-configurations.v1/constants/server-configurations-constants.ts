@@ -106,6 +106,11 @@ export class ServerConfigurationsConstants {
     public static readonly CAPTCHA_FOR_SSO_LOGIN_CONNECTOR_ID: string = "c3NvLmxvZ2luLnJlY2FwdGNoYQ";
 
     /**
+     * ID of the bot challenge service connector, shown as a section of the bot detection page.
+     */
+    public static readonly BOT_CHALLENGE_SERVICE_CONNECTOR_ID: string = "Ym90LWNoYWxsZW5nZS1zZXJ2aWNl";
+
+    /**
 	 * UUID of the identity governance idle account suspend connector.
 	 *
 	 */

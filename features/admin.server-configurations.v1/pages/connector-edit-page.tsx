@@ -58,6 +58,7 @@ import {
     revertGovernanceConnectorProperties,
     updateGovernanceConnector
 } from "../api/governance-connectors";
+import BotChallengeServiceSection from "../components/bot-challenge-service/bot-challenge-service-section";
 import {
     GovernanceConnectorConstants,
     GovernanceConnectorFeatureDictionaryKeys
@@ -876,7 +877,16 @@ const ConnectorEditPage: FunctionComponent<ConnectorEditPageInterface> = (
                                 </EmphasizedSegment>
                             </Grid.Column>
                         </Grid.Row>
-                    ) : null }
+                    ) : (
+                        <Grid.Row columns={ 1 }>
+                            <Grid.Column width={ 16 }>
+                                <BotChallengeServiceSection
+                                    readOnly={ !hasGovernanceConnectorsUpdatePermissions }
+                                    data-componentid={ `${ testId }-bot-challenge-service` }
+                                />
+                            </Grid.Column>
+                        </Grid.Row>
+                    ) }
                     <Grid.Row columns={ 1 }>
                         <Grid.Column width={ 16 }>
                             <DangerZoneGroup sectionHeader={ t("common:dangerZone") }>
