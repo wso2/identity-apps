@@ -61,6 +61,13 @@ export class UserManagementConstants {
     public static readonly DEFAULT_EMAIL_TEMPLATE_TYPE_ITEM_LIMIT: number = 10;
 
     /**
+     * Time to wait after the user stops typing a username before checking whether it already exists.
+     * @typeParam USERNAME_EXISTENCE_CHECK_DEBOUNCE_TIMEOUT - number
+     * @defaultValue
+     */
+    public static readonly USERNAME_EXISTENCE_CHECK_DEBOUNCE_TIMEOUT: number = 500;
+
+    /**
      * Default user list attributes.
      * @typeParam DEFAULT_USER_LIST_ATTRIBUTES - string[]
      * @defaultValue
