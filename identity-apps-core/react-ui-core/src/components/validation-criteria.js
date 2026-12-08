@@ -226,7 +226,12 @@ const ValidationCriteria = ({ validationConfig, errors = [], value = "" }) => {
                         return null;
                     }
 
-                    const hasError = errors.some((err) => err === rule.name || err.includes(label));
+                    // Callers of the exported component may still pass the English messages rather than rule
+                    // names, and those no longer contain the translated label.
+                    const englishLabel = getRuleLabel(rule, {});
+                    const hasError = errors.some((err) => err === rule.name
+                        || err.includes(label)
+                        || (englishLabel && err.includes(englishLabel)));
 
                     return (
                         <div key={ ruleIndex } className="mt-1">

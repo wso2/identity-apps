@@ -73,6 +73,8 @@ const PasswordFieldAdapter = ({ component, formState, formStateHandler, formErro
         }
     }, [ password ]);
 
+    // The password is held by the other adapter instance, so the form state is what changes here; watching the
+    // local `password` would leave the criteria green after an already-matched password is edited.
     useEffect(() => {
         if (isConfirmPasswordField) {
             formStateHandler(identifier, confirmPassword);
@@ -85,7 +87,7 @@ const PasswordFieldAdapter = ({ component, formState, formStateHandler, formErro
 
             formErrorHandler(identifier, isValidConfirmPassword ? null : passwordConfirmationErrors);
         }
-    }, [ confirmPassword, password ]);
+    }, [ confirmPassword, formState.values.password ]);
 
     const handlePasswordChange = (value) => {
         setPassword(value);

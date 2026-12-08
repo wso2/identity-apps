@@ -192,6 +192,48 @@ const useFieldValidation = (validationConfig) => {
                 break;
             }
 
+            case "UniqueCharacterValidator": {
+                const minUniqueChars = getNumCondition(conditions, "min.unique.character");
+
+                if (minUniqueChars && minUniqueChars > 0) {
+                    const uniqueCount = new Set(value.split("")).size;
+
+                    if (uniqueCount < minUniqueChars) {
+                        return {
+                            message: `Must contain at least ${minUniqueChars} unique character(s).`,
+                            ruleName: name
+                        };
+                    }
+                }
+
+                break;
+            }
+
+            case "RepeatedCharacterValidator": {
+                const maxRepeatedChars = getNumCondition(conditions, "max.consecutive.character");
+
+                if (maxRepeatedChars && maxRepeatedChars > 0) {
+                    let longestRun = 0;
+                    let currentRun = 0;
+                    let previousChar = null;
+
+                    for (const character of value) {
+                        currentRun = character === previousChar ? currentRun + 1 : 1;
+                        previousChar = character;
+                        longestRun = Math.max(longestRun, currentRun);
+                    }
+
+                    if (longestRun > maxRepeatedChars) {
+                        return {
+                            message: `Must not contain more than ${maxRepeatedChars} repeated character(s).`,
+                            ruleName: name
+                        };
+                    }
+                }
+
+                break;
+            }
+
             case "DateValidator": {
                 if (!value) {
                     break;
