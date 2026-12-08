@@ -43,6 +43,7 @@
         },
         "cdsApplicationIdentifierType": "client_id",
         "cdsHost": "",
+        "cdsTenantConfigEnabled": false,
         "cdsUnifiedProfileView": false,
         "defaultBrandedLoginScreenCopyright": "${copyright} ${year} WSO2 LLC.",
         "emailTemplates": [
@@ -797,8 +798,7 @@
             },
             "branding": {
                 "disabledFeatures": [
-                    "branding.hostnameUrlBranding",
-                    "branding.stylesAndText.application.text"
+                    "branding.hostnameUrlBranding"
                 ],
                 "enabled": true,
                 "featureFlags": [
@@ -1285,6 +1285,14 @@
                     },
                     {
                         "feature": "flows.types.list.inviteUserToSetPassword",
+                        "flag": ""
+                    },
+                    {
+                        "feature": "flows.types.list.profileUpdate",
+                        "flag": ""
+                    },
+                    {
+                        "feature": "flows.types.list.deviceRegistration",
                         "flag": ""
                     }
                 ],
@@ -2465,6 +2473,7 @@
         "isLeftNavigationCategorized": true,
         "isMarketingConsentBannerEnabled": false,
         "isMultipleEmailsAndMobileNumbersEnabled": true,
+        "isOrganizationCustomRolesFeatureEnabled": true,
         "isPasswordInputValidationEnabled": true,
         "isPasswordResetEnforcementScopeEnabled": false,
         "isRequestPathAuthenticationEnabled": false,

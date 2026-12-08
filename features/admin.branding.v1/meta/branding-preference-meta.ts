@@ -24,6 +24,7 @@ import {
     DynamicBrandingPreferenceThemeInterface,
     PredefinedThemes
 } from "@wso2is/common.branding.v1/models";
+import { resolveCssBackgroundImage } from "@wso2is/common.branding.v1/utils/resolve-css-background-image";
 import { resolveAppLogoFilePath } from "@wso2is/core/helpers";
 import { StringUtils } from "@wso2is/core/utils";
 import cloneDeep from "lodash-es/cloneDeep";
@@ -210,9 +211,10 @@ export class BrandingPreferenceMeta {
     /**
      * Get the theme skeleton.
      * @param theme - Theme Config.
+     * @param activeLayout - Name of the active layout.
      * @returns Theme Skeleton
      */
-    public static getThemeSkeleton(theme: BrandingPreferenceThemeInterface): string {
+    public static getThemeSkeleton(theme: BrandingPreferenceThemeInterface, activeLayout?: string): string {
 
         if (!theme) {
             return;
@@ -233,6 +235,10 @@ export class BrandingPreferenceMeta {
         const inputBaseLabelFontColor: string = !isEmpty(theme[ theme.activeTheme ].inputs.base.labels.font.color)
             ? theme[ theme.activeTheme ].inputs.base.labels.font.color
             : "inherit";
+        const loginPageBackgroundImage: string = resolveCssBackgroundImage(
+            theme[ theme.activeTheme ].loginPage?.background?.backgroundImageURL,
+            activeLayout
+        );
 
         return `
         ${theme[ theme.activeTheme ].typography.font.importURL
@@ -279,6 +285,7 @@ export class BrandingPreferenceMeta {
         --asg-login-box-border-radius: ${ theme[ theme.activeTheme ].loginBox.border.borderRadius };
         --asg-login-box-text-color: ${ loginBoxFontColor };
         --asg-login-page-background-color: ${ theme[ theme.activeTheme ].loginPage?.background?.backgroundColor || "var(--asg-colors-background-body-main)" };
+        --asg-login-page-background-image: ${ loginPageBackgroundImage };
         --asg-login-page-font-color: ${ theme[ theme.activeTheme ].loginPage?.font?.color || "var(--asg-colors-text-primary)" };
         --asg-input-field-base-text-color: ${ inputBaseFontColor || "var(--asg-colors-text-primary)" };
         --asg-input-field-base-background-color: ${ theme[ theme.activeTheme ].inputs.base.background.backgroundColor };
@@ -1075,6 +1082,24 @@ export class BrandingPreferenceMeta {
     .login-portal.layout .page-wrapper.success-page, .login-portal.layout .page-wrapper.error-page {
         background: var(--asg-login-page-background-color);
     }
+
+    ${ loginPageBackgroundImage !== "none" ? `
+    /* Background Image: drawn on a fixed layer so that it covers the viewport instead of the scrollable page. */
+    .login-portal.layout .page-wrapper {
+        isolation: isolate;
+    }
+    .login-portal.layout .page-wrapper::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: var(--asg-login-page-background-image);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    ` : "" }
 
     /* ------  Login Box ------ */
 

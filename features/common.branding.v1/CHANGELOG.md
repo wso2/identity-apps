@@ -1,5 +1,40 @@
 # @wso2is/common.branding.v1
 
+## 2.32.0
+
+### Minor Changes
+
+- [#10986](https://github.com/wso2/identity-apps/pull/10986) [`7875f0fc4e1e6eec0c02496a8f02257a9e5c212e`](https://github.com/wso2/identity-apps/commit/7875f0fc4e1e6eec0c02496a8f02257a9e5c212e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add application level text customization support for branding
+
+## 2.31.1
+
+### Patch Changes
+
+- [#10968](https://github.com/wso2/identity-apps/pull/10968) [`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Improve the login page background image: validate the image URL, cover the viewport on long pages, and apply the background styles only when an image is set
+
+## 2.31.0
+
+### Minor Changes
+
+- [#10957](https://github.com/wso2/identity-apps/pull/10957) [`d8b50047ec71a0c4ae8969cb8c84e100206db208`](https://github.com/wso2/identity-apps/commit/d8b50047ec71a0c4ae8969cb8c84e100206db208) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add support for configuring a background image for the login pages through the branding theme
+
+## 2.30.0
+
+### Minor Changes
+
+- [#10921](https://github.com/wso2/identity-apps/pull/10921) [`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add the profile update screen to text branding
+
+## 2.29.0
+
+### Minor Changes
+
+- [#10780](https://github.com/wso2/identity-apps/pull/10780) [`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add profile update flow to the Console
+
+### Patch Changes
+
+- Updated dependencies [[`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83)]:
+  - @wso2is/admin.core.v1@2.64.0
+
 ## 2.28.5
 
 ### Patch Changes

@@ -1,5 +1,21 @@
 # @wso2is/admin.home.v1
 
+## 1.7.202
+
+### Patch Changes
+
+- [#11002](https://github.com/wso2/identity-apps/pull/11002) [`59a68cb4a980a9cc144d727a256e97abd62664f7`](https://github.com/wso2/identity-apps/commit/59a68cb4a980a9cc144d727a256e97abd62664f7) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Rename Customer Data Service (CDS) to Customer Data Directory (CDD) in the Console texts
+
+## 1.7.201
+
+### Patch Changes
+
+- [#10904](https://github.com/wso2/identity-apps/pull/10904) [`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add an option to get and set the CDS status with the Identity Server configuration API
+
+- Updated dependencies [[`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b)]:
+  - @wso2is/admin.cds.v1@1.14.0
+  - @wso2is/admin.core.v1@2.65.1
+
 ## 1.7.200
 
 ### Patch Changes

@@ -677,6 +677,7 @@ export interface CustomerDataServiceNS {
     };
 
     sharing: {
+        complexAttributeNotice: string;
         confirmations: {
             shareAll: {
                 assertionHint: string;
@@ -892,6 +893,38 @@ export interface CustomerDataServiceNS {
             description: string;
             title: string;
         };
+    };
+    temporaryProfileRetention: {
+        description: string;
+        fields: {
+            intervalDays: {
+                hint: string;
+                label: string;
+                option: string;
+                optionOne: string;
+            };
+            retentionDays: {
+                hint: string;
+                label: string;
+                option: string;
+                optionOne: string;
+            };
+        };
+        heading: string;
+        inherited: string;
+    };
+    trustedApplications: {
+        console: string;
+        description: string;
+        errors: {
+            loadApplications: string;
+            resolveConsole: string;
+        };
+        field: {
+            noOptions: string;
+            placeholder: string;
+        };
+        heading: string;
     };
     unificationRules: {
         common: {

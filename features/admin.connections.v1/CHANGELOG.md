@@ -1,5 +1,28 @@
 # @wso2is/admin.connections.v1
 
+## 2.44.1
+
+### Patch Changes
+
+- [#10950](https://github.com/wso2/identity-apps/pull/10950) [`c5ae76c16c37a7769397ae075bb92141714c4042`](https://github.com/wso2/identity-apps/commit/c5ae76c16c37a7769397ae075bb92141714c4042) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Improve the spacing of the Authsignal connection settings form and label the regions by their data center location
+
+- Updated dependencies [[`c5ae76c16c37a7769397ae075bb92141714c4042`](https://github.com/wso2/identity-apps/commit/c5ae76c16c37a7769397ae075bb92141714c4042)]:
+  - @wso2is/admin.identity-providers.v1@2.30.1
+  - @wso2is/i18n@2.63.5
+
+## 2.44.0
+
+### Minor Changes
+
+- [#10903](https://github.com/wso2/identity-apps/pull/10903) [`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add Authsignal local authenticator tile to the connections page and its icon to the login page
+
+### Patch Changes
+
+- Updated dependencies [[`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e)]:
+  - @wso2is/admin.applications.v1@2.46.2
+  - @wso2is/admin.identity-providers.v1@2.30.0
+  - @wso2is/i18n@2.62.1
+
 ## 2.43.6
 
 ### Patch Changes

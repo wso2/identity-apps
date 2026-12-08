@@ -1,5 +1,79 @@
 # @wso2is/admin.core.v1
 
+## 2.65.4
+
+### Patch Changes
+
+- [#10996](https://github.com/wso2/identity-apps/pull/10996) [`3ea9eddb45e90e749414d5dba12f85cd676c1ea3`](https://github.com/wso2/identity-apps/commit/3ea9eddb45e90e749414d5dba12f85cd676c1ea3) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Move the Customer Data Service profiles, profile attributes and unification rules pages under /customer-data, so that refreshing these pages no longer redirects to the getting started page
+
+## 2.65.3
+
+### Patch Changes
+
+- [#10990](https://github.com/wso2/identity-apps/pull/10990) [`e8e6a3e2b51a7f01014f05165c0470ec46c23046`](https://github.com/wso2/identity-apps/commit/e8e6a3e2b51a7f01014f05165c0470ec46c23046) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Let the Customer Data Service toggle enable CDS through the Identity Server when the Console cannot read the CDS configuration yet, as before the first enable with service credentials, and remove the Customer Data Service from the preview features
+
+- Updated dependencies [[`e8e6a3e2b51a7f01014f05165c0470ec46c23046`](https://github.com/wso2/identity-apps/commit/e8e6a3e2b51a7f01014f05165c0470ec46c23046)]:
+  - @wso2is/admin.cds.v1@1.14.1
+  - @wso2is/admin.users.v1@2.39.19
+
+## 2.65.2
+
+### Patch Changes
+
+- [#10782](https://github.com/wso2/identity-apps/pull/10782) [`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Allow organizations to create application roles and use their organization roles for shared applications when the owner enables organization custom roles.
+
+- Updated dependencies [[`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8)]:
+  - @wso2is/admin.applications.v1@2.46.3
+  - @wso2is/admin.extensions.v1@2.44.4
+  - @wso2is/admin.roles.v2@2.27.389
+  - @wso2is/i18n@2.63.7
+
+## 2.65.1
+
+### Patch Changes
+
+- [#10904](https://github.com/wso2/identity-apps/pull/10904) [`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add an option to get and set the CDS status with the Identity Server configuration API
+
+- Updated dependencies [[`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b)]:
+  - @wso2is/admin.cds.v1@1.14.0
+  - @wso2is/admin.users.v1@2.39.18
+
+## 2.65.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/admin.device-registration-flow-builder.v1@1.0.0
+  - @wso2is/admin.flows.v1@1.3.0
+  - @wso2is/admin.flow-builder-core.v1@0.18.0
+  - @wso2is/admin.sms-templates.v1@1.2.0
+  - @wso2is/i18n@2.63.0
+  - @wso2is/admin.ask-password-flow-builder.v1@1.5.4
+  - @wso2is/admin.branding.v1@2.34.1
+  - @wso2is/admin.password-recovery-flow-builder.v1@1.4.6
+  - @wso2is/admin.profile-update-flow-builder.v1@1.0.1
+  - @wso2is/admin.registration-flow-builder.v1@0.16.4
+  - @wso2is/admin.users.v1@2.39.12
+
+## 2.64.0
+
+### Minor Changes
+
+- [#10780](https://github.com/wso2/identity-apps/pull/10780) [`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add profile update flow to the Console
+
+### Patch Changes
+
+- Updated dependencies [[`d8e7c32482a0a377bea5d2d6a94ed62793edfe83`](https://github.com/wso2/identity-apps/commit/d8e7c32482a0a377bea5d2d6a94ed62793edfe83)]:
+  - @wso2is/admin.profile-update-flow-builder.v1@1.0.0
+  - @wso2is/admin.sms-templates.v1@1.1.0
+  - @wso2is/admin.flows.v1@1.2.0
+  - @wso2is/admin.branding.v1@2.33.0
+  - @wso2is/i18n@2.61.0
+
 ## 2.63.7
 
 ### Patch Changes

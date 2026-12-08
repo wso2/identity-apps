@@ -64,7 +64,7 @@ import deleteDevice from "../api/delete-device";
 import updateDevice from "../api/update-device";
 import useGetUserDevices from "../api/use-get-user-devices";
 import { DEVICE_NAME_MAX_LENGTH } from "../constants/device-constants";
-import { DeviceInterface } from "../models/devices";
+import { DeviceInterface, DeviceStatus } from "../models/devices";
 
 dayjs.extend(localizedFormat);
 
@@ -76,6 +76,10 @@ interface UserDevicesPropsInterface extends IdentifiableComponentInterface {
      * ID of the user whose devices are shown.
      */
     userId: string;
+    /**
+     * Username of the user whose devices are shown.
+     */
+    userName?: string;
     /**
      * Whether the user is shared from a parent organization. Its devices are read only.
      */
@@ -90,6 +94,7 @@ interface UserDevicesPropsInterface extends IdentifiableComponentInterface {
  */
 const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
     userId,
+    userName,
     isUserManagedByParentOrg = false,
     "data-componentid": componentId = "user-devices"
 }: UserDevicesPropsInterface): ReactElement => {
@@ -106,6 +111,7 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
     const [ listItemLimit, setListItemLimit ] = useState<number>(UIConstants.DEFAULT_RESOURCE_LIST_ITEM_LIMIT);
     const [ listOffset, setListOffset ] = useState<number>(0);
     const [ deletingDevice, setDeletingDevice ] = useState<DeviceInterface | undefined>(undefined);
+    const [ deactivatingDevice, setDeactivatingDevice ] = useState<DeviceInterface | undefined>(undefined);
     const [ renamingDevice, setRenamingDevice ] = useState<DeviceInterface | undefined>(undefined);
     const [ deviceName, setDeviceName ] = useState<string>("");
     const [ isSubmitting, setIsSubmitting ] = useState<boolean>(false);
@@ -141,9 +147,27 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
         setListOffset(0);
     };
 
+    /**
+     * Resolves the device name to show. Generated names have the form `<DOMAIN>/<username>'s <model>`, so the user
+     * store domain is dropped from them. Other names are shown as they are.
+     *
+     * @param device - Device to resolve the name of.
+     * @returns Device name to show.
+     */
+    const resolveDeviceName = (device: DeviceInterface): string => {
+        const name: string = device?.deviceName ?? "";
+
+        // Only a username with a user store domain gives a generated name with one.
+        if (!userName?.includes("/") || !name.toLowerCase().startsWith(`${ userName }'s `.toLowerCase())) {
+            return name;
+        }
+
+        return name.substring(name.indexOf("/") + 1);
+    };
+
     const handleRenameOpen = (device: DeviceInterface): void => {
         setRenamingDevice(device);
-        setDeviceName(device.deviceName ?? "");
+        setDeviceName(resolveDeviceName(device));
     };
 
     const handleRenameClose = (): void => {
@@ -220,6 +244,54 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
             });
     };
 
+    /**
+     * Activates or deactivates a device.
+     *
+     * @param device - Device to update.
+     * @param status - New status of the device.
+     */
+    const handleStatusUpdate = (device: DeviceInterface, status: DeviceStatus): void => {
+        const notificationKey: string = status === DeviceStatus.ACTIVE ? "activate" : "deactivate";
+
+        setIsSubmitting(true);
+
+        updateDevice(device.id, { status })
+            .then((): void => {
+                dispatch(addAlert({
+                    description: t(`devices:userDevices.notifications.${ notificationKey }.success.description`),
+                    level: AlertLevels.SUCCESS,
+                    message: t(`devices:userDevices.notifications.${ notificationKey }.success.message`)
+                }));
+                mutateDeviceList();
+            })
+            .catch((): void => {
+                dispatch(addAlert({
+                    description: t(`devices:userDevices.notifications.${ notificationKey }.genericError.description`),
+                    level: AlertLevels.ERROR,
+                    message: t(`devices:userDevices.notifications.${ notificationKey }.genericError.message`)
+                }));
+            })
+            .finally((): void => {
+                setIsSubmitting(false);
+                setDeactivatingDevice(undefined);
+            });
+    };
+
+    /**
+     * Activates an inactive device right away, and asks for confirmation before deactivating an active device.
+     *
+     * @param device - Device to activate or deactivate.
+     */
+    const handleStatusToggle = (device: DeviceInterface): void => {
+        if (device.status === DeviceStatus.ACTIVE) {
+            setDeactivatingDevice(device);
+
+            return;
+        }
+
+        handleStatusUpdate(device, DeviceStatus.ACTIVE);
+    };
+
     const resolveTableColumns = (): TableColumnInterface[] => {
         return [
             {
@@ -237,7 +309,7 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
                         <AppAvatar
                             image={ (
                                 <AnimatedAvatar
-                                    name={ device.deviceName }
+                                    name={ resolveDeviceName(device) }
                                     size="mini"
                                     data-componentid={ `${ componentId }-item-avatar` }
                                 />
@@ -249,7 +321,7 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
                         <div>
                             <Stack direction="row" alignItems="center" spacing={ 1 }>
                                 <Typography variant="body1" data-componentid={ `${ componentId }-item-name` }>
-                                    { device.deviceName }
+                                    { resolveDeviceName(device) }
                                 </Typography>
                                 { isUserManagedByParentOrg && (
                                     <Tooltip title={ t("devices:userDevices.list.inherited.hint") }>
@@ -281,7 +353,7 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
                 render: (device: DeviceInterface): ReactNode => (
                     <Chip
                         size="small"
-                        color={ device.status === "ACTIVE" ? "success" : "default" }
+                        color={ device.status === DeviceStatus.ACTIVE ? "success" : "default" }
                         sx={ { height: "auto", paddingY: 0.25 } }
                         label={ (
                             <Typography variant="body2" component="span" color="inherit">
@@ -326,6 +398,17 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
                 icon: (): SemanticICONS => "pencil alternate",
                 onClick: (_event: SyntheticEvent, device: DeviceInterface): void => handleRenameOpen(device),
                 popupText: (): string => t("devices:userDevices.list.actions.rename"),
+                renderer: "semantic-icon"
+            },
+            {
+                "data-componentid": `${ componentId }-item-status-toggle-button`,
+                hidden: (): boolean => !hasUpdatePermission || isUserManagedByParentOrg,
+                icon: (device: DeviceInterface): SemanticICONS =>
+                    device?.status === DeviceStatus.ACTIVE ? "ban" : "check circle outline",
+                onClick: (_event: SyntheticEvent, device: DeviceInterface): void => handleStatusToggle(device),
+                popupText: (device: DeviceInterface): string => device?.status === DeviceStatus.ACTIVE
+                    ? t("devices:userDevices.list.actions.deactivate")
+                    : t("devices:userDevices.list.actions.activate"),
                 renderer: "semantic-icon"
             },
             {
@@ -413,6 +496,38 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
                     </ConfirmationModal.Content>
                 </ConfirmationModal>
             ) }
+            { deactivatingDevice && (
+                <ConfirmationModal
+                    open={ !!deactivatingDevice }
+                    type="warning"
+                    primaryAction={ t("devices:userDevices.list.actions.deactivate") }
+                    secondaryAction={ t("common:cancel") }
+                    primaryActionLoading={ isSubmitting }
+                    onClose={ (): void => setDeactivatingDevice(undefined) }
+                    onSecondaryActionClick={ (): void => setDeactivatingDevice(undefined) }
+                    onPrimaryActionClick={ (): void => handleStatusUpdate(deactivatingDevice, DeviceStatus.INACTIVE) }
+                    closeOnDimmerClick={ false }
+                    data-componentid={ `${ componentId }-deactivate-confirmation-modal` }
+                >
+                    <ConfirmationModal.Header
+                        data-componentid={ `${ componentId }-deactivate-confirmation-modal-header` }
+                    >
+                        { t("devices:userDevices.confirmations.deactivate.header") }
+                    </ConfirmationModal.Header>
+                    <ConfirmationModal.Message
+                        attached
+                        warning
+                        data-componentid={ `${ componentId }-deactivate-confirmation-modal-message` }
+                    >
+                        { t("devices:userDevices.confirmations.deactivate.message") }
+                    </ConfirmationModal.Message>
+                    <ConfirmationModal.Content
+                        data-componentid={ `${ componentId }-deactivate-confirmation-modal-content` }
+                    >
+                        { t("devices:userDevices.confirmations.deactivate.content") }
+                    </ConfirmationModal.Content>
+                </ConfirmationModal>
+            ) }
             { renamingDevice && (
                 <Dialog
                     open={ true }
@@ -447,7 +562,7 @@ const UserDevices: FunctionComponent<UserDevicesPropsInterface> = ({
                         <PrimaryButton
                             loading={ isSubmitting }
                             disabled={ isSubmitting || !trimmedDeviceName
-                                || trimmedDeviceName === renamingDevice.deviceName }
+                                || trimmedDeviceName === resolveDeviceName(renamingDevice) }
                             onClick={ handleRename }
                             data-componentid={ `${ componentId }-rename-save-button` }
                         >

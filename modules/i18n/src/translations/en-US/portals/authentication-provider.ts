@@ -283,6 +283,15 @@ export const authenticationProvider:AuthenticationProviderNS = {
                     }
                 }
             },
+            authsignal: {
+                regions: {
+                    au: "AU (Sydney)",
+                    ca: "CA (Montreal)",
+                    eu: "EU (Ireland)",
+                    uk: "UK (London)",
+                    us: "US (Oregon)"
+                }
+            },
             dynamicOptions: {
                 disabled: "{{value}} (disabled)",
                 empty: "No matching connections available.",

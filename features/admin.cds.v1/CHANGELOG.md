@@ -1,5 +1,67 @@
 # @wso2is/admin.cds.v1
 
+## 1.14.4
+
+### Patch Changes
+
+- [#11013](https://github.com/wso2/identity-apps/pull/11013) [`6e6779238cf82d6235be7f81c3f516a4cb891ad5`](https://github.com/wso2/identity-apps/commit/6e6779238cf82d6235be7f81c3f516a4cb891ad5) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Show Customer Data Service as enabled in a child organization only when the organization access of the root organization includes it
+
+## 1.14.3
+
+### Patch Changes
+
+- [#11011](https://github.com/wso2/identity-apps/pull/11011) [`b5952d93f17113150efa8c839aa772153217bfa0`](https://github.com/wso2/identity-apps/commit/b5952d93f17113150efa8c839aa772153217bfa0) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Keep the customer profiles and profile schema of one organization out of another organization's Customer Data pages after switching organizations
+
+## 1.14.2
+
+### Patch Changes
+
+- [#10992](https://github.com/wso2/identity-apps/pull/10992) [`1f9807de8d8df795eda84637e185900fa74a4fc8`](https://github.com/wso2/identity-apps/commit/1f9807de8d8df795eda84637e185900fa74a4fc8) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Let the Customer Data Service enable toggle work before CDS has a configuration for the organization, so that the first enable through the Identity Server can run
+
+## 1.14.1
+
+### Patch Changes
+
+- [#10990](https://github.com/wso2/identity-apps/pull/10990) [`e8e6a3e2b51a7f01014f05165c0470ec46c23046`](https://github.com/wso2/identity-apps/commit/e8e6a3e2b51a7f01014f05165c0470ec46c23046) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Let the Customer Data Service toggle enable CDS through the Identity Server when the Console cannot read the CDS configuration yet, as before the first enable with service credentials, and remove the Customer Data Service from the preview features
+
+- Updated dependencies [[`e8e6a3e2b51a7f01014f05165c0470ec46c23046`](https://github.com/wso2/identity-apps/commit/e8e6a3e2b51a7f01014f05165c0470ec46c23046)]:
+  - @wso2is/admin.core.v1@2.65.3
+
+## 1.14.0
+
+### Minor Changes
+
+- [#10904](https://github.com/wso2/identity-apps/pull/10904) [`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add an option to get and set the CDS status with the Identity Server configuration API
+
+### Patch Changes
+
+- Updated dependencies [[`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b)]:
+  - @wso2is/admin.core.v1@2.65.1
+
+## 1.13.0
+
+### Minor Changes
+
+- [#10961](https://github.com/wso2/identity-apps/pull/10961) [`b78983d1bc38f56b7cdfb2911f468d1b7a15f053`](https://github.com/wso2/identity-apps/commit/b78983d1bc38f56b7cdfb2911f468d1b7a15f053) Thanks [@roshanemoraes](https://github.com/roshanemoraes)! - Let an organization set how long temporary customer profiles are kept and how often they are cleaned up
+
+## 1.12.1
+
+### Patch Changes
+
+- [#10949](https://github.com/wso2/identity-apps/pull/10949) [`b0382d941b22097e3bf5d8b2ba02a9818610fc94`](https://github.com/wso2/identity-apps/commit/b0382d941b22097e3bf5d8b2ba02a9818610fc94) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Make the unification rule name read-only after the rule is created
+
+## 1.12.0
+
+### Minor Changes
+
+- [#10942](https://github.com/wso2/identity-apps/pull/10942) [`08bb30e3e35955629b420cb9bb77f34ffc9665ec`](https://github.com/wso2/identity-apps/commit/08bb30e3e35955629b420cb9bb77f34ffc9665ec) Thanks [@VivekVinushanth](https://github.com/VivekVinushanth)! - Add the applications allowed all customer data on a profile, including that of every app, to the Customer Data settings page
+
+## 1.11.0
+
+### Minor Changes
+
+- [#10926](https://github.com/wso2/identity-apps/pull/10926) [`9c9ca42e64d953c78eef13cb70f090fc974a60b8`](https://github.com/wso2/identity-apps/commit/9c9ca42e64d953c78eef13cb70f090fc974a60b8) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Let an organization share a complex profile attribute with its sub-attributes from the Customer Data profile attributes page
+
 ## 1.10.0
 
 ### Minor Changes

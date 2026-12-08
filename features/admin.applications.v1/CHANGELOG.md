@@ -1,5 +1,43 @@
 # @wso2is/admin.applications.v1
 
+## 2.46.5
+
+### Patch Changes
+
+- [#10994](https://github.com/wso2/identity-apps/pull/10994) [`1b89f7baa4fd1011e0ffdc9c8a1b1d91cbe65efc`](https://github.com/wso2/identity-apps/commit/1b89f7baa4fd1011e0ffdc9c8a1b1d91cbe65efc) Thanks [@AfraHussaindeen](https://github.com/AfraHussaindeen)! - Keep the `regexp=` prefix of a regex callback URL when the OIDC Protocol tab is saved. A single `regexp=(...)` callback is no longer unwrapped to a plain URL, a regex stored without parentheses is shown as one chip and saved with enclosing parentheses, and one with a numbered backreference is kept unchanged.
+
+- Updated dependencies [[`1b89f7baa4fd1011e0ffdc9c8a1b1d91cbe65efc`](https://github.com/wso2/identity-apps/commit/1b89f7baa4fd1011e0ffdc9c8a1b1d91cbe65efc)]:
+  - @wso2is/react-components@2.10.7
+
+## 2.46.4
+
+### Patch Changes
+
+- [#11017](https://github.com/wso2/identity-apps/pull/11017) [`d4e8abbfcb239863bbb9d70ec2dd558f5a863130`](https://github.com/wso2/identity-apps/commit/d4e8abbfcb239863bbb9d70ec2dd558f5a863130) Thanks [@AfraHussaindeen](https://github.com/AfraHussaindeen)! - Keep the stored application access token and refresh token expiry values when their fields are hidden on the OIDC protocol tab, instead of replacing them with the server defaults on update.
+
+## 2.46.3
+
+### Patch Changes
+
+- [#10782](https://github.com/wso2/identity-apps/pull/10782) [`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Allow organizations to create application roles and use their organization roles for shared applications when the owner enables organization custom roles.
+
+- Updated dependencies [[`ddafcc57a870e4c56a83b819f6dffe80f53eecd8`](https://github.com/wso2/identity-apps/commit/ddafcc57a870e4c56a83b819f6dffe80f53eecd8)]:
+  - @wso2is/admin.core.v1@2.65.2
+  - @wso2is/admin.extensions.v1@2.44.4
+  - @wso2is/admin.roles.v2@2.27.389
+  - @wso2is/i18n@2.63.7
+
+## 2.46.2
+
+### Patch Changes
+
+- [#10903](https://github.com/wso2/identity-apps/pull/10903) [`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Add Authsignal local authenticator tile to the connections page and its icon to the login page
+
+- Updated dependencies [[`29e749fba7d2b4ea7a377eee34b86cd014edab4e`](https://github.com/wso2/identity-apps/commit/29e749fba7d2b4ea7a377eee34b86cd014edab4e)]:
+  - @wso2is/admin.connections.v1@2.44.0
+  - @wso2is/admin.identity-providers.v1@2.30.0
+  - @wso2is/i18n@2.62.1
+
 ## 2.46.1
 
 ### Patch Changes

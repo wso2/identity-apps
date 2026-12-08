@@ -1,5 +1,43 @@
 # @wso2is/myaccount
 
+## 4.6.4
+
+### Patch Changes
+
+- [#11022](https://github.com/wso2/identity-apps/pull/11022) [`389cbace811bacb0659b4f7c12f9d4a619a74074`](https://github.com/wso2/identity-apps/commit/389cbace811bacb0659b4f7c12f9d4a619a74074) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Keep the values of hidden sub-attributes when updating complex multi-valued attributes in the user profile.
+
+## 4.6.3
+
+### Patch Changes
+
+- [#10968](https://github.com/wso2/identity-apps/pull/10968) [`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Improve the login page background image: validate the image URL, cover the viewport on long pages, and apply the background styles only when an image is set
+
+- Updated dependencies [[`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548)]:
+  - @wso2is/common.branding.v1@2.31.1
+
+## 4.6.2
+
+### Patch Changes
+
+- [#10933](https://github.com/wso2/identity-apps/pull/10933) [`a3175ece261531487da7e0c0972396b914e44037`](https://github.com/wso2/identity-apps/commit/a3175ece261531487da7e0c0972396b914e44037) Thanks [@JayaShakthi97](https://github.com/JayaShakthi97)! - Add the `[myaccount.personal_info] hidden_attributes` config to hide attributes from the My Account profile, such as Enterprise attributes in migrated environments that duplicate a core attribute
+
+## 4.6.1
+
+### Patch Changes
+
+- [#10941](https://github.com/wso2/identity-apps/pull/10941) [`b86c49e061f718e50e84136d6a29baa1efeba9bc`](https://github.com/wso2/identity-apps/commit/b86c49e061f718e50e84136d6a29baa1efeba9bc) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Remove the user store domain from generated device names in the device lists
+
+## 4.6.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/i18n@2.63.0
+
 ## 4.5.3
 
 ### Patch Changes

@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2020-2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2020-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -16,12 +16,14 @@
  * under the License.
  */
 
+import { APIResourceCategories } from "@wso2is/admin.api-resources.v2/constants/api-resources-constants";
 import { IdentityAppsError } from "@wso2is/core/errors";
 
 export const APPLICATION_DOMAIN: string = "Application/";
 export const INTERNAL_DOMAIN: string = "Internal";
 const ROLE_VIEW_PATH: string = "/roles/";
 export const DOMAIN_SEPARATOR: string = "/";
+export const APPLICATION_ROLES_PAGE_SIZE: number = 100;
 
 /**
  * Role audience interface.
@@ -106,6 +108,15 @@ export class RoleConstants {
      * Property key for shared role.
      */
     public static readonly IS_SHARED_ROLE: string = "isSharedRole";
+
+    /**
+     * Management API resource types, which are not available in organizations.
+     */
+    public static readonly ORGANIZATION_RESTRICTED_API_RESOURCE_TYPES: string[] = [
+        APIResourceCategories.TENANT,
+        APIResourceCategories.SYSTEM,
+        APIResourceCategories.CONSOLE_FEATURE
+    ];
 
     /**
      * Key word for impersonation role.

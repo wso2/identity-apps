@@ -1,5 +1,105 @@
 # @wso2is/identity-apps-core
 
+## 5.12.9
+
+### Patch Changes
+
+- [#11035](https://github.com/wso2/identity-apps/pull/11035) [`814c9ef5f5abda6f87c60a1a87c57e7d0bb0cd9e`](https://github.com/wso2/identity-apps/commit/814c9ef5f5abda6f87c60a1a87c57e7d0bb0cd9e) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Return HTTP 500 instead of 404 from the login page when the preference API call fails
+
+## 5.12.8
+
+### Patch Changes
+
+- [#10986](https://github.com/wso2/identity-apps/pull/10986) [`7875f0fc4e1e6eec0c02496a8f02257a9e5c212e`](https://github.com/wso2/identity-apps/commit/7875f0fc4e1e6eec0c02496a8f02257a9e5c212e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add application level text customization support for branding
+
+- Updated dependencies [[`7875f0fc4e1e6eec0c02496a8f02257a9e5c212e`](https://github.com/wso2/identity-apps/commit/7875f0fc4e1e6eec0c02496a8f02257a9e5c212e)]:
+  - @wso2is/common.branding.v1@2.32.0
+
+## 5.12.7
+
+### Patch Changes
+
+- [#11006](https://github.com/wso2/identity-apps/pull/11006) [`64be880cd151bb64c971a5824e1fa5c69e91239f`](https://github.com/wso2/identity-apps/commit/64be880cd151bb64c971a5824e1fa5c69e91239f) Thanks [@hwupathum](https://github.com/hwupathum)! - Bump commons-codec to 1.23.0.wso2v1
+
+## 5.12.6
+
+### Patch Changes
+
+- [#10995](https://github.com/wso2/identity-apps/pull/10995) [`9b525470d8c97f5c05fd2bd0baecb60234a48ffb`](https://github.com/wso2/identity-apps/commit/9b525470d8c97f5c05fd2bd0baecb60234a48ffb) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Show a waiting message during organization onboarding provisioning, and switch to a longer-wait message when it takes more than five seconds.
+
+## 5.12.5
+
+### Patch Changes
+
+- [#10977](https://github.com/wso2/identity-apps/pull/10977) [`9657b946d8e7949c65d445f80bff09c063317393`](https://github.com/wso2/identity-apps/commit/9657b946d8e7949c65d445f80bff09c063317393) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Show the remaining login attempts in the login failure message when enabled for the authentication endpoint
+
+## 5.12.4
+
+### Patch Changes
+
+- [#10980](https://github.com/wso2/identity-apps/pull/10980) [`28d8636f5f87ab5682de3c9e48f7de75e2093ed3`](https://github.com/wso2/identity-apps/commit/28d8636f5f87ab5682de3c9e48f7de75e2093ed3) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Retry the identity apps core release that failed at the Nexus staging step
+
+## 5.12.3
+
+### Patch Changes
+
+- [#10978](https://github.com/wso2/identity-apps/pull/10978) [`bd875219f325a07d3eddfba47b6afb224435b88b`](https://github.com/wso2/identity-apps/commit/bd875219f325a07d3eddfba47b6afb224435b88b) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Retry the identity apps core release that failed at the Nexus staging step
+
+## 5.12.2
+
+### Patch Changes
+
+- [#10973](https://github.com/wso2/identity-apps/pull/10973) [`37fb2a2bcbe49114f15157be571f52bf5f14fff7`](https://github.com/wso2/identity-apps/commit/37fb2a2bcbe49114f15157be571f52bf5f14fff7) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Release the login page background image changes of the identity apps core
+
+## 5.12.1
+
+### Patch Changes
+
+- [#10968](https://github.com/wso2/identity-apps/pull/10968) [`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Improve the login page background image: validate the image URL, cover the viewport on long pages, and apply the background styles only when an image is set
+
+- Updated dependencies [[`54281cb05440f618afaff041165ddbaf706ce548`](https://github.com/wso2/identity-apps/commit/54281cb05440f618afaff041165ddbaf706ce548)]:
+  - @wso2is/common.branding.v1@2.31.1
+
+## 5.12.0
+
+### Minor Changes
+
+- [#10957](https://github.com/wso2/identity-apps/pull/10957) [`d8b50047ec71a0c4ae8969cb8c84e100206db208`](https://github.com/wso2/identity-apps/commit/d8b50047ec71a0c4ae8969cb8c84e100206db208) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add support for configuring a background image for the login pages through the branding theme
+
+### Patch Changes
+
+- Updated dependencies [[`d8b50047ec71a0c4ae8969cb8c84e100206db208`](https://github.com/wso2/identity-apps/commit/d8b50047ec71a0c4ae8969cb8c84e100206db208)]:
+  - @wso2is/common.branding.v1@2.31.0
+
+## 5.11.2
+
+### Patch Changes
+
+- [#10964](https://github.com/wso2/identity-apps/pull/10964) [`0d6428ff1a37fbf6c11edf3c0109582f6682f2a2`](https://github.com/wso2/identity-apps/commit/0d6428ff1a37fbf6c11edf3c0109582f6682f2a2) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Stop sending the cdsProfile claim from the self registration process page
+
+## 5.11.1
+
+### Patch Changes
+
+- [#10507](https://github.com/wso2/identity-apps/pull/10507) [`877595f63f3b3ab214ca90df7fa56a2be08fd08b`](https://github.com/wso2/identity-apps/commit/877595f63f3b3ab214ca90df7fa56a2be08fd08b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Pass the anonymous profile tracker in self registration and on each request that continues a registration flow
+
+## 5.11.0
+
+### Minor Changes
+
+- [#10930](https://github.com/wso2/identity-apps/pull/10930) [`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Add self device registration through the device registration flow
+
+## 5.10.0
+
+### Minor Changes
+
+- [#10921](https://github.com/wso2/identity-apps/pull/10921) [`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Add the profile update screen to text branding
+
+### Patch Changes
+
+- Updated dependencies [[`dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe`](https://github.com/wso2/identity-apps/commit/dce2d82d3bc8d296bbaafb0c186bb796f9d47cfe)]:
+  - @wso2is/common.branding.v1@2.30.0
+
 ## 5.9.1
 
 ### Patch Changes

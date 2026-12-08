@@ -1,5 +1,101 @@
 # @wso2is/admin.users.v1
 
+## 2.39.23
+
+### Patch Changes
+
+- [#11022](https://github.com/wso2/identity-apps/pull/11022) [`389cbace811bacb0659b4f7c12f9d4a619a74074`](https://github.com/wso2/identity-apps/commit/389cbace811bacb0659b4f7c12f9d4a619a74074) Thanks [@ManadaHerath](https://github.com/ManadaHerath)! - Keep the values of hidden sub-attributes when updating complex multi-valued attributes in the user profile.
+
+## 2.39.22
+
+### Patch Changes
+
+- Updated dependencies [[`6e6779238cf82d6235be7f81c3f516a4cb891ad5`](https://github.com/wso2/identity-apps/commit/6e6779238cf82d6235be7f81c3f516a4cb891ad5)]:
+  - @wso2is/admin.cds.v1@1.14.4
+
+## 2.39.21
+
+### Patch Changes
+
+- Updated dependencies [[`b5952d93f17113150efa8c839aa772153217bfa0`](https://github.com/wso2/identity-apps/commit/b5952d93f17113150efa8c839aa772153217bfa0)]:
+  - @wso2is/admin.cds.v1@1.14.3
+
+## 2.39.20
+
+### Patch Changes
+
+- Updated dependencies [[`1f9807de8d8df795eda84637e185900fa74a4fc8`](https://github.com/wso2/identity-apps/commit/1f9807de8d8df795eda84637e185900fa74a4fc8)]:
+  - @wso2is/admin.cds.v1@1.14.2
+
+## 2.39.19
+
+### Patch Changes
+
+- Updated dependencies [[`e8e6a3e2b51a7f01014f05165c0470ec46c23046`](https://github.com/wso2/identity-apps/commit/e8e6a3e2b51a7f01014f05165c0470ec46c23046)]:
+  - @wso2is/admin.cds.v1@1.14.1
+  - @wso2is/admin.core.v1@2.65.3
+
+## 2.39.18
+
+### Patch Changes
+
+- [#10904](https://github.com/wso2/identity-apps/pull/10904) [`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b) Thanks [@SujanSanjula96](https://github.com/SujanSanjula96)! - Add an option to get and set the CDS status with the Identity Server configuration API
+
+- Updated dependencies [[`52fdffe8a4a20198ef8dd96454b114bc549fc09b`](https://github.com/wso2/identity-apps/commit/52fdffe8a4a20198ef8dd96454b114bc549fc09b)]:
+  - @wso2is/admin.cds.v1@1.14.0
+  - @wso2is/admin.core.v1@2.65.1
+
+## 2.39.17
+
+### Patch Changes
+
+- Updated dependencies [[`b78983d1bc38f56b7cdfb2911f468d1b7a15f053`](https://github.com/wso2/identity-apps/commit/b78983d1bc38f56b7cdfb2911f468d1b7a15f053)]:
+  - @wso2is/admin.cds.v1@1.13.0
+  - @wso2is/i18n@2.63.6
+
+## 2.39.16
+
+### Patch Changes
+
+- Updated dependencies [[`b0382d941b22097e3bf5d8b2ba02a9818610fc94`](https://github.com/wso2/identity-apps/commit/b0382d941b22097e3bf5d8b2ba02a9818610fc94)]:
+  - @wso2is/admin.cds.v1@1.12.1
+  - @wso2is/i18n@2.63.4
+
+## 2.39.15
+
+### Patch Changes
+
+- [#10941](https://github.com/wso2/identity-apps/pull/10941) [`b86c49e061f718e50e84136d6a29baa1efeba9bc`](https://github.com/wso2/identity-apps/commit/b86c49e061f718e50e84136d6a29baa1efeba9bc) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Remove the user store domain from generated device names in the device lists
+
+- Updated dependencies [[`b86c49e061f718e50e84136d6a29baa1efeba9bc`](https://github.com/wso2/identity-apps/commit/b86c49e061f718e50e84136d6a29baa1efeba9bc)]:
+  - @wso2is/admin.devices.v1@0.1.3
+
+## 2.39.14
+
+### Patch Changes
+
+- Updated dependencies [[`08bb30e3e35955629b420cb9bb77f34ffc9665ec`](https://github.com/wso2/identity-apps/commit/08bb30e3e35955629b420cb9bb77f34ffc9665ec)]:
+  - @wso2is/admin.cds.v1@1.12.0
+  - @wso2is/i18n@2.63.2
+
+## 2.39.13
+
+### Patch Changes
+
+- Updated dependencies [[`9c9ca42e64d953c78eef13cb70f090fc974a60b8`](https://github.com/wso2/identity-apps/commit/9c9ca42e64d953c78eef13cb70f090fc974a60b8)]:
+  - @wso2is/admin.cds.v1@1.11.0
+  - @wso2is/i18n@2.63.1
+
+## 2.39.12
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/admin.flows.v1@1.3.0
+  - @wso2is/admin.flow-builder-core.v1@0.18.0
+  - @wso2is/admin.core.v1@2.65.0
+  - @wso2is/i18n@2.63.0
+
 ## 2.39.11
 
 ### Patch Changes

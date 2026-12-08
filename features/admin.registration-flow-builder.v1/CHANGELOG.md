@@ -1,5 +1,20 @@
 # @wso2is/admin.registration-flow-builder.v1
 
+## 0.16.5
+
+### Patch Changes
+
+- [#10939](https://github.com/wso2/identity-apps/pull/10939) [`5f51f2e777f7e9e6657d27d97bc4301cc74dccf3`](https://github.com/wso2/identity-apps/commit/5f51f2e777f7e9e6657d27d97bc4301cc74dccf3) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Use the email as the username in the registration flow templates when the username must be an email
+
+## 0.16.4
+
+### Patch Changes
+
+- Updated dependencies [[`46fff723a942f682784140f5042679959d9c8c9e`](https://github.com/wso2/identity-apps/commit/46fff723a942f682784140f5042679959d9c8c9e)]:
+  - @wso2is/admin.flows.v1@1.3.0
+  - @wso2is/admin.flow-builder-core.v1@0.18.0
+  - @wso2is/admin.core.v1@2.65.0
+
 ## 0.16.3
 
 ### Patch Changes

@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -23,58 +23,33 @@ import useRequest, {
 } from "@wso2is/admin.core.v1/hooks/use-request";
 import { store } from "@wso2is/admin.core.v1/store";
 import { HttpMethods } from "@wso2is/core/models";
-import { RoleAudienceTypes } from "../constants/role-constants";
-import { RolesV2ResponseInterface } from "../models/roles";
+import DeviceRegistrationFlowConstants from "../constants/device-registration-flow-constants";
 
 /**
- * Hook to get application roles by audience using SCIM2 Roles V3 API.
+ * Hook to get the configured device registration flow.
  *
- * @param audience - The audience type.
- * @param appId - The application ID.
- * @param before - Before link.
- * @param after - After link.
- * @param limit - Limit.
- * @param excludedAttributes - Attributes to exclude from the response.
  * @param shouldFetch - Should fetch the data.
  * @returns SWR response object containing the data, error, isLoading, isValidating, mutate.
  */
-const useGetApplicationRolesByAudienceV3 = <Data = RolesV2ResponseInterface, Error = RequestErrorInterface>(
-    audience: string,
-    appId: string,
-    before?: string,
-    after?: string,
-    limit?: number,
-    excludedAttributes?: string,
+const useGetDeviceRegistrationFlow = <Data = any, Error = RequestErrorInterface>(
     shouldFetch: boolean = true
 ): RequestResultInterface<Data, Error> => {
-
-    const filter: string = audience === RoleAudienceTypes.APPLICATION
-        ? `audience.value eq ${ appId }`
-        : `audience.type eq ${ audience.toLowerCase() }`;
-
     const requestConfig: RequestConfigInterface = {
         headers: {
             Accept: "application/json",
             "Content-Type": "application/json"
         },
         method: HttpMethods.GET,
-        params: {
-            after,
-            before,
-            excludedAttributes,
-            filter,
-            limit
-        },
-        url: `${ store.getState().config.endpoints.rolesV3 }`
+        url: `${store.getState().config.endpoints.deviceRegistrationFlow}?flowType=${
+            DeviceRegistrationFlowConstants.DEVICE_REGISTRATION_FLOW_TYPE}`
     };
 
     const { data, error, isLoading, isValidating, mutate } = useRequest<Data, Error>(
-        shouldFetch ? requestConfig : null,
-        { shouldRetryOnError: false }
+        shouldFetch ? requestConfig : null
     );
 
     return {
-        data,
+        data: data as Data,
         error,
         isLoading,
         isValidating,
@@ -82,4 +57,4 @@ const useGetApplicationRolesByAudienceV3 = <Data = RolesV2ResponseInterface, Err
     };
 };
 
-export default useGetApplicationRolesByAudienceV3;
+export default useGetDeviceRegistrationFlow;

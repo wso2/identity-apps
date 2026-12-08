@@ -965,7 +965,8 @@ export const URLInput: FunctionComponent<URLInputPropsInterface> = (
                 ) }
                 { urlState && splitURLState(urlState).map((url: string) => {
                     if (url !== "") {
-                        const isRegexWrapper: boolean = isSingleRegexValue(url);
+                        // A stored regex is shown as a chip, with or without parentheses.
+                        const isRegexWrapper: boolean = /^regexp=.+$/.test(url.trim());
 
                         if (skipValidation || skipInternalValidation || isRegexWrapper) {
                             return (
