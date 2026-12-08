@@ -172,5 +172,10 @@
         <%
             }
         %>
+
+        <script src="util/form-submit-guard.js"></script>
+        <script type="text/javascript">
+            FormSubmitGuard.guard("pin_form");
+        </script>
     </body>
 </html>

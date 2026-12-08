@@ -184,8 +184,11 @@
         <jsp:include page="includes/footer.jsp"/>
     <% } %>
 
+    <script src="util/form-submit-guard.js"></script>
     <script>
         $('select.dropdown').dropdown();
+
+        FormSubmitGuard.guard("profile");
     </script>
 
 </body>

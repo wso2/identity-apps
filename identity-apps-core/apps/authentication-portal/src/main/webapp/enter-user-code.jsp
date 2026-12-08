@@ -102,7 +102,6 @@
                         <div class="column align-right buttons">
                             <button
                                     type="submit"
-                                    onclick="submitCredentials(event)"
                                     class="ui primary large fluid button"
                                     role="button">
                                 <%=AuthenticationEndpointUtil.i18n(resourceBundle, "continue")%>
@@ -138,7 +137,10 @@
     <jsp:include page="includes/footer.jsp"/>
     <% } %>
 
+    <script src="util/form-submit-guard.js"></script>
     <script type="text/javascript">
+        FormSubmitGuard.guard("loginForm");
+
         var userCode;
 
         function loadFunc() {

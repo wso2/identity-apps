@@ -246,6 +246,7 @@
             <jsp:include page="includes/footer.jsp"/>
         <% } %>
 
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
             var checkbox = $("#checkbox");
             var continueBtn = $("#continue");
@@ -262,6 +263,7 @@
 
             $(document).ready(function() {
                 checkbox.prop('checked',false);
+                FormSubmitGuard.guard("pin_form");
                 continueBtn.click(function() {
                     document.getElementById("ENABLE_TOTP").value = 'true';
                     pinForm.submit();

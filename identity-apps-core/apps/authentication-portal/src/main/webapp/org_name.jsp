@@ -151,7 +151,7 @@
                         <% if (isOrgDiscoveryEnabled) { %>
                             <div class="ui horizontal divider"><%= i18n(resourceBundle, customText, "or")%></div>
                             <div class="social-login blurring social-dimmer">
-                                <input type="submit" id="discoveryButton" onclick="promptDiscovery();" class="ui primary basic button link-button"
+                                <input type="submit" id="discoveryButton" onclick="promptDiscovery(); return false;" class="ui primary basic button link-button"
                                     value="<%= i18n(resourceBundle, customText, "provide.email.address")%>">
                             </div>
                         <% } %>
@@ -192,7 +192,10 @@
         <%
             }
         %>
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
+
+            FormSubmitGuard.guard("pin_form");
 
             function goBack() {
                 window.history.back();
@@ -200,7 +203,7 @@
 
             function promptDiscovery() {
                 document.getElementById("ORG_NAME").disabled = true;
-                document.getElementById("pin_form").submit();
+                $("#pin_form").submit();
             }
 
             function submitOrgName() {
@@ -211,7 +214,7 @@
                 }
 
                 document.getElementById("prompt").remove();
-                document.getElementById("pin_form").submit();
+                $("#pin_form").submit();
             }
 
             // Function to show error message when organization name is empty.
