@@ -78,8 +78,7 @@ const ConsoleRolesEdit: FunctionComponent<ConsoleRolesEditPropsInterface> = (
     const { isLoading, roleObject, onRoleUpdate, defaultActiveIndex, isReadOnly: isReadOnlyProp } = props;
 
     const { t } = useTranslation();
-    const { isSuperOrganization, isFirstLevelOrganization, isSubOrganization, organizationType } =
-        useGetCurrentOrganizationType();
+    const { isFirstLevelOrganization, organizationType } = useGetCurrentOrganizationType();
 
     const userRolesFeatureConfig: FeatureAccessConfigInterface = useSelector(
         (state: AppState) => state?.config?.ui?.features?.userRoles
@@ -184,11 +183,7 @@ const ConsoleRolesEdit: FunctionComponent<ConsoleRolesEditPropsInterface> = (
                     </ResourceTab.Pane>
                 )
             },
-            (
-                isSuperOrganization() ||
-                (isFirstLevelOrganization() && !isPrivilegedUsersInConsoleSettingsEnabled)
-                || isSubOrganization()
-            ) && {
+            {
                 menuItem: t("roles:edit.menuItems.groups"),
                 render: () => (
                     <ResourceTab.Pane controlledSegmentation attached={ false }>

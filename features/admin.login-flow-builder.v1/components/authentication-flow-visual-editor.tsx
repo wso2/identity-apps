@@ -549,17 +549,17 @@ const AuthenticationFlowVisualEditor: FunctionComponent<AuthenticationFlowVisual
     }, [ isPasskeyProgressiveEnrollmentEnabled, authenticationSequence?.steps ]);
 
     useEffect(() => {
-        const isIdentifierFirstAsFirstFactorOption: boolean = !!authenticationSequence?.steps[0]?.options.find(
+        const isIdentifierFirstAsFirstFactorOption: boolean = !!authenticationSequence?.steps?.[0]?.options.find(
             (authenticator: AuthenticatorInterface) =>
                 authenticator?.authenticator === LocalAuthenticatorConstants.AUTHENTICATOR_NAMES
                     .IDENTIFIER_FIRST_AUTHENTICATOR_NAME
         );
-        const isSharedUserIdentifierAsFirstFactorOption: boolean = !!authenticationSequence?.steps[0]?.options.find(
+        const isSharedUserIdentifierAsFirstFactorOption: boolean = !!authenticationSequence?.steps?.[0]?.options.find(
             (authenticator: AuthenticatorInterface) =>
                 authenticator?.authenticator === LocalAuthenticatorConstants.AUTHENTICATOR_NAMES
                     .SHARED_USER_IDENTIFIER_AUTHENTICATOR_NAME
         );
-        const isTOTPAsSecondFactorOption: boolean = !!authenticationSequence?.steps[1]?.options.find(
+        const isTOTPAsSecondFactorOption: boolean = !!authenticationSequence?.steps?.[1]?.options.find(
             (authenticator: AuthenticatorInterface) =>
                 authenticator?.authenticator === LocalAuthenticatorConstants.AUTHENTICATOR_NAMES
                     .TOTP_AUTHENTICATOR_NAME

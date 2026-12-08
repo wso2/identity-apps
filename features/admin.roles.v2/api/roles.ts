@@ -191,28 +191,6 @@ export const getRoleById = (roleId: string): Promise<any> => {
 };
 
 /**
- * Retrieve Role details for a give role id using SCIM2 Roles V3 API.
- *
- * @param roleId - role id to retrieve role details
- */
-export const getRoleByIdV3 = (roleId: string): Promise<any> => {
-    const requestConfig: RequestConfigInterface = {
-        headers: {
-            "Content-Type": "application/json"
-        },
-        method: HttpMethods.GET,
-        url: store.getState().config.endpoints.rolesV3 + "/" + roleId
-    };
-
-    return httpClient(requestConfig)
-        .then((response: AxiosResponse) => {
-            return Promise.resolve(response);
-        }).catch((error: AxiosError<HttpErrorResponseDataInterface>) => {
-            return Promise.reject(error);
-        });
-};
-
-/**
  * Retrieve Role details for a given role id.
  *
  * @param roleId - role id to retrieve role details

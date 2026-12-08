@@ -734,6 +734,7 @@ export interface ApplicationsNS {
                                 secondFactorDisabled: string;
                                 secondFactorDisabledDueToProxyMode: string;
                                 secondFactorDisabledInFirstStep: string;
+                                unlistedConnectionHint: string;
                                 backupCodesDisabled: string;
                                 backupCodesDisabledInFirstStep: string;
                                 authenticatorDisabled: string;

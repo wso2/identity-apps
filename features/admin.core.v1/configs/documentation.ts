@@ -574,8 +574,6 @@ export const DocumentationLinks: DocumentationLinksInterface = {
                 learnMore: documentationBaseUrl + "/guides/users/onboard-users/#onboard-multiple-users"
             },
             collaboratorAccounts: {
-                adminSettingsLearnMore: documentationBaseUrl
-                    + "/guides/users/manage-collaborators/#assign-admin-privileges-to-users",
                 learnMore: documentationBaseUrl + "/guides/users/manage-collaborators/",
                 roles: {
                     learnMore: documentationBaseUrl + "/references/user-management/user-roles/"
