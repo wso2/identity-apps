@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.11
+
+### Patch Changes
+
+- [#10937](https://github.com/wso2/identity-apps/pull/10937) [`0d56284212cfc99f1541aaddbfdcd0c90c87cef4`](https://github.com/wso2/identity-apps/commit/0d56284212cfc99f1541aaddbfdcd0c90c87cef4) Thanks [@pavinduLakshan](https://github.com/pavinduLakshan)! - Prevent double form submission in authentication portal pages
+
 ## 5.12.10
 
 ### Patch Changes
