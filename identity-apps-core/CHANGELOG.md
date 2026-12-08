@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.9
+
+### Patch Changes
+
+- [#11035](https://github.com/wso2/identity-apps/pull/11035) [`814c9ef5f5abda6f87c60a1a87c57e7d0bb0cd9e`](https://github.com/wso2/identity-apps/commit/814c9ef5f5abda6f87c60a1a87c57e7d0bb0cd9e) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Return HTTP 500 instead of 404 from the login page when the preference API call fails
+
 ## 5.12.8
 
 ### Patch Changes
