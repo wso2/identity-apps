@@ -515,7 +515,7 @@ importers:
         specifier: ^2.63.8
         version: link:../../modules/i18n
       '@wso2is/react-components':
-        specifier: ^2.10.7
+        specifier: ^2.10.8
         version: link:../../modules/react-components
       axios:
         specifier: 1.20.0
@@ -672,7 +672,7 @@ importers:
         specifier: ^2.63.0
         version: link:../../modules/i18n
       '@wso2is/react-components':
-        specifier: ^2.10.1
+        specifier: ^2.10.8
         version: link:../../modules/react-components
       '@wso2is/theme':
         specifier: workspace:^

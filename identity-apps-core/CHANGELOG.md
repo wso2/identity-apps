@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.10
+
+### Patch Changes
+
+- [#11010](https://github.com/wso2/identity-apps/pull/11010) [`b4642eed0f244bb6f87a562af85c98995d1b368a`](https://github.com/wso2/identity-apps/commit/b4642eed0f244bb6f87a562af85c98995d1b368a) Thanks [@AmshikaH](https://github.com/AmshikaH)! - Align the special character check in the password validation indicators with the server rule
+
 ## 5.12.9
 
 ### Patch Changes
