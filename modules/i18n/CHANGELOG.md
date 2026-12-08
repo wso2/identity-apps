@@ -1,5 +1,11 @@
 # @wso2is/i18n
 
+## 2.63.9
+
+### Patch Changes
+
+- [#11040](https://github.com/wso2/identity-apps/pull/11040) [`8d540e99b6a060bfb1362317aed1bb9927ee78e3`](https://github.com/wso2/identity-apps/commit/8d540e99b6a060bfb1362317aed1bb9927ee78e3) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Remove the Export option from the customer data profile page
+
 ## 2.63.8
 
 ### Patch Changes
