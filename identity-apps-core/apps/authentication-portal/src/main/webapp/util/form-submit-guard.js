@@ -22,8 +22,7 @@
  * Usage: FormSubmitGuard.guard(form, { validate: function () { return true; } });
  *
  * - The flag is stored in form.dataset.submitted and is set only after validation passes.
- * - The flag is cleared when the page is restored from the back-forward cache, and after a timeout so that a
- *   submission that was stopped or stalled (e.g. the user pressed Esc) can be retried.
+ * - The flag is cleared when the page is restored from the back-forward cache.
  * - When jQuery is available the handler is bound through jQuery, so submissions triggered with
  *   $(form).submit() are guarded as well. Native form.submit() calls skip submit handlers and must not be used
  *   on guarded forms.
@@ -31,14 +30,9 @@
 var FormSubmitGuard = (function (window, document) {
     "use strict";
 
-    var RESET_TIMEOUT_MS = 15000;
     var guardedForms = [];
 
     function release(form) {
-        if (form._submitGuardTimer) {
-            clearTimeout(form._submitGuardTimer);
-            form._submitGuardTimer = null;
-        }
         delete form.dataset.submitted;
     }
 
@@ -67,9 +61,6 @@ var FormSubmitGuard = (function (window, document) {
                 return false;
             }
             form.dataset.submitted = "true";
-            form._submitGuardTimer = setTimeout(function () {
-                release(form);
-            }, RESET_TIMEOUT_MS);
         };
 
         if (window.jQuery) {
