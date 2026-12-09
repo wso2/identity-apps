@@ -22,6 +22,9 @@ import React, { FC, ReactElement, memo, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import ExecutionMinimal from "./execution-minimal";
 import useAuthenticationFlowBuilderCore from "../../../../hooks/use-authentication-flow-builder-core-context";
+import useAuthsignalActionCodeValidation, {
+    AUTHSIGNAL_ACTION_CODE_META_KEY
+} from "../../../../hooks/use-authsignal-action-code-validation";
 import useDeviceRegistrationValidation from "../../../../hooks/use-device-registration-validation";
 import useValidationStatus from "../../../../hooks/use-validation-status";
 import { Action } from "../../../../models/elements";
@@ -58,6 +61,11 @@ const Execution: FC<ExecutionPropsInterface> = memo(({
     const phase: string | undefined = (data?.action as Action)?.executor?.meta?.phase;
 
     useDeviceRegistrationValidation(id, executorName);
+    useAuthsignalActionCodeValidation(
+        id,
+        executorName,
+        (data?.action as Action)?.executor?.meta?.[ AUTHSIGNAL_ACTION_CODE_META_KEY ] as string
+    );
 
     const allowedResourceTypes: string[] = useMemo(
         () => resolveExecutionAllowedResourceTypes(executorName, phase),

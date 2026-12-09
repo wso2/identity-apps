@@ -118,9 +118,13 @@ export const flows: flowsNS = {
         executions: {
             authsignal: {
                 actionCode: {
-                    hint: "Action code of the flow in the Authsignal Portal. Leave empty to use the action code set in the Authsignal connector settings.",
-                    label: "Action code (optional)",
-                    placeholder: "Enter the Authsignal action code, e.g. sign-in"
+                    hint: "Action code of the flow in the Authsignal Portal. Each Authsignal node must set its own action code.",
+                    label: "Action code",
+                    placeholder: "Enter the Authsignal action code, e.g. sign-up",
+                    validation: {
+                        required: "Action code is required.",
+                        requiredNotification: "Set the action code of the Authsignal step."
+                    }
                 },
                 description: "Configure the Authsignal flow that runs at this step."
             },
