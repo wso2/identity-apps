@@ -61,6 +61,8 @@ const AuthsignalProperties: FunctionComponent<AuthsignalPropertiesPropsInterface
                 key={ resource?.id }
                 fullWidth
                 required
+                // The Oxygen text field renders its own label, which needs the required marker separately.
+                InputLabelProps={ { required: true } }
                 size="small"
                 label={ t("flows:core.executions.authsignal.actionCode.label") }
                 placeholder={ t("flows:core.executions.authsignal.actionCode.placeholder") }
