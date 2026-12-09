@@ -129,6 +129,10 @@ export interface flowsNS {
                     hint: string;
                     label: string;
                     placeholder: string;
+                    validation: {
+                        required: string;
+                        requiredNotification: string;
+                    };
                 };
                 description: string;
             };
