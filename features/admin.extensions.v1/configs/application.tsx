@@ -367,12 +367,9 @@ export const applicationConfig: ApplicationConfig = {
                         <p>
                             { " " }
                             Do not have a user account?{ " " }<a
-                                onClick={ () => {
-                                    window.open(AppConstants.getClientOrigin()
-                                    + AppConstants.getPaths().get("USERS"),
-                                    "",
-                                    "noopener");
-                                } }
+                                href={ AppConstants.getClientOrigin() + AppConstants.getPaths().get("USERS") }
+                                target="_blank"
+                                rel="noopener"
                                 className="external-link link pointing primary"
                             >Create Account <Icon name="external"/></a>
                         </p>

@@ -58,9 +58,9 @@ const EmailOTP: FunctionComponent<EmailOTPInterface> = (props: EmailOTPInterface
 
                     <div className="ui divider hidden" />
                     <div className="align-right buttons">
-                        <a className="ui button secondary" id="resend">
+                        <span className="ui button secondary" id="resend">
                             Resend Code
-                        </a>
+                        </span>
                         <input
                             type="button"
                             name="authenticate"

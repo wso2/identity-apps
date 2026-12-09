@@ -20,7 +20,6 @@ import Alert from "@oxygen-ui/react/Alert";
 import { FeatureAccessConfigInterface, useRequiredScopes } from "@wso2is/access-control";
 import { ProfileListItem } from "@wso2is/admin.cds.v1";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
-import { history } from "@wso2is/admin.core.v1/helpers/history";
 import { AppState, store } from "@wso2is/admin.core.v1/store";
 import { UserDevices } from "@wso2is/admin.devices.v1";
 import { SCIMConfigs } from "@wso2is/admin.extensions.v1/configs/scim";
@@ -43,6 +42,7 @@ import { AxiosError } from "axios";
 import React, { FunctionComponent, ReactElement, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { Dispatch } from "redux";
 import { Divider, Grid, TabProps } from "semantic-ui-react";
 import { ShareUserForm } from "./share-user-form";
@@ -245,16 +245,15 @@ export const EditUser: FunctionComponent<EditUserPropsInterface> = (
                         >
                             { t("customerDataService:profiles.linkedUser.info") }
                             { " " }
-                            <a
-                                role="button"
-                                style={ { cursor: "pointer", textDecoration: "underline" } }
-                                onClick={ (): void => history.push(
+                            <Link
+                                style={ { textDecoration: "underline" } }
+                                to={
                                     AppConstants.getPaths().get("PROFILE")?.replace(
                                         ":id", linkedCDSProfile.profile_id)
-                                ) }
+                                }
                             >
                                 { t("customerDataService:profiles.linkedUser.action") }
-                            </a>
+                            </Link>
                         </Alert>
                     ) }
                     <UserProfile

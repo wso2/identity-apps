@@ -112,11 +112,9 @@ const BasicAuthFragment: FunctionComponent<BasicAuthFragmentInterface> = (
 
                     <div className="buttons mt-2">
                         <div className="field external-link-container text-small">
-                            <a
-                                id="passwordRecoverLink"
-                            >
+                            <span className="preview-link" id="passwordRecoverLink">
                                 Forgot password?
-                            </a>
+                            </span>
                         </div>
                     </div>
 
@@ -153,16 +151,14 @@ const BasicAuthFragment: FunctionComponent<BasicAuthFragmentInterface> = (
                         <div className="mt-3 external-link-container text-small">
                             { i18n(CustomTextPreferenceConstants.TEXT_BUNDLE_KEYS.REGISTER_TEXT.MESSAGE,
                                 "Don't have an account? ") }
-                            <a
-                                target="_self"
+                            <span
                                 id="registerLink"
                                 className="clickable-link"
-                                rel="noopener noreferrer"
                                 data-testid="login-page-create-account-button"
                             >
                                 { i18n(CustomTextPreferenceConstants.TEXT_BUNDLE_KEYS.REGISTER_TEXT.REGISTER,
                                     "Register") }
-                            </a>
+                            </span>
                         </div>
                     </div>
                 </div>

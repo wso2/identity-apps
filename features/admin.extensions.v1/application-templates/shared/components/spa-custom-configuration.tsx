@@ -16,6 +16,7 @@
  * under the License.
  */
 
+import Link from "@oxygen-ui/react/Link";
 import { Config } from "@wso2is/admin.core.v1/configs/app";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
@@ -132,12 +133,17 @@ export const SPACustomConfiguration: FC<SPACustomConfigurationPropsInterface> = 
                         >
                             Use the following configurations to integrate your application with Asgardeo.
                             For more details on configurations, go to the
-                            <a
+                            <Link
+                                component="button"
+                                type="button"
+                                variant="inherit"
+                                underline="none"
+                                sx={ { "&:focus-visible": { outline: "auto" } } }
                                 className="link pointing"
                                 onClick={ onProtocolTabClick }
                             >
                                 Protocols
-                            </a> tab.
+                            </Link> tab.
                         </Trans>
                     </Heading>
                 </div>
@@ -206,12 +212,17 @@ export const SPACustomConfiguration: FC<SPACustomConfigurationPropsInterface> = 
                             }
                         >
                             Details on the server endpoints are available in the
-                            <a
+                            <Link
+                                component="button"
+                                type="button"
+                                variant="inherit"
+                                underline="none"
+                                sx={ { "&:focus-visible": { outline: "auto" } } }
                                 className="link pointing"
                                 onClick={ onServerEndpointConfigTabClick }
                             >
                                 Info
-                            </a> tab.
+                            </Link> tab.
                         </Trans>
                     </Heading>
                 </div>
