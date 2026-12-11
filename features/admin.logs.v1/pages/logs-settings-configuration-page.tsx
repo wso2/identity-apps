@@ -15,12 +15,16 @@
  * specific language governing permissions and limitations
  * under the License.
  */
+import { useRequiredScopes } from "@wso2is/access-control";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
 import { history } from "@wso2is/admin.core.v1/helpers/history";
+import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
+import { AppState } from "@wso2is/admin.core.v1/store";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import { PageLayout } from "@wso2is/react-components";
-import React, { FunctionComponent, ReactElement, useMemo } from "react";
+import React, { FunctionComponent, ReactElement, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 import useRemoteLogPublishingConfiguration from "../api/use-remote-log-publishing-configuration";
 import RemoteLoggingConfigForm from "../components/remote-logging-config-form";
 import { LogType } from "../models/remote-log-publishing";
@@ -32,6 +36,15 @@ const LogsSettingsConfigurationPage: FunctionComponent<LogsSettingsConfiguration
 }: LogsSettingsConfigurationPageInterface): ReactElement => {
 
     const { t } = useTranslation();
+    const featureConfig: FeatureConfigInterface = useSelector((state: AppState) => state.config.ui.features);
+    const hasRemoteLoggingReadPermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.read);
+
+    useEffect(() => {
+        if (!hasRemoteLoggingReadPermission) {
+            history.replace(AppConstants.getPaths().get("LOGS"));
+        }
+    }, [ hasRemoteLoggingReadPermission ]);
+
     const logType: LogType = useMemo(() => {
         const path: string[] = history.location.pathname.split("/");
         const actionType: string = path[path.length - 1];
@@ -49,11 +62,15 @@ const LogsSettingsConfigurationPage: FunctionComponent<LogsSettingsConfiguration
         data: logConfig,
         isLoading: islogConfigLoading,
         mutate: mutatelogConfig
-    } = useRemoteLogPublishingConfiguration(true, logType);
+    } = useRemoteLogPublishingConfiguration(hasRemoteLoggingReadPermission, logType);
 
     const handleBackButtonClick = (): void => {
         history.push(AppConstants.getPaths().get("LOG_SETTINGS"));
     };
+
+    if (!hasRemoteLoggingReadPermission) {
+        return null;
+    }
 
     return (
         <PageLayout

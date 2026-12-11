@@ -321,6 +321,10 @@ export interface FeatureConfigInterface {
      */
     auditLogs?: FeatureAccessConfigInterface
     /**
+     * Remote log publishing feature.
+     */
+    remoteLogging?: FeatureAccessConfigInterface;
+    /**
      * Event Configurations feature
      */
     eventConfiguration?: FeatureAccessConfigInterface;
