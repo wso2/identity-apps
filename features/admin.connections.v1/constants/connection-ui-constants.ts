@@ -425,6 +425,53 @@ export class ConnectionUIConstants {
      */
     public static readonly USER_ID_IN_CLAIMS: string = "IsUserIdInClaims";
 
+    /**
+     * Property keys and values for how an OIDC connection authenticates to the token endpoint.
+     */
+    public static readonly OIDC_CLIENT_AUTHENTICATION: {
+        /**
+         * Connection property holding the client authentication method.
+         */
+        METHOD_KEY: string;
+        /**
+         * Older connection property: when no method is set, `true` means `client_secret_basic`, anything else
+         * `client_secret_post`.
+         */
+        BASIC_AUTH_ENABLED_KEY: string;
+        /**
+         * Connection property holding the client secret.
+         */
+        CLIENT_SECRET_KEY: string;
+        /**
+         * Form-only field for where the client secret is sent. Never saved.
+         */
+        CLIENT_SECRET_METHOD_FIELD_KEY: string;
+        /**
+         * Form-only mechanism value that stands for both client secret methods. Never saved.
+         */
+        CLIENT_SECRET_MECHANISM: string;
+        METHODS: {
+            CLIENT_SECRET_BASIC: string;
+            CLIENT_SECRET_POST: string;
+            PRIVATE_KEY_JWT: string;
+            TLS_CLIENT_AUTH: string;
+            SELF_SIGNED_TLS_CLIENT_AUTH: string;
+        };
+    } = {
+            BASIC_AUTH_ENABLED_KEY: "IsBasicAuthEnabled",
+            CLIENT_SECRET_KEY: "ClientSecret",
+            CLIENT_SECRET_MECHANISM: "client_secret",
+            CLIENT_SECRET_METHOD_FIELD_KEY: "ClientSecretAuthenticationMethod",
+            METHODS: {
+                CLIENT_SECRET_BASIC: "client_secret_basic",
+                CLIENT_SECRET_POST: "client_secret_post",
+                PRIVATE_KEY_JWT: "private_key_jwt",
+                SELF_SIGNED_TLS_CLIENT_AUTH: "self_signed_tls_client_auth",
+                TLS_CLIENT_AUTH: "tls_client_auth"
+            },
+            METHOD_KEY: "ClientAuthenticationMethod"
+        };
+
     public static readonly SHOW_PREDEFINED_TEMPLATES_IN_EXPERT_MODE_SETUP: boolean = false;
 
     /**
