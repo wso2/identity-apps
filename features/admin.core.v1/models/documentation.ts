@@ -490,7 +490,6 @@ interface UsersDocumentationLinksInterface {
         learnMore: string;
     }
     collaboratorAccounts: {
-        adminSettingsLearnMore: string;
         learnMore: string;
         roles: {
             learnMore: string;

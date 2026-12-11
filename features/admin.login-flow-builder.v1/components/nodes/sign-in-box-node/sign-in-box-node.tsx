@@ -30,6 +30,7 @@ import Radio from "@oxygen-ui/react/Radio";
 import Tooltip from "@oxygen-ui/react/Tooltip";
 import Typography from "@oxygen-ui/react/Typography";
 import { PlusIcon } from "@oxygen-ui/react-icons";
+import { ApplicationManagementConstants } from "@wso2is/admin.applications.v1/constants/application-management";
 import {
     AuthenticationSequenceInterface,
     AuthenticatorInterface
@@ -38,6 +39,7 @@ import {
     FederatedAuthenticatorConstants
 } from "@wso2is/admin.connections.v1/constants/federated-authenticator-constants";
 import { LocalAuthenticatorConstants } from "@wso2is/admin.connections.v1/constants/local-authenticator-constants";
+import useUIConfig from "@wso2is/admin.core.v1/hooks/use-ui-configs";
 import { AuthenticatorLabels } from "@wso2is/admin.connections.v1/models/authenticators";
 import { GenericAuthenticatorInterface } from "@wso2is/admin.identity-providers.v1/models/identity-provider";
 import { OrganizationUtils } from "@wso2is/admin.organizations.v1/utils/organization";
@@ -198,6 +200,7 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
     } = data;
 
     const { t } = useTranslation();
+    const { UIConfig } = useUIConfig();
 
     const { applicationMetaData, updateVisualEditorFlowNodeMeta } = useAuthenticationFlow();
     const isAPIBasedAuthEnabled: boolean =
@@ -284,6 +287,44 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
     };
 
     /**
+     * Generate a fixed sign in option for a connection that the organization's connection list doesn't return,
+     * such as the platform-managed IdP in the Console login flow. It can't be changed or removed here.
+     *
+     * @param option - Authentication option.
+     * @returns The fixed sign in option, or null for a local authenticator.
+     */
+    const generateUnlistedSignInOption = (option: AuthenticatorInterface): ReactElement => {
+        if (!option?.idp || option.idp === LocalAuthenticatorConstants.LOCAL_IDP_IDENTIFIER) {
+            return null;
+        }
+
+        const displayName: string = option.idp === ApplicationManagementConstants.PLATFORM_IDP_NAME
+            && UIConfig?.productName
+            ? UIConfig.productName
+            : option.idp;
+
+        return (
+            <Tooltip
+                key={ `${ option.idp }-${ option.authenticator }` }
+                title={ t("applications:edit.sections.signOnMethod.sections.authenticationFlow.sections.stepBased" +
+                    ".unlistedConnectionHint") }
+            >
+                <div className="oxygen-sign-in-option" data-componentid={ `${ componentId }-unlisted-option` }>
+                    <Button
+                        variant="contained"
+                        className="oxygen-sign-in-option"
+                        type="button"
+                        fullWidth
+                        data-componentid={ `${ componentId }-unlisted-option-button` }
+                    >
+                        { t("authenticationFlow:options.displayName", { displayName }) }
+                    </Button>
+                </div>
+            </Tooltip>
+        );
+    };
+
+    /**
      * Generate dynamic sign in option.
      *
      * @param option - Authentication option.
@@ -310,7 +351,7 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
         }
 
         if (!authenticator) {
-            return null;
+            return generateUnlistedSignInOption(option);
         }
 
         if (

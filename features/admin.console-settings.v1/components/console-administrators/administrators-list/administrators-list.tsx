@@ -16,17 +16,9 @@
  * under the License.
  */
 
-import { GearIcon } from "@oxygen-ui/react-icons";
-import {
-    FeatureAccessConfigInterface,
-    FeatureStatus,
-    Show,
-    useCheckFeatureStatus
-} from "@wso2is/access-control";
-import { useOrganizationConfigV2 } from "@wso2is/admin.administrators.v1/api/useOrganizationConfigV2";
+import { FeatureAccessConfigInterface, Show } from "@wso2is/access-control";
 import { GuestUsersList } from "@wso2is/admin.administrators.v1/components/guests/guest-users-list";
 import { AdministratorConstants } from "@wso2is/admin.administrators.v1/constants/users";
-import { UseOrganizationConfigType } from "@wso2is/admin.administrators.v1/models/organization";
 import { AddAdministratorWizard } from "@wso2is/admin.administrators.v1/wizard/add-administrator-wizard";
 import useDuplicatedEnterpriseClaims, {
     UseDuplicatedEnterpriseClaimsInterface
@@ -38,11 +30,10 @@ import { UIConstants } from "@wso2is/admin.core.v1/constants/ui-constants";
 import { history } from "@wso2is/admin.core.v1/helpers/history";
 import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
 import { UserBasicInterface, UserRoleInterface } from "@wso2is/admin.core.v1/models/users";
-import { AppState, store } from "@wso2is/admin.core.v1/store";
+import { AppState } from "@wso2is/admin.core.v1/store";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
 import { userstoresConfig } from "@wso2is/admin.extensions.v1/configs";
 import { administratorConfig } from "@wso2is/admin.extensions.v1/configs/administrator";
-import FeatureGateConstants from "@wso2is/admin.feature-gate.v1/constants/feature-gate-constants";
 import { useGetCurrentOrganizationType } from "@wso2is/admin.organizations.v1/hooks/use-get-organization-type";
 import { deleteGuestUser } from "@wso2is/admin.users.v1/api";
 import { useInvitedUsersList } from "@wso2is/admin.users.v1/api/invite";
@@ -59,7 +50,7 @@ import {
 } from "@wso2is/core/models";
 import { addAlert } from "@wso2is/core/store";
 import { DropdownChild } from "@wso2is/forms/legacy";
-import { Button, EmptyPlaceholder, ListLayout, PrimaryButton } from "@wso2is/react-components";
+import { EmptyPlaceholder, ListLayout, PrimaryButton } from "@wso2is/react-components";
 import { AxiosResponse } from "axios";
 import React, { FunctionComponent, MouseEvent, ReactElement, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -190,7 +181,6 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
     const [ searchQuery, setSearchQuery ] = useState<string>("");
     const [ showAddExistingUserWizard, setShowAddExistingUserWizard ] = useState<boolean>(false);
     const [ showInviteNewAdministratorModal, setShowInviteNewAdministratorModal ] = useState<boolean>(false);
-    const [ isEnterpriseLoginEnabled, setIsEnterpriseLoginEnabled ] = useState<boolean>(false);
     const [ invitationStatusOption, setInvitationStatusOption ] = useState<string>(InvitationStatus.ACCEPTED);
 
     const [ showAddExternalAdminWizard, setShowAddExternalAdminWizard ] = useState(false);
@@ -221,27 +211,9 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
         UserManagementConstants.GROUPS_ATTRIBUTE
     );
 
-    const useOrgConfig: UseOrganizationConfigType = useOrganizationConfigV2;
-
-    const organizationName: string = store.getState().auth.tenantDomain;
-
-    const saasFeatureStatus: FeatureStatus = useCheckFeatureStatus(FeatureGateConstants.SAAS_FEATURES_IDENTIFIER);
-
     const isCentralDeploymentEnabled: boolean = useSelector((state: AppState) => {
         return state?.config?.deployment?.centralDeploymentEnabled;
     });
-
-    const {
-        data: OrganizationConfig,
-        isLoading: isOrgConfigRequestLoading,
-        isValidating: isOrgConfigRequestRevalidating
-    } = useOrgConfig(
-        organizationName,
-        {
-            revalidateIfStale: true
-        },
-        saasFeatureStatus === FeatureStatus.ENABLED
-    );
 
     const {
         data: guestUserList,
@@ -291,10 +263,6 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
 
         return resolveUserSearchAttributes(profileSchemas, duplicatedClaims);
     }, [ profileSchemas, duplicatedClaims, isDuplicatedClaimsLoading ]);
-
-    useEffect(() => {
-        setIsEnterpriseLoginEnabled(OrganizationConfig?.isEnterpriseLoginEnabled);
-    }, [ isOrgConfigRequestLoading, isOrgConfigRequestRevalidating ]);
 
     const handleUserEdit = (user: UserBasicInterface) => {
         history.push(
@@ -406,13 +374,36 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
         return filterAttributeOptions;
     };
 
+    /**
+     * Opens the wizard for the given way of adding an administrator.
+     *
+     * @param mode - Way of adding the administrator.
+     */
+    const openAddAdministratorWizard = (mode: AddAdministratorModes): void => {
+        if (mode === AddAdministratorModes.AddExisting) {
+            setShowAddExistingUserWizard(true);
+        } else if (mode === AddAdministratorModes.AddExternal) {
+            setShowAddExternalAdminWizard(true);
+        } else {
+            setShowInviteNewAdministratorModal(true);
+        }
+    };
+
     const renderAdministratorAddOptions = (): ReactElement => {
 
         const isCurrentOrgSubOrganization: boolean = isSubOrganization();
+        // A first-level organization with privileged users lists platform administrators and organization
+        // users separately, and each list only offers the matching way of adding an administrator.
+        const isAdministratorGroupSelectable: boolean = isFirstLevelOrganization()
+            && isPrivilegedUsersInConsoleSettingsEnabled;
+        const isPlatformAdministratorsSelected: boolean = isAdministratorGroupSelectable
+            && selectedAdministratorGroup === "administrators";
+        const isOrganizationUsersSelected: boolean = isAdministratorGroupSelectable
+            && selectedAdministratorGroup === "privilegedUsers";
 
-        const addAdminOptions: any = [];
+        const addAdminOptions: DropdownItemProps[] = [];
 
-        if (!isCurrentOrgSubOrganization && isInvitedAdminInConsoleSettingsEnabled) {
+        if (!isCurrentOrgSubOrganization && isInvitedAdminInConsoleSettingsEnabled && !isOrganizationUsersSelected) {
             addAdminOptions.push({
                 "data-componentid": `${componentId}-add-external-admin-dropdown-item`,
                 key: 1,
@@ -421,7 +412,7 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
             });
         }
 
-        if (isEnterpriseLoginEnabled || isCurrentOrgSubOrganization) {
+        if ((isAdministratorGroupSelectable || isCurrentOrgSubOrganization) && !isPlatformAdministratorsSelected) {
             addAdminOptions.push({
                 "data-componentid": `${componentId}-add-existing-user-dropdown-item`,
                 key: 1,
@@ -462,48 +453,34 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
                         { addAdminOptions.map((option: DropdownItemProps) => (
                             <Dropdown.Item
                                 key={ option.value as string }
-                                onClick={ () => {
-                                    if (option.value === AddAdministratorModes.AddExisting) {
-                                        setShowAddExistingUserWizard(true);
-                                    } else if (option.value === AddAdministratorModes.AddExternal) {
-                                        setShowAddExternalAdminWizard(true);
-                                    } else {
-                                        setShowInviteNewAdministratorModal(true);
-                                    }
-                                } }
+                                onClick={ () => openAddAdministratorWizard(option.value as AddAdministratorModes) }
                                 { ...option }
                             />
                         )) }
                     </Dropdown.Menu>
                 </Dropdown>
             );
-        } else if (addAdminOptions.length === 1) {
-            return (
-                <PrimaryButton
-                    data-componentid={ `${componentId}-add-button` }
-                    onClick={ () => setShowAddExternalAdminWizard(true) }
-                    disabled={ isFeatureLocked }
-                >
-                    <Icon data-componentid={ `${componentId}-add-button-icon` } name="add" />
-                    { t("consoleSettings:administrators.add.action") }
-                </PrimaryButton>
-            );
-        } else {
-            return (
-                <PrimaryButton
-                    data-componentid={ `${componentId}-add-button` }
-                    onClick={ () => setShowAddExistingUserWizard(true) }
-                    disabled={ isFeatureLocked }
-                >
-                    <Icon data-componentid={ `${componentId}-add-button-icon` } name="add" />
-                    { t("consoleSettings:administrators.add.action") }
-                </PrimaryButton>
-            );
         }
-    };
 
-    const handleSettingsButton = () => {
-        history.push(AdministratorConstants.getPaths().get("COLLABORATOR_SETTINGS_EDIT_PATH"));
+        // The product's administrators can only be invited, so there is nothing to add when inviting is disabled.
+        if (addAdminOptions.length === 0 && isPlatformAdministratorsSelected) {
+            return null;
+        }
+
+        const singleMode: AddAdministratorModes = addAdminOptions.length === 1
+            ? addAdminOptions[ 0 ].value as AddAdministratorModes
+            : AddAdministratorModes.AddExisting;
+
+        return (
+            <PrimaryButton
+                data-componentid={ `${componentId}-add-button` }
+                onClick={ () => openAddAdministratorWizard(singleMode) }
+                disabled={ isFeatureLocked }
+            >
+                <Icon data-componentid={ `${componentId}-add-button-icon` } name="add" />
+                { t("consoleSettings:administrators.add.action") }
+            </PrimaryButton>
+        );
     };
 
     const renderRightActionPanel = () => {
@@ -583,15 +560,6 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
                     ConsoleAdministratorOnboardingConstants.FEATURE_DICTIONARY
                         .get("CONSOLE_SETTINGS_ADD_ADMINISTRATOR")) && (<Show
                     when={ adminActionPermissionScopes }>
-                    { !isSubOrganization() && isPrivilegedUsersInConsoleSettingsEnabled && (
-                        <Button
-                            data-componentid={ `${componentId}-admin-settings-button` }
-                            icon={ GearIcon }
-                            onClick={ handleSettingsButton }
-                            disabled={ isFeatureLocked }
-                        >
-                        </Button>
-                    ) }
                     { renderAdministratorAddOptions() }
                 </Show>)
             ) }

@@ -36,6 +36,7 @@ import classNames from "classnames";
 import React, { FunctionComponent, ReactElement, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, Checkbox, Form, Icon, Label, Radio } from "semantic-ui-react";
+import { ApplicationManagementConstants } from "../../../../constants/application-management";
 import { AuthenticationStepInterface, AuthenticatorInterface } from "../../../../models/application";
 
 /**
@@ -273,6 +274,51 @@ export const AuthenticationStep: FunctionComponent<AuthenticationStepPropsInterf
     };
 
     /**
+     * Resolves a federated step option whose connection is not in the authenticator list, such as a
+     * connection managed by the platform. It is shown so admins can see it, but it can't be removed here.
+     *
+     * @param option - Authenticator step option.
+     * @param stepIndex - Index of the step.
+     * @param optionIndex - Index of the option.
+     *
+     * @returns React element, or null for local authenticators.
+     */
+    const resolveUnlistedStepOption = (option: AuthenticatorInterface, stepIndex: number,
+        optionIndex: number): ReactElement => {
+
+        if (!option?.idp || option.idp === LocalAuthenticatorConstants.LOCAL_IDP_IDENTIFIER) {
+            return null;
+        }
+
+        return (
+            <Tooltip
+                key={ `${ stepIndex }-${ optionIndex }-${ option.idp }` }
+                trigger={ (
+                    <div
+                        className="authenticator-item-wrapper"
+                        data-componentid={ `${ componentId }-unlisted-option` }
+                    >
+                        <Card fluid className="basic-card authenticator-card">
+                            <Card.Content>
+                                <span data-componentid={ `${ componentId }-unlisted-option-name` }>
+                                    { option.idp === ApplicationManagementConstants.PLATFORM_IDP_NAME
+                                        && UIConfig?.productName
+                                        ? UIConfig.productName
+                                        : option.idp }
+                                </span>
+                            </Card.Content>
+                        </Card>
+                    </div>
+                ) }
+                content={ t("applications:edit.sections.signOnMethod.sections.authenticationFlow.sections" +
+                    ".stepBased.unlistedConnectionHint") }
+                data-componentid={ `${ componentId }-unlisted-option-tooltip` }
+                basic
+            />
+        );
+    };
+
+    /**
      * Resolves the authenticator step option.
      *
      * @param option - Authenticator step option.
@@ -304,7 +350,7 @@ export const AuthenticationStep: FunctionComponent<AuthenticationStepPropsInterf
             }
 
             if (!authenticator) {
-                return null;
+                return resolveUnlistedStepOption(option, stepIndex, optionIndex);
             }
 
             return (
@@ -313,7 +359,7 @@ export const AuthenticationStep: FunctionComponent<AuthenticationStepPropsInterf
                     style={ {
                         minWidth: "200px"
                     } }
-                    key={ stepIndex }
+                    key={ `${ stepIndex }-${ optionIndex }-${ option.idp }` }
                     hoverable
                     disabled={
                         !(authenticator?.authenticators

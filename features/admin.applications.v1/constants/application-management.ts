@@ -53,6 +53,12 @@ export class ApplicationManagementConstants {
     public static readonly DEFAULT_APPS: string[] = [ this.MY_ACCOUNT_APP_NAME ];
 
     /**
+     * Name of the platform-managed IdP some deployments keep in the Console login flow. The login page shows it
+     * with the product name, so the login flow editors do the same.
+     */
+    public static readonly PLATFORM_IDP_NAME: string = "Asgardeo Platform IDP";
+
+    /**
      * When a new Application version is released, this variable should to be updated.
      */
     public static readonly APP_VERSION_1: string = "v1.0.0";

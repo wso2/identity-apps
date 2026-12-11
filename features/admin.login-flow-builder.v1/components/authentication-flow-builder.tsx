@@ -84,6 +84,15 @@ export interface AuthenticationFlowBuilderPropsInterface extends IdentifiableCom
 }
 
 /**
+ * Matches the server's adaptive script validation errors (`DefaultApplicationValidator`). The server sends them, like
+ * every other invalid request, with `APP-60001`, so the description tells a script error apart from the rest.
+ */
+const SCRIPT_VALIDATION_ERROR_PATTERN: RegExp = new RegExp(
+    "Loops are not allowed in the adaptive authentication script"
+    + "|Script contains (Array\\(\\)\\.fill\\(\\)|String\\.repeat\\(\\)) constructs which are not allowed"
+);
+
+/**
  * Authentication flow builder component.
  *
  * @param props - Props injected to the component.
@@ -290,9 +299,11 @@ const AuthenticationFlowBuilder: FunctionComponent<AuthenticationFlowBuilderProp
                     })
                 );
             }).catch((error: AxiosError<HttpErrorResponseDataInterface>) => {
-                const INVALID_SCRIPT_CODE: string = "APP-60001";
+                const INVALID_REQUEST_CODE: string = "APP-60001";
 
-                if (error?.response?.data?.code === INVALID_SCRIPT_CODE) {
+                // The server returns this code for any invalid request, not only for an invalid script.
+                if (error?.response?.data?.code === INVALID_REQUEST_CODE
+                    && SCRIPT_VALIDATION_ERROR_PATTERN.test(error?.response?.data?.description ?? "")) {
                     dispatch(addAlert({
                         description: t("applications:notifications.updateAuthenticationFlow" +
                             ".invalidScriptError.description"),
@@ -413,9 +424,11 @@ const AuthenticationFlowBuilder: FunctionComponent<AuthenticationFlowBuilderProp
     };
 
     const handleUpdateAuthenticationFlowError = (error: AxiosError<HttpErrorResponseDataInterface>): void => {
-        const INVALID_SCRIPT_CODE: string = "APP-60001";
+        const INVALID_REQUEST_CODE: string = "APP-60001";
 
-        if (error?.response?.data?.code === INVALID_SCRIPT_CODE) {
+        // The server returns this code for any invalid request, not only for an invalid script.
+        if (error?.response?.data?.code === INVALID_REQUEST_CODE
+            && SCRIPT_VALIDATION_ERROR_PATTERN.test(error?.response?.data?.description ?? "")) {
             dispatch(addAlert({
                 description: t("applications:notifications.updateAuthenticationFlow" +
                             ".invalidScriptError.description"),

@@ -39,11 +39,7 @@ export enum ConsoleSettingsModes {
     /**
      * Shared access tab mode.
      */
-    SHARED_ACCESS = "shared-access",
-    /**
-     * Enterprise login tab mode.
-     */
-    ENTERPRISE_LOGIN = "enterprise-login"
+    SHARED_ACCESS = "shared-access"
 }
 
 /**
@@ -69,9 +65,5 @@ export enum ConsoleSettingsTabIDs {
     /**
      * Shared access tab ID.
      */
-    SHARED_ACCESS = 4,
-    /**
-     * Enterprise login tab ID.
-     */
-    ENTERPRISE_LOGIN = 5
+    SHARED_ACCESS = 4
 }

@@ -135,6 +135,12 @@ interface SignInMethodCustomizationPropsInterface extends SBACInterface<FeatureC
 }
 
 /**
+ * The server's error for a loop in the adaptive script (`DefaultApplicationValidator`). It comes with `APP-60001`,
+ * which the server uses for every invalid request, so the description tells it apart.
+ */
+const SCRIPT_LOOP_ERROR_PATTERN: RegExp = /Loops are not allowed in the adaptive authentication script/;
+
+/**
  * Entry point component for Application Sign-in method customization.
  *
  * @param props - Props injected to the component.
@@ -484,9 +490,11 @@ export const SignInMethodCustomization: FunctionComponent<SignInMethodCustomizat
     };
 
     const handleUpdateAuthenticationFlowError = (error: AxiosError<HttpErrorResponseDataInterface>): void => {
-        const DISALLOWED_PROGRAMMING_CONSTRUCTS: string = "APP-60001";
+        const INVALID_REQUEST: string = "APP-60001";
 
-        if (error.response && error.response.data?.code === DISALLOWED_PROGRAMMING_CONSTRUCTS) {
+        // The server returns this code for any invalid request, so only a loop in the script gets the looping message.
+        if (error.response && error.response.data?.code === INVALID_REQUEST
+            && SCRIPT_LOOP_ERROR_PATTERN.test(error.response.data?.description ?? "")) {
             dispatch(addAlert({
                 description: (
                     <p>

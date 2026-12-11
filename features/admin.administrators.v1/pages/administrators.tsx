@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { GearIcon } from "@oxygen-ui/react-icons";
 import {
     FeatureAccessConfigInterface,
     FeatureStatus,
@@ -27,7 +26,6 @@ import {
 import { useApplicationList } from "@wso2is/admin.applications.v1/api/application";
 import { AdvancedSearchWithBasicFilters } from "@wso2is/admin.core.v1/components/advanced-search-with-basic-filters";
 import { UIConstants } from "@wso2is/admin.core.v1/constants/ui-constants";
-import { history } from "@wso2is/admin.core.v1/helpers/history";
 import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
 import { UserBasicInterface, UserRoleInterface } from "@wso2is/admin.core.v1/models/users";
 import { AppState, store } from "@wso2is/admin.core.v1/store";
@@ -1111,10 +1109,6 @@ const CollaboratorsPage: FunctionComponent<CollaboratorsPageInterface> = (
         }
     };
 
-    const handleSettingsButton = () => {
-        history.push(AdministratorConstants.getPaths().get("COLLABORATOR_SETTINGS_EDIT_PATH"));
-    };
-
     const handleTabChange = (e: SyntheticEvent, data: TabProps): void => {
         setInvitationStatusOption(InvitationStatus.ACCEPTED);
         setActiveTabIndex(data.activeIndex as number);
@@ -1497,16 +1491,6 @@ const CollaboratorsPage: FunctionComponent<CollaboratorsPageInterface> = (
                     ? <div />
                     : (
                         <Show when={ featureConfig?.users?.scopes?.create }>
-                            { saasFeatureStatus === FeatureStatus.ENABLED && !isAdvancedUserManagementDisabled &&
-                                (
-                                    <Button
-                                        data-componentid={ `${ componentId }-admin-settings-button` }
-                                        icon={ GearIcon }
-                                        onClick={ handleSettingsButton }
-                                    >
-                                    </Button>
-                                )
-                            }
                             { (isEnterpriseLoginEnabled && !isAdvancedUserManagementDisabled)
                                 ? (
                                     <Dropdown
