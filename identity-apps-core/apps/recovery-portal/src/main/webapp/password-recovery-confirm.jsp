@@ -125,6 +125,18 @@
 
     String username = request.getParameter("username");
 
+    if (StringUtils.isBlank(confirmationKey)) {
+        request.setAttribute("error", true);
+        request.setAttribute("errorMsg",
+                IdentityManagementEndpointUtil.i18n(recoveryResourceBundle, "Cannot.process.email.confirmation.code.is.missing"));
+        request.setAttribute("errorCode", "18001");
+        if (!StringUtils.isBlank(username)) {
+            request.setAttribute("username", username);
+        }
+        request.getRequestDispatcher("error.jsp").forward(request, response);
+        return;
+    }
+
     NotificationApi notificationApi = new NotificationApi();
     try {
         List<Property> properties = new ArrayList<>();
@@ -159,24 +171,12 @@
                 application.getInitParameter(IdentityManagementEndpointConstants.ConfigConstants.USER_PORTAL_URL), tenantDomain);
     }
 
-    if (StringUtils.isNotBlank(confirmationKey)) {
-        request.getSession().setAttribute("confirmationKey", confirmationKey);
-        request.setAttribute("callback", callback);
-        request.setAttribute(IdentityManagementEndpointConstants.TENANT_DOMAIN, tenantDomain);
-        request.setAttribute("passwordExpired", passwordExpired);
-        request.setAttribute("sp", sp);
-        request.setAttribute("orgid", orgId);
-        request.getRequestDispatcher("passwordreset.do").forward(request, response);
-    } else {
-        request.setAttribute("error", true);
-        request.setAttribute("errorMsg",
-                IdentityManagementEndpointUtil.i18n(recoveryResourceBundle, "Cannot.process.email.confirmation.code.is.missing"));
-        request.setAttribute("errorCode", "18001");
-        if (!StringUtils.isBlank(username)) {
-            request.setAttribute("username", username);
-        }
-        request.getRequestDispatcher("error.jsp").forward(request, response);
-        return;
-    }
+    request.getSession().setAttribute("confirmationKey", confirmationKey);
+    request.setAttribute("callback", callback);
+    request.setAttribute(IdentityManagementEndpointConstants.TENANT_DOMAIN, tenantDomain);
+    request.setAttribute("passwordExpired", passwordExpired);
+    request.setAttribute("sp", sp);
+    request.setAttribute("orgid", orgId);
+    request.getRequestDispatcher("passwordreset.do").forward(request, response);
 %>
 
