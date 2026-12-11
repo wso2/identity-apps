@@ -16,16 +16,9 @@
  * under the License.
  */
 
-import {
-    FeatureAccessConfigInterface,
-    FeatureStatus,
-    Show,
-    useCheckFeatureStatus
-} from "@wso2is/access-control";
-import { useOrganizationConfigV2 } from "@wso2is/admin.administrators.v1/api/useOrganizationConfigV2";
+import { FeatureAccessConfigInterface, Show } from "@wso2is/access-control";
 import { GuestUsersList } from "@wso2is/admin.administrators.v1/components/guests/guest-users-list";
 import { AdministratorConstants } from "@wso2is/admin.administrators.v1/constants/users";
-import { UseOrganizationConfigType } from "@wso2is/admin.administrators.v1/models/organization";
 import { AddAdministratorWizard } from "@wso2is/admin.administrators.v1/wizard/add-administrator-wizard";
 import useDuplicatedEnterpriseClaims, {
     UseDuplicatedEnterpriseClaimsInterface
@@ -37,11 +30,10 @@ import { UIConstants } from "@wso2is/admin.core.v1/constants/ui-constants";
 import { history } from "@wso2is/admin.core.v1/helpers/history";
 import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
 import { UserBasicInterface, UserRoleInterface } from "@wso2is/admin.core.v1/models/users";
-import { AppState, store } from "@wso2is/admin.core.v1/store";
+import { AppState } from "@wso2is/admin.core.v1/store";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
 import { userstoresConfig } from "@wso2is/admin.extensions.v1/configs";
 import { administratorConfig } from "@wso2is/admin.extensions.v1/configs/administrator";
-import FeatureGateConstants from "@wso2is/admin.feature-gate.v1/constants/feature-gate-constants";
 import { useGetCurrentOrganizationType } from "@wso2is/admin.organizations.v1/hooks/use-get-organization-type";
 import { deleteGuestUser } from "@wso2is/admin.users.v1/api";
 import { useInvitedUsersList } from "@wso2is/admin.users.v1/api/invite";
@@ -189,7 +181,6 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
     const [ searchQuery, setSearchQuery ] = useState<string>("");
     const [ showAddExistingUserWizard, setShowAddExistingUserWizard ] = useState<boolean>(false);
     const [ showInviteNewAdministratorModal, setShowInviteNewAdministratorModal ] = useState<boolean>(false);
-    const [ isEnterpriseLoginEnabled, setIsEnterpriseLoginEnabled ] = useState<boolean>(false);
     const [ invitationStatusOption, setInvitationStatusOption ] = useState<string>(InvitationStatus.ACCEPTED);
 
     const [ showAddExternalAdminWizard, setShowAddExternalAdminWizard ] = useState(false);
@@ -220,27 +211,9 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
         UserManagementConstants.GROUPS_ATTRIBUTE
     );
 
-    const useOrgConfig: UseOrganizationConfigType = useOrganizationConfigV2;
-
-    const organizationName: string = store.getState().auth.tenantDomain;
-
-    const saasFeatureStatus: FeatureStatus = useCheckFeatureStatus(FeatureGateConstants.SAAS_FEATURES_IDENTIFIER);
-
     const isCentralDeploymentEnabled: boolean = useSelector((state: AppState) => {
         return state?.config?.deployment?.centralDeploymentEnabled;
     });
-
-    const {
-        data: OrganizationConfig,
-        isLoading: isOrgConfigRequestLoading,
-        isValidating: isOrgConfigRequestRevalidating
-    } = useOrgConfig(
-        organizationName,
-        {
-            revalidateIfStale: true
-        },
-        saasFeatureStatus === FeatureStatus.ENABLED
-    );
 
     const {
         data: guestUserList,
@@ -290,10 +263,6 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
 
         return resolveUserSearchAttributes(profileSchemas, duplicatedClaims);
     }, [ profileSchemas, duplicatedClaims, isDuplicatedClaimsLoading ]);
-
-    useEffect(() => {
-        setIsEnterpriseLoginEnabled(OrganizationConfig?.isEnterpriseLoginEnabled);
-    }, [ isOrgConfigRequestLoading, isOrgConfigRequestRevalidating ]);
 
     const handleUserEdit = (user: UserBasicInterface) => {
         history.push(
@@ -423,10 +392,9 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
     const renderAdministratorAddOptions = (): ReactElement => {
 
         const isCurrentOrgSubOrganization: boolean = isSubOrganization();
-        // A first-level organization with organization login lists platform administrators and organization
+        // A first-level organization with privileged users lists platform administrators and organization
         // users separately, and each list only offers the matching way of adding an administrator.
         const isAdministratorGroupSelectable: boolean = isFirstLevelOrganization()
-            && isEnterpriseLoginEnabled
             && isPrivilegedUsersInConsoleSettingsEnabled;
         const isPlatformAdministratorsSelected: boolean = isAdministratorGroupSelectable
             && selectedAdministratorGroup === "administrators";
@@ -444,7 +412,7 @@ const AdministratorsList: FunctionComponent<AdministratorsListProps> = (
             });
         }
 
-        if ((isEnterpriseLoginEnabled || isCurrentOrgSubOrganization) && !isPlatformAdministratorsSelected) {
+        if ((isAdministratorGroupSelectable || isCurrentOrgSubOrganization) && !isPlatformAdministratorsSelected) {
             addAdminOptions.push({
                 "data-componentid": `${componentId}-add-existing-user-dropdown-item`,
                 key: 1,

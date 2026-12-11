@@ -19,12 +19,9 @@
 import FormControlLabel from "@oxygen-ui/react/FormControlLabel";
 import Radio from "@oxygen-ui/react/Radio";
 import RadioGroup from "@oxygen-ui/react/RadioGroup";
-import { FeatureAccessConfigInterface, FeatureStatus, useCheckFeatureStatus } from "@wso2is/access-control";
-import { useOrganizationConfigV2 } from "@wso2is/admin.administrators.v1/api/useOrganizationConfigV2";
-import { UseOrganizationConfigType } from "@wso2is/admin.administrators.v1/models/organization";
+import { FeatureAccessConfigInterface } from "@wso2is/access-control";
 import { AppState, store } from "@wso2is/admin.core.v1/store";
 import { userstoresConfig } from "@wso2is/admin.extensions.v1";
-import FeatureGateConstants from "@wso2is/admin.feature-gate.v1/constants/feature-gate-constants";
 import { useGetCurrentOrganizationType } from "@wso2is/admin.organizations.v1/hooks/use-get-organization-type";
 import { RemoteUserStoreManagerType } from "@wso2is/admin.userstores.v1/constants/user-store-constants";
 import useUserStores from "@wso2is/admin.userstores.v1/hooks/use-user-stores";
@@ -76,33 +73,11 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
 
     const [ activeAdministratorGroup, setActiveAdministratorGroup ] =
         useState(isSubOrganization() ? "activeUsers" : "administrators");
-    const [ isEnterpriseLoginEnabled, setIsEnterpriseLoginEnabled ] = useState<boolean>(false);
 
     const organizationName: string = store.getState().auth.tenantDomain;
     const productName: string = useSelector((state: AppState) => state.config.ui.productName);
     const systemReservedUserStores: string[] = useSelector(
         (state: AppState) => state?.config?.ui?.systemReservedUserStores);
-
-    const useOrgConfig: UseOrganizationConfigType = useOrganizationConfigV2;
-
-    const saasFeatureStatus : FeatureStatus = useCheckFeatureStatus(
-        FeatureGateConstants.SAAS_FEATURES_IDENTIFIER);
-
-    const {
-        data: OrganizationConfig,
-        isLoading: isOrgConfigRequestLoading,
-        isValidating: isOrgConfigRequestRevalidating
-    } = useOrgConfig(
-        organizationName,
-        {
-            revalidateIfStale: true
-        },
-        saasFeatureStatus === FeatureStatus.ENABLED
-    );
-
-    useEffect(() => {
-        setIsEnterpriseLoginEnabled(OrganizationConfig?.isEnterpriseLoginEnabled);
-    }, [ isOrgConfigRequestLoading, isOrgConfigRequestRevalidating ]);
 
     const {
         isLoading: isUserStoreListFetchRequestLoading,
@@ -191,7 +166,6 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
     const renderActiveAdministratorGroups = (): ReactElement => {
         if (
             isFirstLevelOrganization()
-            && isEnterpriseLoginEnabled
             && isPrivilegedUsersInConsoleSettingsEnabled
         ) {
             return (
