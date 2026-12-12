@@ -31,6 +31,7 @@
 <%@ page import="org.wso2.carbon.identity.mgt.endpoint.util.client.ApplicationDataRetrievalClientException" %>
 <%@ page import="org.wso2.carbon.identity.mgt.endpoint.util.client.ConfiguredAuthenticatorsRetrievalClient" %>
 <%@ page import="org.wso2.carbon.identity.mgt.endpoint.util.client.ConfiguredAuthenticatorsRetrievalClientException" %>
+<%@ page import="org.wso2.carbon.identity.mgt.endpoint.util.client.CompatibilitySettingsRetrievalClient" %>
 <%@ page import="static org.wso2.carbon.identity.core.util.IdentityUtil.isSelfSignUpEPAvailable" %>
 <%@ page import="static org.wso2.carbon.identity.core.util.IdentityUtil.isRecoveryEPAvailable" %>
 <%@ page import="static org.wso2.carbon.identity.core.util.IdentityUtil.isEmailUsernameEnabled" %>
@@ -79,6 +80,19 @@
     } else if (isMultiAttributeLoginEnabledInTenant) {
         usernameLabel = getUsernameLabel(resourceBundle, allowedAttributes, tenantDomain);
         usernamePlaceHolder = "enter.your.identifier";
+    }
+
+    // Resolve the customized login identifier input label. Organizations with the legacy compatibility
+    // setting enabled keep ignoring the customized label in the identifier first page.
+    String idfLoginInputLabel = i18n(resourceBundle, customText, "login.identifier.input.label", "", false);
+    if (StringUtils.isNotBlank(idfLoginInputLabel)) {
+        CompatibilitySettingsRetrievalClient compatibilitySettingsRetrievalClient =
+            new CompatibilitySettingsRetrievalClient();
+        boolean isLegacyIdentifierFirstInputLabelEnabled = compatibilitySettingsRetrievalClient.isSettingEnabled(
+            tenantDomain, "authenticationPortal", "enableLegacyIdentifierFirstInputLabel", true);
+        if (isLegacyIdentifierFirstInputLabelEnabled) {
+            idfLoginInputLabel = "";
+        }
     }
 %>
 
@@ -310,7 +324,9 @@
             <input id="username" name="username" type="hidden" value="">
             <input id="authType" name="authType" type="hidden" value="idf">
         <% } else {
-            if (isMultiAttributeLoginEnabledInTenant) { %>
+            if (StringUtils.isNotBlank(idfLoginInputLabel)) { %>
+            <label><%=idfLoginInputLabel %></label>
+            <% } else if (isMultiAttributeLoginEnabledInTenant) { %>
             <label><%=usernameLabel %></label>
             <% } else {%>
             <label><%=AuthenticationEndpointUtil.i18n(resourceBundle, usernameLabel)%></label>
