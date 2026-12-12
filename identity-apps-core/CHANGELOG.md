@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.12
+
+### Patch Changes
+
+- [#11046](https://github.com/wso2/identity-apps/pull/11046) [`735545fdc40ca03a69c673e448296e0740a75c6e`](https://github.com/wso2/identity-apps/commit/735545fdc40ca03a69c673e448296e0740a75c6e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Support login identifier input label customization in the identifier first page
+
 ## 5.12.11
 
 ### Patch Changes
