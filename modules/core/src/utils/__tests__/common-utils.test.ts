@@ -299,6 +299,38 @@ describe("CommonUtils", () => {
 
         });
 
+        it("should fall back to execCommand when the clipboard API is unavailable", async () => {
+
+            const testText: string = "Test content to copy";
+            const execCommandMock: jest.Mock = jest.fn().mockReturnValue(true);
+
+            Object.assign(navigator, { clipboard: undefined });
+            Object.assign(document, { execCommand: execCommandMock });
+
+            const result: boolean = await CommonUtils.copyTextToClipboard(testText);
+
+            expect(execCommandMock).toHaveBeenCalledWith("copy");
+            expect(result).toBe(true);
+            expect(document.querySelector("textarea")).toBeNull();
+
+        });
+
+        it("should return false and clean up when the execCommand fallback fails", async () => {
+
+            const execCommandMock: jest.Mock = jest.fn().mockImplementation(() => {
+                throw new Error("copy blocked");
+            });
+
+            Object.assign(navigator, { clipboard: undefined });
+            Object.assign(document, { execCommand: execCommandMock });
+
+            const result: boolean = await CommonUtils.copyTextToClipboard("Test content");
+
+            expect(result).toBe(false);
+            expect(document.querySelector("textarea")).toBeNull();
+
+        });
+
     });
 
     describe("parseBoolean", () => {
