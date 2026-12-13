@@ -32,25 +32,25 @@ describe("tenant search utilities", (): void => {
         (_value: unknown, index: number): TenantInfo => createTenant(`tenant-${index + 1}`)
     );
 
-    it("does not load another page when a matching tenant is in the first page", (): void => {
+    it("keeps loading during an active search after a first-page match", (): void => {
         const matchingTenants: TenantInfo[] = filterAssociatedTenants(firstPageTenants, "tenant-1");
 
         expect(matchingTenants).toHaveLength(7);
-        expect(shouldLoadMoreForTenantSearch("tenant-1", matchingTenants, true, false, 0)).toBe(false);
+        expect(shouldLoadMoreForTenantSearch("tenant-1", true, false, 0)).toBe(true);
     });
 
     it("loads the next page when a matching tenant is outside the first page", (): void => {
         const nextPageTenants: TenantInfo[] = [ createTenant("target-tenant") ];
-        const matchingFirstPageTenants: TenantInfo[] = filterAssociatedTenants(firstPageTenants, "target");
 
-        expect(shouldLoadMoreForTenantSearch("target", matchingFirstPageTenants, true, false, 0)).toBe(true);
+        expect(filterAssociatedTenants(firstPageTenants, "target")).toEqual([]);
+        expect(shouldLoadMoreForTenantSearch("target", true, false, 0)).toBe(true);
         expect(filterAssociatedTenants([ ...firstPageTenants, ...nextPageTenants ], "target"))
             .toEqual(nextPageTenants);
     });
 
     it("continues loading unmatched searches until the final page", (): void => {
-        expect(shouldLoadMoreForTenantSearch("missing", [], true, false, 0)).toBe(true);
-        expect(shouldLoadMoreForTenantSearch("missing", [], false, false, 0)).toBe(false);
+        expect(shouldLoadMoreForTenantSearch("missing", true, false, 0)).toBe(true);
+        expect(shouldLoadMoreForTenantSearch("missing", false, false, 0)).toBe(false);
     });
 
     it("restores the loaded paginated list when the search query is cleared", (): void => {
@@ -58,15 +58,16 @@ describe("tenant search utilities", (): void => {
 
         expect(filterAssociatedTenants(loadedTenants, "target")).toEqual([ createTenant("target-tenant") ]);
         expect(filterAssociatedTenants(loadedTenants, "")).toEqual(loadedTenants);
+        expect(shouldLoadMoreForTenantSearch("  ", true, false, 0)).toBe(false);
     });
 
     it("does not initiate another request while a tenant page is loading", (): void => {
-        expect(shouldLoadMoreForTenantSearch("target", [], true, true, 0)).toBe(false);
+        expect(shouldLoadMoreForTenantSearch("target", true, true, 0)).toBe(false);
     });
 
     it("stops automatic retries after a second failed request", (): void => {
-        expect(shouldLoadMoreForTenantSearch("target", [], true, false, 1)).toBe(true);
-        expect(shouldLoadMoreForTenantSearch("target", [], true, false, 2)).toBe(false);
+        expect(shouldLoadMoreForTenantSearch("target", true, false, 1)).toBe(true);
+        expect(shouldLoadMoreForTenantSearch("target", true, false, 2)).toBe(false);
     });
 
     it("identifies whether an associated tenant response has another page", (): void => {

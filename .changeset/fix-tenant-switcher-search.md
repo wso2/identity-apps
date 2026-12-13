@@ -3,4 +3,4 @@
 "@wso2is/console": patch
 ---
 
-Load additional associated tenant pages when a tenant-switcher search has no match in the initial page.
+Search all available associated tenant pages in the tenant switcher, including when an earlier page already matches.

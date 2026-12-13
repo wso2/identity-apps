@@ -18,13 +18,28 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import React from "react";
 import { Menu } from "semantic-ui-react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Mock, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import TenantDropdown from "../tenant-dropdown";
 import { TenantInfo, TenantRequestResponse } from "../../../models";
 
-const { fetchPage, switchTenant, dispatch, session } = vi.hoisted(() => ({
+interface MockSessionInterface {
+    canSetDefault: boolean;
+    enabled: boolean;
+    privileged: boolean;
+}
+
+interface MocksInterface {
+    dispatch: Mock<(_action: { type: string; payload?: object }) => void>;
+    fetchPage: Mock<(_attributes: string, _limit: number, _offset: number) => Promise<TenantRequestResponse>>;
+    makeDefault: Mock<(_domain: string) => Promise<{ status: number }>>;
+    session: MockSessionInterface;
+    switchTenant: Mock<(_domain: string, _consoleHostname?: string) => void>;
+}
+
+const { fetchPage, switchTenant, dispatch, makeDefault, session }: MocksInterface = vi.hoisted((): MocksInterface => ({
     dispatch: vi.fn(),
-    fetchPage: vi.fn<(_attributes: string, _limit: number, _offset: number) => Promise<TenantRequestResponse>>(),
+    fetchPage: vi.fn(),
+    makeDefault: vi.fn(),
     session: { canSetDefault: false, enabled: true, privileged: false },
     switchTenant: vi.fn()
 }));
@@ -65,7 +80,10 @@ vi.mock("react-redux", () => ({
         config: { deployment: {}, ui: { features: { organizations: {}, tenants: {} } } }
     })
 }));
-vi.mock("../../../api", () => ({ getAssociatedTenants: fetchPage, makeTenantDefault: vi.fn() }));
+vi.mock("../../../api", (): { getAssociatedTenants: MocksInterface["fetchPage"];
+    makeTenantDefault: MocksInterface["makeDefault"] } => ({
+    getAssociatedTenants: fetchPage, makeTenantDefault: makeDefault
+}));
 vi.mock("../../../api/use-get-deployment-units", () => ({ default: () => ({}) }));
 vi.mock("../../../utils", () => ({ handleTenantSwitch: switchTenant }));
 vi.mock("../../add-modal", () => ({ AddTenantWizard: () => null }));
@@ -84,11 +102,11 @@ const tenants: TenantInfo[] = Array.from({ length: 35 }, (_value: unknown, index
 }));
 const requests: PageRequestInterface[] = [];
 
-const expectOffsets = (...offsets: number[]): void => {
+const expectOffsets: (..._offsets: number[]) => void = (...offsets: number[]): void => {
     expect(fetchPage.mock.calls).toEqual(offsets.map((offset: number): [null, number, number] => [ null, 15, offset ]));
 };
 
-const reply = async (records?: TenantInfo[]): Promise<void> => {
+const reply: (_records?: TenantInfo[]) => Promise<void> = async (records?: TenantInfo[]): Promise<void> => {
     const request: PageRequestInterface = requests.shift();
     const result: TenantInfo[] = records ?? tenants.slice(request.offset, request.offset + 15);
 
@@ -102,7 +120,7 @@ const reply = async (records?: TenantInfo[]): Promise<void> => {
     });
 };
 
-const fail = async (): Promise<void> => {
+const fail: () => Promise<void> = async (): Promise<void> => {
     const request: PageRequestInterface = requests.shift();
 
     await act(async (): Promise<void> => {
@@ -110,26 +128,34 @@ const fail = async (): Promise<void> => {
     });
 };
 
-const mount = (): void => {
+const mount: () => void = (): void => {
     render(<Menu><TenantDropdown dropdownTrigger={ <span>Workspace</span> } /></Menu>);
 };
 
-const openMenu = (): void => {
+const openMenu: () => void = (): void => {
     fireEvent.click(screen.getByText("Workspace"));
 };
-const list = (): HTMLElement => screen.getByRole("listbox").querySelector(".tenants-list");
-const search = (query: string): void => {
+const list: () => HTMLElement = (): HTMLElement => screen.getByRole("listbox").querySelector(".tenants-list");
+const search: (_query: string) => void = (query: string): void => {
     fireEvent.change(screen.getByPlaceholderText("placeholder"), { target: { value: query } });
 };
 
-const start = async (): Promise<void> => {
+const pageWithDomain: (_offset: number, _domain: string) => TenantInfo[] =
+    (offset: number, domain: string): TenantInfo[] => [
+        { ...tenants[offset], domain }, ...tenants.slice(offset + 1, offset + 15)
+    ];
+
+const defaultOption: () => HTMLElement = (): HTMLElement =>
+    screen.getByText("makeDefaultOrganization").closest("[role=option]");
+
+const start: (_records?: TenantInfo[]) => Promise<void> = async (records?: TenantInfo[]): Promise<void> => {
     mount();
-    await reply();
+    await reply(records);
     openMenu();
     fireEvent.click(screen.getByText("tenantSwitchHeader"));
 };
 
-const reachScrollThreshold = async (): Promise<void> => {
+const reachScrollThreshold: () => Promise<void> = async (): Promise<void> => {
     const element: HTMLElement = list();
 
     Object.defineProperties(element, {
@@ -148,11 +174,14 @@ describe("tenant switcher pagination", (): void => {
         vi.useFakeTimers();
         vi.stubGlobal("AppUtils", { getConfig: () => ({}) });
         vi.clearAllMocks();
+        makeDefault.mockResolvedValue({ status: 200 });
         session.canSetDefault = false;
         session.enabled = true;
         session.privileged = false;
         requests.length = 0;
-        fetchPage.mockImplementation((_attributes: string, _limit: number, offset: number) =>
+        fetchPage.mockImplementation((
+            _attributes: string, _limit: number, offset: number
+        ): Promise<TenantRequestResponse> =>
             new Promise<TenantRequestResponse>((
                 resolve: PageRequestInterface["resolve"],
                 reject: PageRequestInterface["reject"]
@@ -194,18 +223,80 @@ describe("tenant switcher pagination", (): void => {
         search("  TENANT-07  ");
         expect(within(list()).getByText("tenant-07.example")).toBeVisible();
         expect(within(list()).queryByText("tenant-08.example")).not.toBeInTheDocument();
+        expectOffsets(0, 15);
+        await reply();
+        await reply();
+        expectOffsets(0, 15, 30);
         search("");
         expect(within(list()).getByText("tenant-08.example")).toBeVisible();
-        expectOffsets(0);
+        expectOffsets(0, 15, 30);
     });
 
-    it("stops after a second-page match", async (): Promise<void> => {
+    it("keeps searching after a second-page match and stops at the final page", async (): Promise<void> => {
         await start();
         search("tenant-17");
         expectOffsets(0, 15);
         await reply();
         expect(within(list()).getByText("tenant-17.example")).toBeVisible();
+        expectOffsets(0, 15, 30);
+        await reply();
+        expectOffsets(0, 15, 30);
+    });
+
+    it("finds the exact tenant after a short list with one earlier partial match", async (): Promise<void> => {
+        await start();
+        search("target.example");
+        await reply(pageWithDomain(15, "other-target.example"));
+        expect(within(list()).getByText("other-target.example")).toBeVisible();
+        expect(within(list()).queryByText("target.example")).not.toBeInTheDocument();
+        expect(within(list()).getByText("common:loading...")).toBeVisible();
+        expectOffsets(0, 15, 30);
+        await reply(pageWithDomain(30, "target.example"));
+        expect(within(list()).getByText("other-target.example")).toBeVisible();
+        expect(within(list()).getByText("target.example")).toBeVisible();
+        expect(within(list()).queryByText("common:loading...")).not.toBeInTheDocument();
+        expectOffsets(0, 15, 30);
+    });
+
+    it("finds later matches even when the intermediate page adds no results", async (): Promise<void> => {
+        await start(pageWithDomain(0, tenants[0].domain).map((tenant: TenantInfo, index: number): TenantInfo =>
+            index === 1 ? { ...tenant, domain: "first-target.example" } : tenant));
+        search("target.example");
+        expect(within(list()).getByText("first-target.example")).toBeVisible();
         expectOffsets(0, 15);
+        await reply();
+        expectOffsets(0, 15, 30);
+        await reply(pageWithDomain(30, "target.example"));
+        expect(within(list()).getByText("first-target.example")).toBeVisible();
+        expect(within(list()).getByText("target.example")).toBeVisible();
+    });
+
+    it("preserves a successful make-default choice when an older page finishes", async (): Promise<void> => {
+        session.canSetDefault = true;
+        await start(tenants.slice(0, 15).map((tenant: TenantInfo, index: number): TenantInfo =>
+            ({ ...tenant, default: index === 1 })));
+        await reachScrollThreshold();
+        expectOffsets(0, 15);
+        fireEvent.click(screen.getByText("backButton"));
+        await act(async (): Promise<void> => {
+            fireEvent.click(defaultOption());
+        });
+        expect(makeDefault).toHaveBeenCalledExactlyOnceWith("tenant-01.example");
+        openMenu();
+        expect(defaultOption()).toHaveAttribute("aria-disabled", "true");
+        await reply();
+        expect(defaultOption()).toHaveAttribute("aria-disabled", "true");
+    });
+
+    it("discovers an initially unknown default tenant on a later page", async (): Promise<void> => {
+        session.canSetDefault = true;
+        await start(tenants.slice(1, 16));
+        await reachScrollThreshold();
+        expectOffsets(0, 15);
+        await reply([ tenants[0], ...tenants.slice(16, 30) ]);
+        fireEvent.click(screen.getByText("backButton"));
+        expect(defaultOption()).toHaveAttribute("aria-disabled", "true");
+        expect(makeDefault).not.toHaveBeenCalled();
     });
 
     it("continues to the final partial page for a third-page match", async (): Promise<void> => {
@@ -269,7 +360,9 @@ describe("tenant switcher pagination", (): void => {
         expectOffsets(0, 15, 15);
         await reply();
         expect(within(list()).getByText("tenant-17.example")).toBeVisible();
-        expectOffsets(0, 15, 15);
+        expectOffsets(0, 15, 15, 30);
+        await reply();
+        expectOffsets(0, 15, 15, 30);
     });
 
     it("stops retrying after the second failure and preserves error notifications", async (): Promise<void> => {
@@ -279,8 +372,19 @@ describe("tenant switcher pagination", (): void => {
         await fail();
         expect(within(list()).getByText("emptyResultMessage")).toBeVisible();
         expectOffsets(0, 15, 15);
-        expect(dispatch.mock.calls.filter(([ action ]: unknown[]): boolean =>
-            (action as { type: string }).type === "alert")).toHaveLength(2);
+        expect(dispatch.mock.calls.filter(([ action ]: [{ type: string }]): boolean =>
+            action.type === "alert")).toHaveLength(2);
+    });
+
+    it("does not let scrolling bypass the retry limit when partial matches remain", async (): Promise<void> => {
+        await start([ tenants[0], { ...tenants[1], domain: "first-target.example" }, ...tenants.slice(2, 15) ]);
+        search("target.example");
+        await fail();
+        await fail();
+        expect(within(list()).getByText("first-target.example")).toBeVisible();
+        expect(within(list()).queryByText("common:loading...")).not.toBeInTheDocument();
+        await reachScrollThreshold();
+        expectOffsets(0, 15, 15);
     });
 
     it("follows only the newest search when an older request succeeds", async (): Promise<void> => {
@@ -304,6 +408,16 @@ describe("tenant switcher pagination", (): void => {
         expectOffsets(0, 15);
     });
 
+    it("does not continue the search after the dropdown is closed", async (): Promise<void> => {
+        await start();
+        search("tenant-34");
+        openMenu();
+        await reply();
+        expectOffsets(0, 15);
+        openMenu();
+        expect(screen.queryByPlaceholderText("placeholder")).not.toBeInTheDocument();
+    });
+
     it("does not spend the new retry allowance when returning to the same query", async (): Promise<void> => {
         await start();
         search("tenant-17");
@@ -314,6 +428,8 @@ describe("tenant switcher pagination", (): void => {
         expectOffsets(0, 15, 15, 15);
         await reply();
         expect(within(list()).getByText("tenant-17.example")).toBeVisible();
+        expectOffsets(0, 15, 15, 15, 30);
+        await reply();
     });
 
     it.each([ "disabled feature", "privileged user" ])("does not fetch associations for a %s",
@@ -337,5 +453,7 @@ describe("tenant switcher pagination", (): void => {
         expectOffsets(0, 15, 15, 15);
         await reply();
         expect(within(list()).getByText("tenant-17.example")).toBeVisible();
+        expectOffsets(0, 15, 15, 15, 30);
+        await reply();
     });
 });

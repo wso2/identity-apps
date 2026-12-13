@@ -34,17 +34,15 @@ export const filterAssociatedTenants: (_tenants: TenantInfo[], _query: string) =
 
 export const shouldLoadMoreForTenantSearch: (
     _query: string,
-    _matchingTenants: TenantInfo[],
     _hasMoreTenants: boolean,
     _isLoading: boolean,
     _retryCount: number
 ) => boolean = (
     query: string,
-    matchingTenants: TenantInfo[],
     hasMoreTenants: boolean,
     isLoading: boolean,
     retryCount: number
-): boolean => Boolean(query.trim()) && matchingTenants.length === 0 && hasMoreTenants && !isLoading && retryCount < 2;
+): boolean => Boolean(query.trim()) && hasMoreTenants && !isLoading && retryCount < 2;
 
 export const hasMoreAssociatedTenants: (_totalResults: number, _offset: number, _resultCount: number) => boolean = (
     totalResults: number,
