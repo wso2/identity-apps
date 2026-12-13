@@ -66,6 +66,7 @@ import React, {
     SyntheticEvent,
     useCallback,
     useEffect,
+    useMemo,
     useRef,
     useState
 } from "react";
@@ -137,6 +138,12 @@ interface TenantDropdownInterface extends TestableComponentInterface {
     disable?: boolean;
 }
 
+interface TenantSearchInterface {
+    query: string;
+    failedOffset?: number;
+    failures: number;
+}
+
 const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: TenantDropdownInterface): ReactElement => {
 
     const { dropdownTrigger, disable } = props;
@@ -199,8 +206,6 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
         featureConfig.organizations, "organizationDisplayName"
     );
 
-    const [ tenantAssociations, setTenantAssociations ] = useState<TenantAssociationsInterface>(undefined);
-    const [ tempTenantAssociationsList, setTempTenantAssociationsList ] = useState<TenantInfo[]>(undefined);
     const [ showTenantAddModal, setShowTenantAddModal ] = useState<boolean>(false);
     const [ isSwitchTenantsSelected, setIsSwitchTenantsSelected ] = useState<boolean>(false);
     const [ deploymentUnits, setDeploymentUnits ] = useState<DeploymentUnit[]>([]);
@@ -215,13 +220,10 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
     const [ organizationName, setOrganizationName ] = useState<string>("");
     const [ organizationHandle, setOrganizationHandle ] = useState<string>("");
     const [ isCopying, setIsCopying ] = useState<boolean>(false);
-    const [ tenantSearchQuery, setTenantSearchQuery ] = useState<string>("");
+    const [ tenantSearch, setTenantSearch ] = useState<TenantSearchInterface>({ failures: 0, query: "" });
     const [ isAssociatedTenantsLoading, setIsAssociatedTenantsLoading ] = useState<boolean>(false);
 
     const isAssociatedTenantsRequestInFlight: React.MutableRefObject<boolean> = useRef<boolean>(false);
-    const lastAutomaticTenantSearchRequest: React.MutableRefObject<string> = useRef<string>(undefined);
-    const automaticTenantSearchRetryCounts: React.MutableRefObject<Record<string, number>> =
-        useRef<Record<string, number>>({});
 
     const { organizationType } = useGetCurrentOrganizationType();
 
@@ -257,8 +259,8 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                     setDefaultTenant(defaultTenant);
                     setCurrentTenant(currentTenant);
                     setHasMoreAssociatedTenants(
-                        hasMoreAssociatedTenantsInResponse(response.totalResults, 0,
-                            response.associatedTenants.length)
+                        tenants.length > 0 &&
+                        hasMoreAssociatedTenantsInResponse(response.totalResults, 0, tenants.length)
                     );
                 })
                 .catch((error: any) => {
@@ -299,43 +301,27 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
         };
     }, []);
 
-    useEffect(() => {
+    const tenantAssociations: TenantAssociationsInterface & { associatedTenants: TenantInfo[] } = useMemo(() => {
+        const activeTenant: TenantInfo = currentTenant ?? {
+            associationType: "",
+            default: false,
+            domain: tenantDomain,
+            id: ""
+        };
 
-        if (!currentTenant){
-            const _currentTenant: TenantInfo = {
-                associationType: "",
-                default: false,
-                domain: tenantDomain,
-                id: ""
-            };
-
-            setCurrentTenant(_currentTenant);
-        }
-
-        const visibleAssociatedTenants: TenantInfo[] = [ ...associatedTenants ];
-        const currentTenantIndex: number = visibleAssociatedTenants.findIndex(
-            (tenant: TenantInfo): boolean => tenant.domain === currentTenant?.domain
-        );
-
-        if (currentTenantIndex !== -1) {
-            visibleAssociatedTenants.splice(currentTenantIndex, 1);
-        }
-
-        const association: TenantAssociationsInterface = {
-            associatedTenants: visibleAssociatedTenants,
-            currentTenant: currentTenant,
+        return {
+            associatedTenants: associatedTenants.filter(
+                (tenant: TenantInfo): boolean => tenant.domain !== activeTenant.domain
+            ),
+            currentTenant: activeTenant,
             defaultTenant: defaultTenant,
             username: email ?? username
         };
-
-        setTempTenantAssociationsList(filterAssociatedTenants(visibleAssociatedTenants, tenantSearchQuery));
-        setTenantAssociations(association);
-    }, [ associatedTenants, currentTenant, defaultTenant, tenantSearchQuery ]);
-
-    useEffect((): void => {
-        lastAutomaticTenantSearchRequest.current = undefined;
-        automaticTenantSearchRetryCounts.current = {};
-    }, [ tenantSearchQuery ]);
+    }, [ associatedTenants, currentTenant, defaultTenant, email, tenantDomain, username ]);
+    const tempTenantAssociationsList: TenantInfo[] = useMemo(
+        (): TenantInfo[] => filterAssociatedTenants(tenantAssociations.associatedTenants, tenantSearch.query),
+        [ tenantAssociations.associatedTenants, tenantSearch.query ]
+    );
 
     const {
         data: deploymentUnitResponse,
@@ -428,9 +414,11 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
     };
 
     /**
-     * Load more tenants in the list using infinite scroll.
+     * Load the next page for infinite scrolling or an automatic search.
      */
-    const loadMoreItems: () => void = useCallback((): void => {
+    const loadMoreItems: (_search?: TenantSearchInterface) => void = useCallback((
+        search?: TenantSearchInterface
+    ): void => {
         // Fetch more tenants.
         if (
             isPrivilegedUser ||
@@ -468,17 +456,18 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                 setDefaultTenant(updatedDefaultTenant);
                 setCurrentTenant(updatedCurrentTenant);
                 setHasMoreAssociatedTenants(
-                    hasMoreAssociatedTenantsInResponse(response.totalResults, nextOffset,
-                        response.associatedTenants.length)
+                    tenants.length > 0 && hasMoreAssociatedTenantsInResponse(response.totalResults, nextOffset,
+                        tenants.length)
                 );
             })
             .catch((error: HttpErrorResponseDataInterface) => {
-                const requestKey: string = `${ tenantSearchQuery }:${ associatedTenantsOffset }`;
-
-                if (lastAutomaticTenantSearchRequest.current === requestKey) {
-                    automaticTenantSearchRetryCounts.current[ requestKey ] =
-                        (automaticTenantSearchRetryCounts.current[ requestKey ] ?? 0) + 1;
-                    lastAutomaticTenantSearchRequest.current = undefined;
+                if (search) {
+                    // Identical query text can belong to a newer search after a query change or clear.
+                    setTenantSearch((current: TenantSearchInterface): TenantSearchInterface => current === search ? {
+                        ...current,
+                        failedOffset: nextOffset,
+                        failures: current.failedOffset === nextOffset ? current.failures + 1 : 1
+                    } : current);
                 }
 
                 dispatch(
@@ -498,25 +487,19 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                 setIsAssociatedTenantsLoading(false);
             });
     }, [ associatedTenants, associatedTenantsOffset, currentTenant, defaultTenant, hasMoreAssociatedTenants,
-        isPrivilegedUser, saasFeatureStatus, tenantDomain ]);
+        dispatch, isPrivilegedUser, saasFeatureStatus, t, tenantDomain ]);
+
+    const nextOffset: number = associatedTenantsOffset + associatedTenantsLimit;
+    const failedAttempts: number = tenantSearch.failedOffset === nextOffset ? tenantSearch.failures : 0;
+    const canSearchNextPage: boolean = !isPrivilegedUser && saasFeatureStatus !== FeatureStatus.DISABLED &&
+        shouldLoadMoreForTenantSearch(tenantSearch.query, tempTenantAssociationsList, hasMoreAssociatedTenants,
+            isAssociatedTenantsLoading, failedAttempts);
 
     useEffect((): void => {
-        const requestKey: string = `${ tenantSearchQuery }:${ associatedTenantsOffset }`;
-        const retryCount: number = automaticTenantSearchRetryCounts.current[ requestKey ] ?? 0;
-
-        if (!shouldLoadMoreForTenantSearch(tenantSearchQuery, tempTenantAssociationsList ?? [],
-            hasMoreAssociatedTenants, isAssociatedTenantsLoading, retryCount)) {
-            return;
+        if (canSearchNextPage) {
+            loadMoreItems(tenantSearch);
         }
-
-        if (lastAutomaticTenantSearchRequest.current === requestKey) {
-            return;
-        }
-
-        lastAutomaticTenantSearchRequest.current = requestKey;
-        loadMoreItems();
-    }, [ associatedTenantsOffset, hasMoreAssociatedTenants, isAssociatedTenantsLoading, loadMoreItems,
-        tempTenantAssociationsList, tenantSearchQuery ]);
+    }, [ canSearchNextPage, loadMoreItems, tenantSearch ]);
 
     /**
      * Resolve associated tenant record.
@@ -586,7 +569,7 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                         tempTenantAssociationsList.length > 0 ? (
                             <InfiniteScroll
                                 dataLength={ tempTenantAssociationsList.length }
-                                next={ loadMoreItems }
+                                next={ (): void => loadMoreItems() }
                                 hasMore={ hasMoreAssociatedTenants }
                                 loader={ loadingComponent() }
                                 endMessage={ null }
@@ -597,7 +580,7 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                                         resolveAssociatedTenantRecord(tenant, index))
                                 }
                             </InfiniteScroll>
-                        ) : tenantSearchQuery && isAssociatedTenantsLoading ? (
+                        ) : tenantSearch.query.trim() && (isAssociatedTenantsLoading || canSearchNextPage) ? (
                             loadingComponent()
                         ) : (
                             <Item
@@ -667,7 +650,9 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
     const searchTenantList = (event: React.ChangeEvent<HTMLInputElement>): void => {
         const changeValue: string = event.target.value;
 
-        setTenantSearchQuery(changeValue);
+        setTenantSearch((current: TenantSearchInterface): TenantSearchInterface => current.query === changeValue
+            ? current
+            : { failures: 0, query: changeValue });
     };
 
     /**
@@ -675,7 +660,7 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
      */
     const resetTenantDropdown = (): void => {
         setIsSwitchTenantsSelected(false);
-        setTenantSearchQuery("");
+        setTenantSearch({ failures: 0, query: "" });
     };
 
     const handleTenantDropdown = (): void => {
