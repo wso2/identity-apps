@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.13
+
+### Patch Changes
+
+- [#11047](https://github.com/wso2/identity-apps/pull/11047) [`b5bbe9bb7be3988af26f2d18285c09b2359b2f95`](https://github.com/wso2/identity-apps/commit/b5bbe9bb7be3988af26f2d18285c09b2359b2f95) Thanks [@AmshikaH](https://github.com/AmshikaH)! - Skip the validate-code call when the recovery confirmation code is missing
+
 ## 5.12.12
 
 ### Patch Changes
