@@ -19,8 +19,14 @@
 import { ConnectionUIConstants } from "../constants/connection-ui-constants";
 import { CommonPluggableComponentPropertyInterface } from "../models/connection";
 
-const { BASIC_AUTH_ENABLED_KEY, CLIENT_SECRET_MECHANISM, CLIENT_SECRET_METHOD_FIELD_KEY, METHODS, METHOD_KEY } =
-    ConnectionUIConstants.OIDC_CLIENT_AUTHENTICATION;
+const {
+    BASIC_AUTH_ENABLED_KEY,
+    CLIENT_SECRET_KEY,
+    CLIENT_SECRET_MECHANISM,
+    CLIENT_SECRET_METHOD_FIELD_KEY,
+    METHODS,
+    METHOD_KEY
+} = ConnectionUIConstants.OIDC_CLIENT_AUTHENTICATION;
 
 /**
  * Checks whether a client authentication method sends the client secret.
@@ -69,7 +75,8 @@ export const getOIDCClientAuthenticationMechanism = (method: string): string => 
 
 /**
  * Turns the picker's two form fields into the saved properties: sets the client authentication method, drops the
- * form-only field and drops the older basic authentication flag, which the method replaces.
+ * form-only field and the older basic authentication flag, which the method replaces, and drops the client secret
+ * when the mechanism doesn't use one.
  *
  * @param properties - Properties built from the form values.
  * @param clientSecretMethod - Client secret method chosen in the form, used when the mechanism is client secret.
@@ -92,6 +99,7 @@ export const applyOIDCClientAuthenticationSelection = (
             BASIC_AUTH_ENABLED_KEY,
             CLIENT_SECRET_METHOD_FIELD_KEY
         ].includes(property.key)
+        && !(property.key === CLIENT_SECRET_KEY && mechanism && mechanism !== CLIENT_SECRET_MECHANISM)
     );
 
     if (method) {

@@ -450,6 +450,11 @@ export class ConnectionUIConstants {
          * Form-only mechanism value that stands for both client secret methods. Never saved.
          */
         CLIENT_SECRET_MECHANISM: string;
+        /**
+         * Mechanisms offered in the picker, in display order, with their label keys under
+         * `authenticationProvider:forms.authenticatorSettings.oidc.clientAuthentication.mechanism.options`.
+         */
+        MECHANISMS: { LABEL_KEY: string; VALUE: string }[];
         METHODS: {
             CLIENT_SECRET_BASIC: string;
             CLIENT_SECRET_POST: string;
@@ -462,6 +467,12 @@ export class ConnectionUIConstants {
             CLIENT_SECRET_KEY: "ClientSecret",
             CLIENT_SECRET_MECHANISM: "client_secret",
             CLIENT_SECRET_METHOD_FIELD_KEY: "ClientSecretAuthenticationMethod",
+            MECHANISMS: [
+                { LABEL_KEY: "clientSecret", VALUE: "client_secret" },
+                { LABEL_KEY: "privateKeyJwt", VALUE: "private_key_jwt" },
+                { LABEL_KEY: "tlsClientAuth", VALUE: "tls_client_auth" },
+                { LABEL_KEY: "selfSignedTlsClientAuth", VALUE: "self_signed_tls_client_auth" }
+            ],
             METHODS: {
                 CLIENT_SECRET_BASIC: "client_secret_basic",
                 CLIENT_SECRET_POST: "client_secret_post",

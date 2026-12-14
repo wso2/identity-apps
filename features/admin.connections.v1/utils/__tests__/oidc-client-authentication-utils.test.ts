@@ -54,20 +54,22 @@ describe("OIDC client authentication utils", () => {
     describe("applyOIDCClientAuthenticationSelection", () => {
         const formProperties = (mechanism: string): CommonPluggableComponentPropertyInterface[] => [
             { key: "ClientId", value: "client" },
+            { key: "ClientSecret", value: "secret" },
             { key: "ClientAuthenticationMethod", value: mechanism },
             { key: "ClientSecretAuthenticationMethod", value: "client_secret_post" },
             { key: "IsBasicAuthEnabled", value: "true" }
         ];
 
-        it("saves the client secret method picked in the form", () => {
+        it("saves the client secret method picked in the form, with the secret", () => {
             expect(applyOIDCClientAuthenticationSelection(formProperties("client_secret"), "client_secret_post"))
                 .toEqual([
                     { key: "ClientId", value: "client" },
+                    { key: "ClientSecret", value: "secret" },
                     { key: "ClientAuthenticationMethod", value: "client_secret_post" }
                 ]);
         });
 
-        it("saves other mechanisms as they are", () => {
+        it("saves other mechanisms as they are, without the secret", () => {
             expect(applyOIDCClientAuthenticationSelection(formProperties("private_key_jwt"), "client_secret_post"))
                 .toEqual([
                     { key: "ClientId", value: "client" },

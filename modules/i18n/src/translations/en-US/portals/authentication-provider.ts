@@ -719,6 +719,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                             header: "Authorization header (client_secret_basic)"
                         }
                     },
+                    clientSecretNotUsedHint: "The selected client authentication doesn't use a client secret.",
                     mechanism: {
                         hint: "How this connection proves its identity to the identity provider's token " +
                             "endpoint. Private key JWT signs an assertion with the organization's key; mutual " +

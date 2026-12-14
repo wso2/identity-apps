@@ -339,10 +339,9 @@ export const CommonPluggableComponentForm: FunctionComponent<CommonPluggableComp
                 return;
             }
 
-            // The client secret is required whenever a client secret method is picked.
             const metaProperty: CommonPluggableComponentMetaPropertyInterface = isClientAuthenticationPickerEnabled
                 && propertyMetadata?.key === OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_KEY
-                ? { ...propertyMetadata, isMandatory: true }
+                ? getClientSecretMetadata(propertyMetadata)
                 : propertyMetadata;
 
             // Ignoring elements with empty display name.
@@ -409,49 +408,52 @@ export const CommonPluggableComponentForm: FunctionComponent<CommonPluggableComp
      * @returns `true` when the field isn't shown.
      */
     const isReplacedByClientAuthenticationPicker = (key: string): boolean => {
-        if (key === OIDC_CLIENT_AUTHENTICATION.METHOD_KEY
-            || key === OIDC_CLIENT_AUTHENTICATION.BASIC_AUTH_ENABLED_KEY) {
-            return true;
+        return key === OIDC_CLIENT_AUTHENTICATION.METHOD_KEY
+            || key === OIDC_CLIENT_AUTHENTICATION.BASIC_AUTH_ENABLED_KEY;
+    };
+
+    /**
+     * Adjusts the client secret field to the picked mechanism: required for client secret, otherwise disabled with
+     * a hint that the mechanism doesn't use it.
+     *
+     * @param propertyMetadata - Client secret metadata.
+     * @returns Metadata to render the field with.
+     */
+    const getClientSecretMetadata = (
+        propertyMetadata: CommonPluggableComponentMetaPropertyInterface
+    ): CommonPluggableComponentMetaPropertyInterface => {
+        if (clientAuthenticationMechanism === OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM) {
+            return { ...propertyMetadata, isMandatory: true };
         }
 
-        return key === OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_KEY
-            && clientAuthenticationMechanism !== OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM;
+        return {
+            ...propertyMetadata,
+            description: t("authenticationProvider:forms.authenticatorSettings.oidc.clientAuthentication." +
+                "clientSecretNotUsedHint"),
+            isDisabled: true,
+            isMandatory: false
+        };
     };
 
     /**
      * Builds the client authentication picker: the mechanism, then where the client secret is sent when the mechanism
-     * is client secret. The fields sit between the client ID and the client secret.
+     * is client secret. The fields sit at the top of the form.
      *
      * @returns Picker rows, keyed by their display order.
      */
     const getClientAuthenticationPickerFields = (): ReactElement[] => {
-        const clientSecretOrder: number = getPropertyMetadata(
-            OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_KEY, metadata?.properties)?.displayOrder
-            ?? getPropertyMetadata(OIDC_CLIENT_AUTHENTICATION.METHOD_KEY, metadata?.properties)?.displayOrder;
+        const firstOrder: number = Math.min(
+            ...metadata.properties.map(
+                (property: CommonPluggableComponentMetaPropertyInterface) => Number(property?.displayOrder) || 0)
+        );
         const isFieldReadOnly: boolean = mode === AuthenticatorSettingsFormModes.CREATE ? false : readOnly;
         const i18nPrefix: string = "authenticationProvider:forms.authenticatorSettings.oidc.clientAuthentication";
-        const mechanismOptions: { key: string; text: string; value: string }[] = [
-            {
-                key: OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM,
-                text: t(`${ i18nPrefix }.mechanism.options.clientSecret`),
-                value: OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM
-            },
-            {
-                key: OIDC_CLIENT_AUTHENTICATION.METHODS.PRIVATE_KEY_JWT,
-                text: t(`${ i18nPrefix }.mechanism.options.privateKeyJwt`),
-                value: OIDC_CLIENT_AUTHENTICATION.METHODS.PRIVATE_KEY_JWT
-            },
-            {
-                key: OIDC_CLIENT_AUTHENTICATION.METHODS.TLS_CLIENT_AUTH,
-                text: t(`${ i18nPrefix }.mechanism.options.tlsClientAuth`),
-                value: OIDC_CLIENT_AUTHENTICATION.METHODS.TLS_CLIENT_AUTH
-            },
-            {
-                key: OIDC_CLIENT_AUTHENTICATION.METHODS.SELF_SIGNED_TLS_CLIENT_AUTH,
-                text: t(`${ i18nPrefix }.mechanism.options.selfSignedTlsClientAuth`),
-                value: OIDC_CLIENT_AUTHENTICATION.METHODS.SELF_SIGNED_TLS_CLIENT_AUTH
-            }
-        ];
+        const mechanismOptions: { key: string; text: string; value: string }[] =
+            OIDC_CLIENT_AUTHENTICATION.MECHANISMS.map((mechanism: { LABEL_KEY: string; VALUE: string }) => ({
+                key: mechanism.VALUE,
+                text: t(`${ i18nPrefix }.mechanism.options.${ mechanism.LABEL_KEY }`),
+                value: mechanism.VALUE
+            }));
         const clientSecretMethodOptions: StrictRadioChild[] = [
             {
                 label: t(`${ i18nPrefix }.clientSecretMethod.options.header`),
@@ -463,7 +465,7 @@ export const CommonPluggableComponentForm: FunctionComponent<CommonPluggableComp
             }
         ];
         const fields: ReactElement[] = [
-            <Grid.Row columns={ 1 } key={ clientSecretOrder - 0.6 }>
+            <Grid.Row columns={ 1 } key={ firstOrder - 0.6 }>
                 <Grid.Column mobile={ 16 } tablet={ 16 } computer={ 8 }>
                     <Field
                         name={ OIDC_CLIENT_AUTHENTICATION.METHOD_KEY }
@@ -487,7 +489,7 @@ export const CommonPluggableComponentForm: FunctionComponent<CommonPluggableComp
 
         if (clientAuthenticationMechanism === OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM) {
             fields.push(
-                <Grid.Row columns={ 1 } key={ clientSecretOrder - 0.3 }>
+                <Grid.Row columns={ 1 } key={ firstOrder - 0.3 }>
                     <Grid.Column mobile={ 16 } tablet={ 16 } computer={ 8 }>
                         <Field
                             name={ OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_METHOD_FIELD_KEY }

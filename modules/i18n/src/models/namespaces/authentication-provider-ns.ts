@@ -827,6 +827,7 @@ export interface AuthenticationProviderNS {
                             header: string;
                         };
                     };
+                    clientSecretNotUsedHint: string;
                     mechanism: {
                         hint: string;
                         label: string;
