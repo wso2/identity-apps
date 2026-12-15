@@ -436,10 +436,18 @@ export interface FlowExecutionCompatibilityInterface {
 }
 
 /**
+ * SCIM2 compatibility settings.
+ */
+export interface Scim2CompatibilityInterface {
+    enforceReadOnlyAttributes?: string;
+}
+
+/**
  * Tenant/sub-organization compatibility settings from /api/server/v1/configs/compatibility-settings.
  */
 export interface CompatibilitySettingsInterface extends Record<string, unknown> {
     flowExecution?: FlowExecutionCompatibilityInterface;
+    scim2?: Scim2CompatibilityInterface;
 }
 
 /**
