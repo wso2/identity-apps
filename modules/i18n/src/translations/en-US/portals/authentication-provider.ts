@@ -723,14 +723,13 @@ export const authenticationProvider:AuthenticationProviderNS = {
                     mechanism: {
                         hint: "How this connection proves its identity to the identity provider's token " +
                             "endpoint. Private key JWT signs an assertion with the organization's key; mutual " +
-                            "TLS presents the organization's certificate. Neither needs a client secret.",
+                            "TLS presents the organization's certificate, which the identity provider must trust " +
+                            "through its issuing CA or a registered copy. Neither needs a client secret.",
                         label: "Client authentication",
                         options: {
                             clientSecret: "Client secret",
                             privateKeyJwt: "Private key JWT (private_key_jwt)",
-                            selfSignedTlsClientAuth: "Mutual TLS, self-signed certificate " +
-                                "(self_signed_tls_client_auth)",
-                            tlsClientAuth: "Mutual TLS, CA-issued certificate (tls_client_auth)"
+                            tlsClientAuth: "Mutual TLS (tls_client_auth)"
                         }
                     }
                 }

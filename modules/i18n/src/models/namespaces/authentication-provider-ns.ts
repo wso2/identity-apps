@@ -834,7 +834,6 @@ export interface AuthenticationProviderNS {
                         options: {
                             clientSecret: string;
                             privateKeyJwt: string;
-                            selfSignedTlsClientAuth: string;
                             tlsClientAuth: string;
                         };
                     };

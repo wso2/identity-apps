@@ -460,7 +460,6 @@ export class ConnectionUIConstants {
             CLIENT_SECRET_POST: string;
             PRIVATE_KEY_JWT: string;
             TLS_CLIENT_AUTH: string;
-            SELF_SIGNED_TLS_CLIENT_AUTH: string;
         };
     } = {
             BASIC_AUTH_ENABLED_KEY: "IsBasicAuthEnabled",
@@ -470,14 +469,12 @@ export class ConnectionUIConstants {
             MECHANISMS: [
                 { LABEL_KEY: "clientSecret", VALUE: "client_secret" },
                 { LABEL_KEY: "privateKeyJwt", VALUE: "private_key_jwt" },
-                { LABEL_KEY: "tlsClientAuth", VALUE: "tls_client_auth" },
-                { LABEL_KEY: "selfSignedTlsClientAuth", VALUE: "self_signed_tls_client_auth" }
+                { LABEL_KEY: "tlsClientAuth", VALUE: "tls_client_auth" }
             ],
             METHODS: {
                 CLIENT_SECRET_BASIC: "client_secret_basic",
                 CLIENT_SECRET_POST: "client_secret_post",
                 PRIVATE_KEY_JWT: "private_key_jwt",
-                SELF_SIGNED_TLS_CLIENT_AUTH: "self_signed_tls_client_auth",
                 TLS_CLIENT_AUTH: "tls_client_auth"
             },
             METHOD_KEY: "ClientAuthenticationMethod"
