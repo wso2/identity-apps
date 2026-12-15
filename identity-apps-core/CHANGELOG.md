@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.14
+
+### Patch Changes
+
+- [#11056](https://github.com/wso2/identity-apps/pull/11056) [`f720798f5530af468cf6b9ab2de50bad7fe199b6`](https://github.com/wso2/identity-apps/commit/f720798f5530af468cf6b9ab2de50bad7fe199b6) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Release identity-apps-core to publish the changes of the previous versions that failed to deploy to Nexus
+
 ## 5.12.13
 
 ### Patch Changes
