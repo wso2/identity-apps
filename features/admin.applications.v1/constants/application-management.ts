@@ -53,6 +53,25 @@ export class ApplicationManagementConstants {
     public static readonly DEFAULT_APPS: string[] = [ this.MY_ACCOUNT_APP_NAME ];
 
     /**
+     * Error code the server returns for any invalid application update, including adaptive script errors.
+     */
+    public static readonly INVALID_REQUEST_ERROR_CODE: string = "APP-60001";
+
+    /**
+     * Matches the server's error for a loop in the adaptive script.
+     */
+    public static readonly SCRIPT_LOOP_ERROR_PATTERN: RegExp =
+        /Loops are not allowed in the adaptive authentication script/;
+
+    /**
+     * Matches any of the server's adaptive script validation errors.
+     */
+    public static readonly SCRIPT_VALIDATION_ERROR_PATTERN: RegExp = new RegExp(
+        ApplicationManagementConstants.SCRIPT_LOOP_ERROR_PATTERN.source
+        + "|Script contains (Array\\(\\)\\.fill\\(\\)|String\\.repeat\\(\\)) constructs which are not allowed"
+    );
+
+    /**
      * When a new Application version is released, this variable should to be updated.
      */
     public static readonly APP_VERSION_1: string = "v1.0.0";

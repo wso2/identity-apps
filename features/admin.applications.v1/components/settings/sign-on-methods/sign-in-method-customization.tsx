@@ -69,6 +69,7 @@ import { StepBasedFlow } from "./step-based-flow/step-based-flow";
 import useEvaluateAdaptiveAuthCapability from "../../../hooks/use-evaluate-adaptive-auth-capability";
 import DefaultFlowConfigurationSequenceTemplate from "./templates/default-sequence.json";
 import { updateAdaptiveScript, updateAuthenticationSequence } from "../../../api/application";
+import { ApplicationManagementConstants } from "../../../constants/application-management";
 import {
     AdaptiveAuthTemplateInterface,
     AuthenticationSequenceInterface,
@@ -484,9 +485,10 @@ export const SignInMethodCustomization: FunctionComponent<SignInMethodCustomizat
     };
 
     const handleUpdateAuthenticationFlowError = (error: AxiosError<HttpErrorResponseDataInterface>): void => {
-        const DISALLOWED_PROGRAMMING_CONSTRUCTS: string = "APP-60001";
-
-        if (error.response && error.response.data?.code === DISALLOWED_PROGRAMMING_CONSTRUCTS) {
+        // The server returns this code for any invalid request, so only a loop in the script gets the looping message.
+        if (error.response
+            && error.response.data?.code === ApplicationManagementConstants.INVALID_REQUEST_ERROR_CODE
+            && ApplicationManagementConstants.SCRIPT_LOOP_ERROR_PATTERN.test(error.response.data?.description ?? "")) {
             dispatch(addAlert({
                 description: (
                     <p>

@@ -567,6 +567,10 @@ export interface UIConfigInterface extends CommonUIConfigInterface<FeatureConfig
      */
     hiddenAuthenticators?: string[];
     /**
+     * Name of the platform-managed connection kept in the Console login flow, if the deployment has one.
+     */
+    platformIdentityProviderName?: string;
+    /**
      * Set of custom first factor authenticator names available in application login flow builder.
      * Merged with the default first factor authenticators list.
      * When merging, both the name and the ID (encoded name) of the authenticators are added to the list.
