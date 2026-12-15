@@ -721,10 +721,8 @@ export const authenticationProvider:AuthenticationProviderNS = {
                     },
                     clientSecretNotUsedHint: "The selected client authentication doesn't use a client secret.",
                     mechanism: {
-                        hint: "How this connection proves its identity to the identity provider's token " +
-                            "endpoint. Private key JWT signs an assertion with the organization's key; mutual " +
-                            "TLS presents the organization's certificate, which the identity provider must trust " +
-                            "through its issuing CA or a registered copy. Neither needs a client secret.",
+                        hint: "How this connection authenticates to the identity provider's token endpoint. " +
+                            "Use the method registered for this client at the identity provider.",
                         label: "Client authentication",
                         options: {
                             clientSecret: "Client secret",
