@@ -1,5 +1,15 @@
 # @wso2is/admin.claims.v1
 
+## 2.31.9
+
+### Patch Changes
+
+- [#11055](https://github.com/wso2/identity-apps/pull/11055) [`3b0f187298dfc6cd6312371541275fae403a9361`](https://github.com/wso2/identity-apps/commit/3b0f187298dfc6cd6312371541275fae403a9361) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Update the attribute configurations description and read-only hint when read-only configurations are enforced on the SCIM APIs
+
+- Updated dependencies [[`3b0f187298dfc6cd6312371541275fae403a9361`](https://github.com/wso2/identity-apps/commit/3b0f187298dfc6cd6312371541275fae403a9361)]:
+  - @wso2is/admin.core.v1@2.65.6
+  - @wso2is/i18n@2.63.10
+
 ## 2.31.8
 
 ### Patch Changes
