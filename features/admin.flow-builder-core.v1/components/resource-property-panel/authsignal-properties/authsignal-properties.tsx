@@ -20,7 +20,7 @@ import Stack from "@oxygen-ui/react/Stack";
 import TextField from "@oxygen-ui/react/TextField";
 import Typography from "@oxygen-ui/react/Typography";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
-import React, { ChangeEvent, FocusEvent, FunctionComponent, ReactElement, useEffect, useState } from "react";
+import React, { FocusEvent, FunctionComponent, ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import { AUTHSIGNAL_ACTION_CODE_META_KEY } from "../../../hooks/use-authsignal-action-code-validation";
 import { CommonResourcePropertiesPropsInterface } from "../resource-properties";
@@ -45,11 +45,7 @@ const AuthsignalProperties: FunctionComponent<AuthsignalPropertiesPropsInterface
 
     const actionCode: string =
         (resource?.data?.action?.executor?.meta?.[ AUTHSIGNAL_ACTION_CODE_META_KEY ] as string) ?? "";
-    const [ isActionCodeEmpty, setIsActionCodeEmpty ] = useState<boolean>(!actionCode.trim());
-
-    useEffect(() => {
-        setIsActionCodeEmpty(!actionCode.trim());
-    }, [ resource?.id, actionCode ]);
+    const isActionCodeEmpty: boolean = !actionCode.trim();
 
     return (
         <Stack gap={ 2 } data-componentid={ componentId }>
@@ -71,9 +67,6 @@ const AuthsignalProperties: FunctionComponent<AuthsignalPropertiesPropsInterface
                     ? t("flows:core.executions.authsignal.actionCode.validation.required")
                     : t("flows:core.executions.authsignal.actionCode.hint") }
                 defaultValue={ actionCode }
-                onChange={ (event: ChangeEvent<HTMLInputElement>): void => {
-                    setIsActionCodeEmpty(!event.target.value.trim());
-                } }
                 onBlur={ (event: FocusEvent<HTMLInputElement>): void => {
                     const trimmedActionCode: string = event.target.value.trim();
 

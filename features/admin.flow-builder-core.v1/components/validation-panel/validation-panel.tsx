@@ -32,6 +32,8 @@ import ValidationNotificationsList from "./validation-notifications-list";
 import useAuthenticationFlowBuilderCore from "../../hooks/use-authentication-flow-builder-core-context";
 import useValidationStatus from "../../hooks/use-validation-status";
 import Notification, { NotificationType } from "../../models/notification";
+import { Resource } from "../../models/resources";
+import { StepTypes } from "../../models/steps";
 import "./validation-panel.scss";
 
 /**
@@ -133,7 +135,8 @@ const ValidationPanel: FunctionComponent<ValidationPanelPropsInterface> = ({
         setCurrentActiveTab
     } = useValidationStatus();
     const {
-        setLastInteractedResource
+        setLastInteractedResource,
+        setLastInteractedStepId
     } = useAuthenticationFlowBuilderCore();
 
     const errorNotifications: Notification[] = notifications.filter(
@@ -172,7 +175,13 @@ const ValidationPanel: FunctionComponent<ValidationPanelPropsInterface> = ({
         setSelectedNotification(notification);
         setOpenValidationPanel(false);
         if (notification.getResources().length === 1) {
-            setLastInteractedResource(notification.getResources()[0]);
+            const resource: Resource = notification.getResources()[0];
+
+            // Edits to a step's own properties are applied to the last interacted step.
+            if (Object.values(StepTypes).includes(resource?.type as StepTypes)) {
+                setLastInteractedStepId(resource.id);
+            }
+            setLastInteractedResource(resource);
         }
     };
 
