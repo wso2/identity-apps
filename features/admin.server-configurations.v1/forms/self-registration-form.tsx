@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2021-2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2021-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -302,7 +302,6 @@ export const SelfRegistrationForm: FunctionComponent<SelfRegistrationFormPropsIn
             "SelfRegistration.SendConfirmationOnCreation": string | boolean;
             "SelfRegistration.ShowUsernameUnavailability": string | boolean;
             "SelfRegistration.VerificationCode.ExpiryTime": string | boolean | unknown;
-            "SelfRegistration.Notification.InternallyManage"?: string | boolean;
         } = {
             "SelfRegistration.AutoLogin.Enable": values.autoLogin !== undefined
                 ? !!enableAutoLogin
@@ -324,14 +323,6 @@ export const SelfRegistrationForm: FunctionComponent<SelfRegistrationFormPropsIn
                 ? values.verificationLinkExpiryTime
                 : initialConnectorValues?.get("SelfRegistration.VerificationCode.ExpiryTime").value
         };
-
-        if (initialConnectorValues?.get("SelfRegistration.Notification.InternallyManage").value === "false" &&
-            enableAccountConfirmation !== undefined && !!enableAccountConfirmation) {
-            data = {
-                ...data,
-                "SelfRegistration.Notification.InternallyManage": true
-            };
-        }
 
         if (serverConfigurationConfig.dynamicConnectors) {
 
