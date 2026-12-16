@@ -95,10 +95,10 @@ const RemoteLoggingConfigForm = ({
     const featureConfig: FeatureConfigInterface = useSelector((state: AppState) => state.config.ui.features);
 
     const isConfigured: boolean = !!initialData && Object.keys(initialData).length > 0;
-    const hasCreatePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.create);
-    const hasUpdatePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.update);
-    const hasDeletePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.delete);
-    const isReadOnly: boolean = isConfigured ? !hasUpdatePermission : !hasCreatePermission;
+    const hasRemoteLoggingCreatePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.create);
+    const hasRemoteLoggingUpdatePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.update);
+    const hasRemoteLoggingDeletePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.delete);
+    const isReadOnly: boolean = isConfigured ? !hasRemoteLoggingUpdatePermission : !hasRemoteLoggingCreatePermission;
 
     const [ testNow, setTestNow ] = useState(false);
 
@@ -381,7 +381,7 @@ const RemoteLoggingConfigForm = ({
                                             { t("common:update") }
                                         </Button>
                                     ) }
-                                    { hasUpdatePermission && (
+                                    { hasRemoteLoggingUpdatePermission && (
                                         <Button
                                             size="medium"
                                             variant="contained"
@@ -403,7 +403,7 @@ const RemoteLoggingConfigForm = ({
                     </Grid>
                 </div>
             </Card>
-            { hasDeletePermission && (
+            { hasRemoteLoggingDeletePermission && (
                 <DangerZoneGroup sectionHeader={ t("applications:dangerZoneGroup.header") }>
                     <DangerZone
                         isButtonDisabled={ !initialData || Object.keys(initialData).length === 0 }
