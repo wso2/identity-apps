@@ -32,7 +32,11 @@ import { history } from "@wso2is/admin.core.v1/helpers/history";
 import useCompatibilitySettings from "@wso2is/admin.core.v1/hooks/use-compatibility-settings";
 import useEnableLegacyFlows, { LegacyFlowType } from "@wso2is/admin.core.v1/hooks/use-enable-legacy-flows";
 import useUIConfig from "@wso2is/admin.core.v1/hooks/use-ui-configs";
-import { CompatibilitySettingsInterface, FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
+import {
+    CompatibilitySettingsInterface,
+    FeatureConfigInterface,
+    Scim2CompatibilityInterface
+} from "@wso2is/admin.core.v1/models/config";
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { attributeConfig } from "@wso2is/admin.extensions.v1";
 import { useGetCurrentOrganizationType } from "@wso2is/admin.organizations.v1/hooks/use-get-organization-type";
@@ -233,9 +237,10 @@ export const EditBasicDetailsLocalClaims: FunctionComponent<EditBasicDetailsLoca
 
     const { compatibilitySettings } = useCompatibilitySettings();
 
-    const isReadOnlyAttributesEnforced: boolean =
-        (compatibilitySettings as CompatibilitySettingsInterface | undefined)?.scim2
-            ?.enforceReadOnlyAttributes === "true";
+    const scim2CompatibilitySettings: Scim2CompatibilityInterface | undefined =
+        (compatibilitySettings as CompatibilitySettingsInterface | undefined)?.scim2;
+
+    const isReadOnlyAttributesEnforced: boolean = scim2CompatibilitySettings?.enforceReadOnlyAttributes === "true";
 
     const isAgentAttribute: boolean = useMemo(() => {
         const agentAttributeProperty: Property = claim?.properties?.find(
