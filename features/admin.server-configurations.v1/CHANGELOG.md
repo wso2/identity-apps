@@ -1,5 +1,11 @@
 # @wso2is/admin.server-configurations.v1
 
+## 2.41.1
+
+### Patch Changes
+
+- [#11054](https://github.com/wso2/identity-apps/pull/11054) [`bbfb5788e4d2e8d8057faba571cc7fa9a1dc3ccd`](https://github.com/wso2/identity-apps/commit/bbfb5788e4d2e8d8057faba571cc7fa9a1dc3ccd) Thanks [@Thisara-Welmilla](https://github.com/Thisara-Welmilla)! - Stop the self registration form from re-enabling internally managed notifications
+
 ## 2.41.0
 
 ### Minor Changes
