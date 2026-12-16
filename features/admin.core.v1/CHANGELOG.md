@@ -1,5 +1,14 @@
 # @wso2is/admin.core.v1
 
+## 2.65.5
+
+### Patch Changes
+
+- [#11053](https://github.com/wso2/identity-apps/pull/11053) [`c11df43fe3d25a9f662bbb7ad0cef66980646b42`](https://github.com/wso2/identity-apps/commit/c11df43fe3d25a9f662bbb7ad0cef66980646b42) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Gate remote log publishing on the remote logging scopes: hide it without the read scope, and show the form read-only without the scope for the action.
+
+- Updated dependencies [[`c11df43fe3d25a9f662bbb7ad0cef66980646b42`](https://github.com/wso2/identity-apps/commit/c11df43fe3d25a9f662bbb7ad0cef66980646b42)]:
+  - @wso2is/admin.logs.v1@1.6.11
+
 ## 2.65.4
 
 ### Patch Changes
