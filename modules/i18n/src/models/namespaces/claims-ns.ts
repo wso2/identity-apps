@@ -600,6 +600,7 @@ export interface ClaimsNS {
                 attributeConfigurations: {
                     title: string;
                     description: string;
+                    readOnlyEnforcedDescription: string;
                 }
                 endUserProfile: string;
                 selfRegistration: string;
@@ -609,6 +610,7 @@ export interface ClaimsNS {
                 requiredHint: string;
                 readonly: string;
                 readonlyHint: string;
+                readOnlyEnforcedHint: string;
                 selfRegistrationReadOnlyHint: string;
             };
         };

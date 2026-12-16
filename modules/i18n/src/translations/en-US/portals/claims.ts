@@ -553,11 +553,13 @@ export const claims: ClaimsNS = {
                 administratorConsole: "Administrator Console",
                 attributeConfigurations: {
                     description: "Define how attributes appear and behave in different flows. These settings control only the user interface. They do not affect backend or API validation.",
+                    readOnlyEnforcedDescription: "Define how attributes appear and behave in different flows.",
                     title: "Attribute Configurations"
                 },
                 displayByDefault: "Display",
                 displayByDefaultHint: "If selected, this attribute will be displayed by default in the profile. Required attributes must be displayed.",
                 endUserProfile: "End-User Profile",
+                readOnlyEnforcedHint: "If this is selected, the value of this attribute is read-only in the profile and cannot be updated through the SCIM 2.0 APIs.",
                 readonly: "Read-only",
                 readonlyHint: "If this is selected, the value of this attribute is read-only in the profile. Be sure to select this option if the attribute value is system-defined.",
                 required: "Required",
