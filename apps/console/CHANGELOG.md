@@ -1,5 +1,11 @@
 # @wso2is/console
 
+## 4.41.9
+
+### Patch Changes
+
+- [#11058](https://github.com/wso2/identity-apps/pull/11058) [`98de41d6f49eca4a46f2c689a26b55e71982662d`](https://github.com/wso2/identity-apps/commit/98de41d6f49eca4a46f2c689a26b55e71982662d) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Publish Maven releases to Nexus 3 at maven.choreolabs.com
+
 ## 4.41.8
 
 ### Patch Changes
