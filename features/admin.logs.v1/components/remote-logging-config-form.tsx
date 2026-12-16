@@ -21,6 +21,9 @@ import Card from "@oxygen-ui/react/Card";
 import Grid from "@oxygen-ui/react/Grid";
 import Skeleton from "@oxygen-ui/react/Skeleton";
 import Stack from "@oxygen-ui/react/Stack";
+import { useRequiredScopes } from "@wso2is/access-control";
+import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
+import { AppState } from "@wso2is/admin.core.v1/store";
 import { AlertInterface, AlertLevels, IdentifiableComponentInterface,
     HttpErrorResponseDataInterface
 } from "@wso2is/core/models";
@@ -39,7 +42,7 @@ import toLower from "lodash-es/toLower";
 import React, { ReactElement, useState } from "react";
 import { FormRenderProps } from "react-final-form";
 import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "redux";
 import restoreRemoteLogPublishingConfiguration from "../api/restore-remote-log-publishing-configuration";
 import updateRemoteLogPublishingConfiguration from "../api/update-remote-log-publishing-configuration";
@@ -88,6 +91,14 @@ const RemoteLoggingConfigForm = ({
     const dispatch: Dispatch = useDispatch();
 
     const { t } = useTranslation();
+
+    const featureConfig: FeatureConfigInterface = useSelector((state: AppState) => state.config.ui.features);
+
+    const isConfigured: boolean = !!initialData && Object.keys(initialData).length > 0;
+    const hasRemoteLoggingCreatePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.create);
+    const hasRemoteLoggingUpdatePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.update);
+    const hasRemoteLoggingDeletePermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.delete);
+    const isReadOnly: boolean = isConfigured ? !hasRemoteLoggingUpdatePermission : !hasRemoteLoggingCreatePermission;
 
     const [ testNow, setTestNow ] = useState(false);
 
@@ -257,6 +268,7 @@ const RemoteLoggingConfigForm = ({
                                         placeholder={ t("console:manage.features.serverConfigs." +
                                             "remoteLogPublishing.fields.remoteURL.placeholder") }
                                         component={ TextFieldAdapter }
+                                        readOnly={ isReadOnly }
                                         maxLength={ 100 }
                                         minLength={ 0 }
                                     />
@@ -274,6 +286,7 @@ const RemoteLoggingConfigForm = ({
                                         placeholder={ t("console:manage.features.serverConfigs." +
                                             "remoteLogPublishing.fields.publishInterval.placeholder") }
                                         component={ TextFieldAdapter }
+                                        readOnly={ isReadOnly }
                                         maxLength={ 100 }
                                         minLength={ 0 }
                                         minValue={ 15 }
@@ -292,6 +305,7 @@ const RemoteLoggingConfigForm = ({
                                         placeholder={ t("console:manage.features.serverConfigs." +
                                             "remoteLogPublishing.fields.advanced.connectionTimeout.placeholder") }
                                         component={ TextFieldAdapter }
+                                        readOnly={ isReadOnly }
                                         maxLength={ 100 }
                                         minLength={ 0 }
                                         minValue={ 1000 }
@@ -303,6 +317,7 @@ const RemoteLoggingConfigForm = ({
                                         label={ t("console:manage.features.serverConfigs." +
                                             "remoteLogPublishing.fields.advanced.verifyHostname.label") }
                                         component={ CheckboxFieldAdapter }
+                                        disabled={ isReadOnly }
                                     />
                                     <Heading as="h5" bold="500">
                                         { t("console:manage.features.serverConfigs.remoteLogPublishing.fields." +
@@ -327,6 +342,7 @@ const RemoteLoggingConfigForm = ({
                                             "remoteLogPublishing.fields.advanced.basicAuthConfig." +
                                             "serverUsername.placeholder") }
                                         component={ TextFieldAdapter }
+                                        readOnly={ isReadOnly }
                                         maxLength={ 100 }
                                         minLength={ 0 }
                                     />
@@ -349,56 +365,66 @@ const RemoteLoggingConfigForm = ({
                                             "remoteLogPublishing.fields.advanced.basicAuthConfig." +
                                             "serverPassword.placeholder") }
                                         component={ TextFieldAdapter }
+                                        readOnly={ isReadOnly }
                                         maxLength={ 100 }
                                         minLength={ 0 }
                                     />
-                                    <Button
-                                        size="medium"
-                                        variant="contained"
-                                        onClick={ handleSubmit }
-                                        className={ "button-container form-field-margin-top" }
-                                        data-componentid={ `${componentId}-submit-button` }
-                                        loading={ isLoading }
-                                    >
-                                        { t("common:update") }
-                                    </Button>
-                                    <Button
-                                        size="medium"
-                                        variant="contained"
-                                        onClick={ handleTestNow }
-                                        className={ "button-container form-field-margin-top form-field-margin-left" }
-                                        data-componentid={ `${componentId}-test-button` }
-                                        loading={ isTesting }
-                                        disabled={ !initialData || Object.keys(initialData).length === 0 }
-                                    >
-                                        { t("console:manage.features.serverConfigs.remoteLogPublishing." +
-                                            "testButtonText") }
-                                    </Button>
+                                    { !isReadOnly && (
+                                        <Button
+                                            size="medium"
+                                            variant="contained"
+                                            onClick={ handleSubmit }
+                                            className={ "button-container form-field-margin-top" }
+                                            data-componentid={ `${componentId}-submit-button` }
+                                            loading={ isLoading }
+                                        >
+                                            { t("common:update") }
+                                        </Button>
+                                    ) }
+                                    { hasRemoteLoggingUpdatePermission && (
+                                        <Button
+                                            size="medium"
+                                            variant="contained"
+                                            onClick={ handleTestNow }
+                                            className={
+                                                "button-container form-field-margin-top form-field-margin-left"
+                                            }
+                                            data-componentid={ `${componentId}-test-button` }
+                                            loading={ isTesting }
+                                            disabled={ !initialData || Object.keys(initialData).length === 0 }
+                                        >
+                                            { t("console:manage.features.serverConfigs.remoteLogPublishing." +
+                                                "testButtonText") }
+                                        </Button>
+                                    ) }
                                 </form>
                             ) }
                         />
                     </Grid>
                 </div>
             </Card>
-            <DangerZoneGroup sectionHeader={ t("applications:dangerZoneGroup.header") }>
-                <DangerZone
-                    isButtonDisabled={ !initialData || Object.keys(initialData).length === 0 }
-                    data-componentid={ `${componentId}-danger-zone` }
-                    actionTitle={ t("console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.title", {
-                        logType: startCase(toLower(logType))
-                    }) }
-                    buttonText={ t("console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.button") }
-                    header={ t("console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.header", {
-                        logType: startCase(toLower(logType))
-                    }) }
-                    subheader={ t("console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.subheader", {
-                        logType: toLower(logType)
-                    }) }
-                    onActionClick={ (): void => {
-                        setShowDeleteConfirmationModal(true);
-                    } }
-                />
-            </DangerZoneGroup>
+            { hasRemoteLoggingDeletePermission && (
+                <DangerZoneGroup sectionHeader={ t("applications:dangerZoneGroup.header") }>
+                    <DangerZone
+                        isButtonDisabled={ !initialData || Object.keys(initialData).length === 0 }
+                        data-componentid={ `${componentId}-danger-zone` }
+                        actionTitle={ t("console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.title", {
+                            logType: startCase(toLower(logType))
+                        }) }
+                        buttonText={ t("console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.button") }
+                        header={ t("console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.header", {
+                            logType: startCase(toLower(logType))
+                        }) }
+                        subheader={ t(
+                            "console:manage.features.serverConfigs.remoteLogPublishing.dangerZone.subheader", {
+                                logType: toLower(logType)
+                            }) }
+                        onActionClick={ (): void => {
+                            setShowDeleteConfirmationModal(true);
+                        } }
+                    />
+                </DangerZoneGroup>
+            ) }
             <ConfirmationModal
                 onClose={ (): void => setShowDeleteConfirmationModal(false) }
                 type="negative"

@@ -65,6 +65,7 @@ const LogsPage: FunctionComponent<LogsPageInterface> = (props: LogsPageInterface
     const { getLink } = useDocumentation();
 
     const hasAuditLogAccessPermissions: boolean = useRequiredScopes(featureConfig?.auditLogs?.scopes?.feature);
+    const hasRemoteLoggingReadPermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.read);
 
     const handleTabChange = (e: SyntheticEvent, data: TabProps): void => {
         setActiveTabIndex(data.activeIndex as number);
@@ -129,7 +130,7 @@ const LogsPage: FunctionComponent<LogsPageInterface> = (props: LogsPageInterface
 
     const renderLogPublishSettings = (): ReactElement => {
 
-        if (featureConfig?.auditLogs.disabledFeatures?.includes(FeatureFlagConstants
+        if (!hasRemoteLoggingReadPermission || featureConfig?.auditLogs.disabledFeatures?.includes(FeatureFlagConstants
             .FEATURE_FLAG_KEY_MAP.REMOTE_LOG_PUBLISH)) {
 
             return <></>;
