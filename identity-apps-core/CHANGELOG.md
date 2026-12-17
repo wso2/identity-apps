@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.16
+
+### Patch Changes
+
+- [#11039](https://github.com/wso2/identity-apps/pull/11039) [`f0b39c05d872db374179b8ea45560ea3791365d5`](https://github.com/wso2/identity-apps/commit/f0b39c05d872db374179b8ea45560ea3791365d5) Thanks [@Thisara-Welmilla](https://github.com/Thisara-Welmilla)! - Show the password history policy message on the flow error page when a password reset is rejected because the password was used recently.
+
 ## 5.12.15
 
 ### Patch Changes
