@@ -1,5 +1,14 @@
 # @wso2is/console
 
+## 4.41.12
+
+### Patch Changes
+
+- [#11044](https://github.com/wso2/identity-apps/pull/11044) [`2d35f8fdb1b920f034c92944c67077346db83782`](https://github.com/wso2/identity-apps/commit/2d35f8fdb1b920f034c92944c67077346db83782) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Require the action code on the Authsignal node of flows
+
+- Updated dependencies [[`2d35f8fdb1b920f034c92944c67077346db83782`](https://github.com/wso2/identity-apps/commit/2d35f8fdb1b920f034c92944c67077346db83782)]:
+  - @wso2is/i18n@2.63.11
+
 ## 4.41.11
 
 ### Patch Changes
