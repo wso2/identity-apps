@@ -22,17 +22,13 @@ import Typography from "@oxygen-ui/react/Typography";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import React, { FocusEvent, FunctionComponent, ReactElement } from "react";
 import { useTranslation } from "react-i18next";
+import { AUTHSIGNAL_ACTION_CODE_META_KEY } from "../../../hooks/use-authsignal-action-code-validation";
 import { CommonResourcePropertiesPropsInterface } from "../resource-properties";
 
 /**
  * Props interface of {@link AuthsignalProperties}
  */
 type AuthsignalPropertiesPropsInterface = CommonResourcePropertiesPropsInterface & IdentifiableComponentInterface;
-
-/**
- * Executor meta key the connector reads the action code of the Authsignal flow to run from.
- */
-const ACTION_CODE_META_KEY: string = "authsignalActionCode";
 
 /**
  * Properties of a step using the Authsignal executor.
@@ -47,7 +43,9 @@ const AuthsignalProperties: FunctionComponent<AuthsignalPropertiesPropsInterface
 }: AuthsignalPropertiesPropsInterface): ReactElement => {
     const { t } = useTranslation();
 
-    const actionCode: string = (resource?.data?.action?.executor?.meta?.[ ACTION_CODE_META_KEY ] as string) ?? "";
+    const actionCode: string =
+        (resource?.data?.action?.executor?.meta?.[ AUTHSIGNAL_ACTION_CODE_META_KEY ] as string) ?? "";
+    const isActionCodeEmpty: boolean = !actionCode.trim();
 
     return (
         <Stack gap={ 2 } data-componentid={ componentId }>
@@ -58,10 +56,16 @@ const AuthsignalProperties: FunctionComponent<AuthsignalPropertiesPropsInterface
                 // Remount per step so the uncontrolled value follows the selected step.
                 key={ resource?.id }
                 fullWidth
+                required
+                // The Oxygen text field renders its own label, which needs the required marker separately.
+                InputLabelProps={ { required: true } }
                 size="small"
                 label={ t("flows:core.executions.authsignal.actionCode.label") }
                 placeholder={ t("flows:core.executions.authsignal.actionCode.placeholder") }
-                helperText={ t("flows:core.executions.authsignal.actionCode.hint") }
+                error={ isActionCodeEmpty }
+                helperText={ isActionCodeEmpty
+                    ? t("flows:core.executions.authsignal.actionCode.validation.required")
+                    : t("flows:core.executions.authsignal.actionCode.hint") }
                 defaultValue={ actionCode }
                 onBlur={ (event: FocusEvent<HTMLInputElement>): void => {
                     const trimmedActionCode: string = event.target.value.trim();
@@ -70,7 +74,11 @@ const AuthsignalProperties: FunctionComponent<AuthsignalPropertiesPropsInterface
                     event.target.value = trimmedActionCode;
 
                     if (trimmedActionCode !== actionCode) {
-                        onChange(`action.executor.meta.${ ACTION_CODE_META_KEY }`, trimmedActionCode, resource);
+                        onChange(
+                            `action.executor.meta.${ AUTHSIGNAL_ACTION_CODE_META_KEY }`,
+                            trimmedActionCode,
+                            resource
+                        );
                     }
                 } }
                 data-componentid={ `${componentId}-action-code` }
