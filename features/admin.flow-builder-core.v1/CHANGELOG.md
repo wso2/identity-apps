@@ -1,5 +1,11 @@
 # @wso2is/admin.flow-builder-core.v1
 
+## 0.18.2
+
+### Patch Changes
+
+- [#11044](https://github.com/wso2/identity-apps/pull/11044) [`2d35f8fdb1b920f034c92944c67077346db83782`](https://github.com/wso2/identity-apps/commit/2d35f8fdb1b920f034c92944c67077346db83782) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Require the action code on the Authsignal node of flows
+
 ## 0.18.1
 
 ### Patch Changes
