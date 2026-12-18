@@ -26,6 +26,7 @@ import {
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { commonConfig as commonExtensionConfig } from "@wso2is/admin.extensions.v1";
 import { PRIMARY_USERSTORE } from "@wso2is/admin.userstores.v1/constants/user-store-constants";
+import { isClaimFlagTrue } from "@wso2is/common.users.v1/utils/profile-utils";
 import { ProfileConstants } from "@wso2is/core/constants";
 import { IdentityAppsApiException } from "@wso2is/core/exceptions";
 import { isFeatureEnabled } from "@wso2is/core/helpers";
@@ -250,7 +251,9 @@ const UserProfileForm: FunctionComponent<UserProfileFormPropsInterface> = ({
                 }
 
                 if (isMultipleEmailAndMobileNumberEnabled && isEmailVerificationEnabled) {
-                    const isPrimaryEmailVerified: boolean = initialValues[systemSchema]?.[primaryEmailVerifiedField];
+                    const isPrimaryEmailVerified: boolean = isClaimFlagTrue(
+                        initialValues[systemSchema]?.[primaryEmailVerifiedField]
+                    );
 
                     if (isPrimaryEmailVerified) {
                         const rawVerifiedEmailAddresses: unknown = (
@@ -290,8 +293,9 @@ const UserProfileForm: FunctionComponent<UserProfileFormPropsInterface> = ({
                 }
 
                 if (isMultipleEmailAndMobileNumberEnabled && isMobileVerificationEnabled) {
-                    const isPrimaryMobileVerified: boolean = initialValues[systemSchema]
-                        ?.[primaryMobileNumberVerifiedField];
+                    const isPrimaryMobileVerified: boolean = isClaimFlagTrue(
+                        initialValues[systemSchema]?.[primaryMobileNumberVerifiedField]
+                    );
 
                     if (isPrimaryMobileVerified) {
                         const rawVerifiedMobileNumbers: unknown = (
