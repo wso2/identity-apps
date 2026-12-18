@@ -18,6 +18,7 @@
 
 import { Element } from "@wso2is/admin.flow-builder-core.v1/models/elements";
 import { StaticStepTypes, Step, StepTypes } from "@wso2is/admin.flow-builder-core.v1/models/steps";
+import RegistrationFlowExecutorConstants from "../../constants/registration-flow-executor-constants";
 import { RegistrationFlow } from "../../models/flow";
 import defaultEndNodeTemplate from "../templates/default-end-node.json";
 
@@ -53,15 +54,48 @@ const updateNavigationReferences = (components: Element[]): Element[] => {
 };
 
 /**
- * Migrates old registration flows with USER_ONBOARD nodes to the new END node format.
+ * Moves an END step that still names the user provisioning executor to the provisioning dispatch executor.
+ *
+ * The dispatch executor provisions only the user when the flow collects no organization details, so it is safe
+ * as the default END executor for every registration flow.
+ *
+ * @param step - Step to migrate
+ * @returns The step with the dispatch executor, or the step unchanged
+ */
+const migrateProvisioningExecutor = (step: Step): Step => {
+    const executor: Record<string, unknown> | undefined = step.data?.action?.executor;
+
+    if (step.type !== StepTypes.End ||
+        executor?.name !== RegistrationFlowExecutorConstants.USER_PROVISIONING_EXECUTOR) {
+        return step;
+    }
+
+    return {
+        ...step,
+        data: {
+            ...step.data,
+            action: {
+                ...step.data.action,
+                executor: {
+                    ...(executor ?? {}),
+                    name: RegistrationFlowExecutorConstants.PROVISIONING_DISPATCH_EXECUTOR
+                }
+            }
+        }
+    };
+};
+
+/**
+ * Migrates old registration flows with USER_ONBOARD nodes to the new END node format and moves END steps that
+ * still name the user provisioning executor to the provisioning dispatch executor.
  *
  * This migrator:
- * 1. Checks if the flow needs migration (contains USER_ONBOARD nodes)
+ * 1. Checks if the flow needs migration (contains USER_ONBOARD nodes or a user provisioning END executor)
  * 2. Returns the original flow if no migration is needed
- * 3. Identifies USER_ONBOARD nodes in the flow
- * 4. Replaces them with the new configurable END node
- * 5. Updates any navigation references pointing to USER_ONBOARD nodes
- * 6. Preserves the position of the original USER_ONBOARD node
+ * 3. Replaces USER_ONBOARD nodes with the new configurable END node
+ * 4. Updates navigation references pointing to USER_ONBOARD nodes
+ * 5. Preserves the position of the original USER_ONBOARD node
+ * 6. Switches the END executor to the provisioning dispatch executor, preserving its metadata
  *
  * @param flow - The registration flow to migrate
  * @returns The migrated registration flow with END nodes, or the original flow if no migration is needed
@@ -71,7 +105,10 @@ const endStepMigrator = (flow: RegistrationFlow): RegistrationFlow => {
         return flow;
     }
 
-    const needsMigration: boolean = flow.steps.some((step: Step) => step.type === StaticStepTypes.UserOnboard);
+    const needsMigration: boolean = flow.steps.some((step: Step) =>
+        step.type === StaticStepTypes.UserOnboard ||
+        (step.type === StepTypes.End &&
+            step.data?.action?.executor?.name === RegistrationFlowExecutorConstants.USER_PROVISIONING_EXECUTOR));
 
     if (!needsMigration) {
         return flow;
@@ -90,20 +127,22 @@ const endStepMigrator = (flow: RegistrationFlow): RegistrationFlow => {
             return endNode;
         }
 
+        const migratedStep: Step = migrateProvisioningExecutor(step);
+
         // For other steps, check if they have navigation references to USER_ONBOARD
-        if (step.data && step.data.components) {
-            const updatedComponents: Element[] = updateNavigationReferences(step.data.components);
+        if (migratedStep.data && migratedStep.data.components) {
+            const updatedComponents: Element[] = updateNavigationReferences(migratedStep.data.components);
 
             return {
-                ...step,
+                ...migratedStep,
                 data: {
-                    ...step.data,
+                    ...migratedStep.data,
                     components: updatedComponents
                 }
             };
         }
 
-        return step;
+        return migratedStep;
     });
 
     return {

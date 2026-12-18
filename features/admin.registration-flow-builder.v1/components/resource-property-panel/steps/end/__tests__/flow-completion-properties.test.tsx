@@ -23,16 +23,20 @@ import { RenderResult, fireEvent, render, screen, within } from "@wso2is/unit-te
 import { Node } from "@xyflow/react";
 import React from "react";
 import { Mock, beforeEach, describe, expect, it, vi } from "vitest";
+import OrganizationAttributeConstants from "../../../../../constants/organization-attribute-constants";
 import RegistrationFlowExecutorConstants from "../../../../../constants/registration-flow-executor-constants";
+import { AttributeType } from "../../../../../models/attributes";
 import FlowCompletionProperties from "../flow-completion-properties";
 import type {} from "@testing-library/jest-dom/vitest";
 
 const mocks: {
+    getNodes: Mock<() => Node[]>;
     useAuthenticationFlowBuilderCore: Mock;
     useNodesData: Mock;
     updateNodeData: Mock<(_id: string, _update: (_node: Node) => Record<string, unknown>) => void>;
     useSharedOrganizationRoles: Mock;
 } = vi.hoisted(() => ({
+    getNodes: vi.fn(),
     updateNodeData: vi.fn(),
     useAuthenticationFlowBuilderCore: vi.fn(),
     useNodesData: vi.fn(),
@@ -41,7 +45,7 @@ const mocks: {
 
 vi.mock("@xyflow/react", () => ({
     useNodesData: mocks.useNodesData,
-    useReactFlow: () => ({ updateNodeData: mocks.updateNodeData })
+    useReactFlow: () => ({ getNodes: mocks.getNodes, updateNodeData: mocks.updateNodeData })
 }));
 vi.mock("@wso2is/admin.flow-builder-core.v1/hooks/use-authentication-flow-builder-core-context", () => ({
     default: mocks.useAuthenticationFlowBuilderCore
@@ -73,6 +77,15 @@ describe("FlowCompletionProperties organization provisioning", () => {
         type: StepTypes.End,
         version: "0.1.0"
     };
+    const organizationNameStep: Node = {
+        data: { components: [ { components: [ { config: {
+            identifier: OrganizationAttributeConstants.ORGANIZATION_NAME_IDENTIFIER,
+            identifierType: AttributeType.Organization
+        } } ] } ] },
+        id: "view",
+        position: { x: 0, y: 0 },
+        type: StepTypes.View
+    };
     const roles: RolesV2ResponseInterface = {
         Resources: [
             { audience: { display: "Organization", type: "ORGANIZATION", value: "organization-id" },
@@ -96,6 +109,8 @@ describe("FlowCompletionProperties organization provisioning", () => {
     };
 
     beforeEach(() => {
+        mocks.getNodes.mockReset();
+        mocks.getNodes.mockReturnValue([ endStep, organizationNameStep ]);
         mocks.updateNodeData.mockReset();
         mocks.useNodesData.mockReset();
         mocks.useNodesData.mockReturnValue(endStep);
@@ -120,6 +135,16 @@ describe("FlowCompletionProperties organization provisioning", () => {
         mocks.useNodesData.mockReturnValue({ data: { action: { executor: {
             name: RegistrationFlowExecutorConstants.USER_PROVISIONING_EXECUTOR
         } } } });
+
+        renderProperties();
+
+        expect(screen.queryByTestId(`${componentId}-provision-target`)).not.toBeInTheDocument();
+        expect(screen.queryByTestId(`${componentId}-organization-roles`)).not.toBeInTheDocument();
+        expect(mocks.updateNodeData).not.toHaveBeenCalled();
+    });
+
+    it("hides organization settings when the flow collects no organization name", () => {
+        mocks.getNodes.mockReturnValue([ endStep ]);
 
         renderProperties();
 
