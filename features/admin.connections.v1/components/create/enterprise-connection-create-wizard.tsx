@@ -79,19 +79,31 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "redux";
 import { Icon, Grid as SemanticGrid } from "semantic-ui-react";
-import { createConnection, useGetConnectionTemplate } from "../../api/connections";
+import {
+    createConnection,
+    getFederatedAuthenticatorMetadata,
+    useGetConnectionTemplate
+} from "../../api/connections";
 import { getConnectionIcons, getConnectionWizardStepIcons } from "../../configs/ui";
 import { ConnectionUIConstants } from "../../constants/connection-ui-constants";
+import { FederatedAuthenticatorConstants } from "../../constants/federated-authenticator-constants";
 import { AuthenticatorMeta } from "../../meta/authenticator-meta";
 import {
     AuthProtocolTypes,
+    CommonPluggableComponentPropertyInterface,
     ConnectionInterface,
     ConnectionTemplateInterface,
     EnterpriseConnectionCreateWizardGeneralFormValuesInterface,
+    FederatedAuthenticatorMetaInterface,
     GenericConnectionCreateWizardPropsInterface,
     IdpNameValidationCache
 } from "../../models/connection";
+import { getPropertyMetadata } from "../../utils/common-pluggable-component-utils";
 import { ConnectionsManagementUtils } from "../../utils/connection-utils";
+import { applyOIDCClientAuthenticationSelection } from "../../utils/oidc-client-authentication-utils";
+
+const OIDC_CLIENT_AUTHENTICATION: typeof ConnectionUIConstants.OIDC_CLIENT_AUTHENTICATION =
+    ConnectionUIConstants.OIDC_CLIENT_AUTHENTICATION;
 
 /**
  * Proptypes for the enterprise identity provider
@@ -158,6 +170,9 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
     const [ selectedSamlConfigMode, setSelectedSamlConfigMode ] = useState<SamlConfigurationMode>("file");
     const [ pastedPEMContent, setPastedPEMContent ] = useState<string>(null);
     const [ isSubmitting, setIsSubmitting ] = useState<boolean>(false);
+    const [ isClientAuthenticationPickerEnabled, setIsClientAuthenticationPickerEnabled ] = useState<boolean>(false);
+    const [ clientAuthenticationMechanism, setClientAuthenticationMechanism ] = useState<string>(
+        OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM);
 
     const enterpriseConnectionFeatureStatus: FeatureStatus = useCheckFeatureStatus(
         FeatureFlagConstants.FEATURE_FLAG_KEY_MAP.CONNECTIONS_ENTERPRISE
@@ -201,9 +216,23 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
         setSelectedTemplateId(templateId);
     }, [ selectedProtocol ]);
 
-    const initialValues: { NameIDType: string, RequestMethod: string, name: string } = useMemo(() => ({
+    /**
+     * Offer the client authentication picker only when the server's OIDC connections have the
+     * `ClientAuthenticationMethod` property.
+     */
+    useEffect(() => {
+        getFederatedAuthenticatorMetadata(FederatedAuthenticatorConstants.AUTHENTICATOR_IDS.OIDC_AUTHENTICATOR_ID)
+            .then((metadata: FederatedAuthenticatorMetaInterface) => {
+                setIsClientAuthenticationPickerEnabled(
+                    !!getPropertyMetadata(OIDC_CLIENT_AUTHENTICATION.METHOD_KEY, metadata?.properties));
+            })
+            .catch(() => setIsClientAuthenticationPickerEnabled(false));
+    }, []);
+
+    const initialValues: Record<string, string> = useMemo(() => ({
         NameIDType: "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified",
         RequestMethod: "post",
+        [ OIDC_CLIENT_AUTHENTICATION.METHOD_KEY ]: OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM,
         name: EMPTY_STRING // This must be filled by the user.
     }), []);
 
@@ -302,13 +331,28 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
 
             // Populate user entered values
             identityProvider.name = values?.name?.toString();
-            identityProvider.federatedAuthenticators.authenticators[ FIRST_ENTRY ].properties = [
+            const oidcProperties: CommonPluggableComponentPropertyInterface[] = [
                 { "key": "ClientId", "value": values?.clientId?.toString() },
                 { "key": "ClientSecret", "value": values?.clientSecret?.toString() },
                 { "key": "OAuth2AuthzEPUrl", "value": values?.authorizationEndpointUrl?.toString() },
                 { "key": "OAuth2TokenEPUrl", "value": values?.tokenEndpointUrl?.toString() },
                 { "key": "callbackUrl", "value": config?.deployment?.customServerHost + "/commonauth" }
             ];
+
+            // A client secret is sent in the request body, as before; the connection settings can change that.
+            identityProvider.federatedAuthenticators.authenticators[ FIRST_ENTRY ].properties =
+                isClientAuthenticationPickerEnabled
+                    ? applyOIDCClientAuthenticationSelection(
+                        [
+                            ...oidcProperties,
+                            {
+                                key: OIDC_CLIENT_AUTHENTICATION.METHOD_KEY,
+                                value: values?.[ OIDC_CLIENT_AUTHENTICATION.METHOD_KEY ]?.toString()
+                            }
+                        ],
+                        OIDC_CLIENT_AUTHENTICATION.METHODS.CLIENT_SECRET_POST
+                    )
+                    : oidcProperties;
             // Certificates: bind the JWKS URL if exists otherwise pem
             identityProvider[ "certificate" ][ "jwksUri" ] = values.jwks_endpoint ?? EMPTY_STRING;
             identityProvider[ "certificate" ][ "certificates" ] = [ pemString ? btoa(pemString) : EMPTY_STRING ];
@@ -671,6 +715,20 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
         </WizardPage>
     );
 
+    const isClientSecretMechanism: boolean = !isClientAuthenticationPickerEnabled
+        || clientAuthenticationMechanism === OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM;
+
+    /**
+     * Checks whether the client secret is required for the client authentication picked in the form.
+     *
+     * @param values - Form values.
+     * @returns `true` unless the picker is shown and a mechanism other than client secret is picked.
+     */
+    const isOIDCClientSecretRequired = (values: Record<string, unknown>): boolean => {
+        return !isClientAuthenticationPickerEnabled
+            || values?.[ OIDC_CLIENT_AUTHENTICATION.METHOD_KEY ] === OIDC_CLIENT_AUTHENTICATION.CLIENT_SECRET_MECHANISM;
+    };
+
     const oidcConfigurationPage = () => {
         return (
             <WizardPage
@@ -681,10 +739,12 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
                         required,
                         length(OIDC_CLIENT_ID_MAX_LENGTH)
                     )(values.clientId);
-                    errors.clientSecret = composeValidators(
-                        required,
-                        length(OIDC_CLIENT_SECRET_MAX_LENGTH)
-                    )(values.clientSecret);
+                    if (isOIDCClientSecretRequired(values)) {
+                        errors.clientSecret = composeValidators(
+                            required,
+                            length(OIDC_CLIENT_SECRET_MAX_LENGTH)
+                        )(values.clientSecret);
+                    }
                     errors.authorizationEndpointUrl = composeValidators(
                         required,
                         isUrl,
@@ -701,6 +761,26 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
 
                     return errors;
                 } }>
+                { isClientAuthenticationPickerEnabled && (
+                    <Field.Dropdown
+                        ariaLabel="clientAuthenticationMethod"
+                        name={ OIDC_CLIENT_AUTHENTICATION.METHOD_KEY }
+                        label={ t(`${ CLIENT_AUTHENTICATION_I18N_PREFIX }.mechanism.label`) }
+                        required={ true }
+                        options={ OIDC_CLIENT_AUTHENTICATION.MECHANISMS.map(
+                            (mechanism: { LABEL_KEY: string; VALUE: string }) => ({
+                                key: mechanism.VALUE,
+                                text: t(`${ CLIENT_AUTHENTICATION_I18N_PREFIX }.mechanism.options.${
+                                    mechanism.LABEL_KEY }`),
+                                value: mechanism.VALUE
+                            })) }
+                        value={ clientAuthenticationMechanism }
+                        listen={ (value: string) => setClientAuthenticationMechanism(value) }
+                        hint={ t(`${ CLIENT_AUTHENTICATION_I18N_PREFIX }.mechanism.hint`) }
+                        data-componentid={ `${ componentId }-form-wizard-oidc-idp-client-authentication-method` }
+                        width={ 13 }
+                    />
+                ) }
                 <Field.Input
                     ariaLabel="clientId"
                     inputType="client_id"
@@ -719,7 +799,11 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
                     inputType="password"
                     name="clientSecret"
                     label={ "Client secret" }
-                    required={ true }
+                    required={ isClientSecretMechanism }
+                    disabled={ !isClientSecretMechanism }
+                    hint={ isClientSecretMechanism
+                        ? undefined
+                        : t(`${ CLIENT_AUTHENTICATION_I18N_PREFIX }.clientSecretNotUsedHint`) }
                     hidePassword={ t("common:hide") }
                     showPassword={ t("common:show") }
                     maxLength={ 100 }
@@ -1153,6 +1237,8 @@ export const EnterpriseConnectionCreateWizard: FC<EnterpriseConnectionCreateWiza
 };
 
 // OIDC form constants.
+const CLIENT_AUTHENTICATION_I18N_PREFIX: string =
+    "authenticationProvider:forms.authenticatorSettings.oidc.clientAuthentication";
 const OIDC_CLIENT_ID_MAX_LENGTH: MinMax = { max: 100, min: 1 };
 const OIDC_CLIENT_SECRET_MAX_LENGTH: MinMax = { max: 100, min: 1 };
 const OIDC_URL_MAX_LENGTH: MinMax = { max: 2048, min: 10 };
