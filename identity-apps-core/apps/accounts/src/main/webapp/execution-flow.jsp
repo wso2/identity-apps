@@ -254,6 +254,12 @@
                     }
                 };
 
+                // A flow entered through a one-time link carries a code the server consumes on the first call, so a
+                // reload - changing the language, for one - cannot ask for the step again. These hold the step the
+                // code already produced, keyed by the code itself so a newer link is not answered with an older step.
+                const CONFIRMATION_FLOW_DATA_KEY = "confirmationFlowData";
+                const MLT_FLOW_DATA_KEY = "mltFlowData";
+
                 /**
                  * Clears what the flow kept in the browser, except the A/B testing key, which outlives a flow.
                  */
@@ -264,6 +270,46 @@
 
                     if (abTestingKey !== null) {
                         localStorage.setItem(abTestingKeyStorageKey, abTestingKey);
+                    }
+
+                    try {
+                        sessionStorage.removeItem(CONFIRMATION_FLOW_DATA_KEY);
+                        sessionStorage.removeItem(MLT_FLOW_DATA_KEY);
+                    } catch (error) {
+                        // Nothing was kept if session storage is unavailable.
+                    }
+                };
+
+                /**
+                 * The step kept for `token`, or null when nothing was kept for it.
+                 */
+                const readStoredFlowStep = (key, token) => {
+                    try {
+                        const stored = JSON.parse(sessionStorage.getItem(key));
+
+                        return stored && stored.token === token && stored.flowData ? stored.flowData : null;
+                    } catch (error) {
+                        try {
+                            sessionStorage.removeItem(key);
+                        } catch (removeError) {
+                            // Session storage is unavailable, so there is nothing to drop.
+                        }
+
+                        return null;
+                    }
+                };
+
+                const storeFlowStep = (key, token, flowData) => {
+                    try {
+                        sessionStorage.setItem(key, JSON.stringify({ flowData: flowData, token: token }));
+                    } catch (error) {
+                        // A full or blocked session storage only costs the restore on reload; the flow goes on.
+                        // Whatever step was kept before is now the older one, so drop it rather than restore it.
+                        try {
+                            sessionStorage.removeItem(key);
+                        } catch (removeError) {
+                            // Session storage is unavailable, so nothing was kept to begin with.
+                        }
                     }
                 };
 
@@ -394,6 +440,15 @@
 
                 useEffect(() => {
                     if (mlt !== "null" && flowId !== "null") {
+                        const storedStep = readStoredFlowStep(MLT_FLOW_DATA_KEY, mlt);
+
+                        if (storedStep) {
+                            handleFlowResponse(storedStep);
+                            setLoading(false);
+
+                            return;
+                        }
+
                         setPostBody({
                             flowId: flowId,
                             actionId: "",
@@ -415,14 +470,22 @@
 
                 useEffect(() => {
                     if (confirmationCode !== "null" && !confirmationEffectDone) {
-                        setPostBody({
-                            applicationId: spId,
-                            flowType: flowType,
-                            inputs: {
-                                ...getExtendedFlowInputs(flowType).inputs,
-                                confirmationCode: confirmationCode
-                            }
-                        });
+                        const storedStep = readStoredFlowStep(CONFIRMATION_FLOW_DATA_KEY, confirmationCode);
+
+                        if (storedStep) {
+                            handleFlowResponse(storedStep);
+                            setLoading(false);
+                        } else {
+                            setPostBody({
+                                applicationId: spId,
+                                flowType: flowType,
+                                inputs: {
+                                    ...getExtendedFlowInputs(flowType).inputs,
+                                    confirmationCode: confirmationCode
+                                }
+                            });
+                        }
+
                         setConfirmationEffectDone(true);
                     }
                 }, [confirmationCode, confirmationEffectDone]);
@@ -739,6 +802,16 @@
 
                     if (data.flowType) {
                         setFlowType(data.flowType);
+                    }
+
+                    if (data.type === "VIEW" && data.flowStatus === "INCOMPLETE") {
+                        if (confirmationCode !== "null") {
+                            storeFlowStep(CONFIRMATION_FLOW_DATA_KEY, confirmationCode, data);
+                        }
+
+                        if (mlt !== "null") {
+                            storeFlowStep(MLT_FLOW_DATA_KEY, mlt, data);
+                        }
                     }
 
                     const isFlowEnded = handleFlowStatus(data);
