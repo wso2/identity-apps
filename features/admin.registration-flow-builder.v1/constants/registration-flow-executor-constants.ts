@@ -48,8 +48,8 @@ class RegistrationFlowExecutorConstants {
     public static readonly USER_PROVISIONING_EXECUTOR: string = "UserProvisioningExecutor";
 
     /**
-     * Swapped onto the END step in place of `USER_PROVISIONING_EXECUTOR` when the flow collects an
-     * organization name. Provisions the user first, then the organization.
+     * Default executor on the END step. Provisions the user and, when the flow collects organization details,
+     * provisions the organization in the configured order.
      */
     public static readonly PROVISIONING_DISPATCH_EXECUTOR: string = "ProvisioningDispatchExecutor";
 

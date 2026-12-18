@@ -49,10 +49,12 @@ import { FeatureAccessConfigInterface, IdentifiableComponentInterface } from "@w
 import { Node, useNodesData, useReactFlow } from "@xyflow/react";
 import isEmpty from "lodash-es/isEmpty";
 import omit from "lodash-es/omit";
-import React, { ChangeEvent, FunctionComponent, ReactElement } from "react";
+import React, { ChangeEvent, FunctionComponent, ReactElement, useMemo } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
+import OrganizationAttributeConstants from "../../../../constants/organization-attribute-constants";
 import RegistrationFlowExecutorConstants from "../../../../constants/registration-flow-executor-constants";
+import collectOrganizationAttributeIdentifiers from "../../../../utils/collect-organization-attribute-identifiers";
 import { parseOrganizationRoleIds } from "../../../../utils/organization-role-utils";
 import OrganizationRoleProperties from "./organization-role-properties";
 
@@ -92,8 +94,14 @@ const FlowCompletionProperties: FunctionComponent<FlowCompletionPropertiesPropsI
     const { flowCompletionConfigs, setFlowCompletionConfigs, metadata, lastInteractedStepId } =
         useAuthenticationFlowBuilderCore();
     const { data: registrationFlowConfig } = useGetFlowConfig(FlowTypes.REGISTRATION);
-    const { updateNodeData } = useReactFlow();
+    const { getNodes, updateNodeData } = useReactFlow();
     const endStep: Pick<Node, "data"> = useNodesData(lastInteractedStepId);
+    const nodes: Node[] = getNodes();
+    const hasOrganizationName: boolean = useMemo(
+        () => collectOrganizationAttributeIdentifiers(nodes)
+            .includes(OrganizationAttributeConstants.ORGANIZATION_NAME_IDENTIFIER),
+        [ nodes ]
+    );
     const flowsFeatureConfig: FeatureAccessConfigInterface = useSelector(
         (state: AppState) => state.config.ui.features?.flows
     );
@@ -328,7 +336,7 @@ const FlowCompletionProperties: FunctionComponent<FlowCompletionPropertiesPropsI
                     </Box>
                 ) }
             </Stack>
-            { isOrganizationOnboardingEnabled &&
+            { isOrganizationOnboardingEnabled && hasOrganizationName &&
                 executorName === RegistrationFlowExecutorConstants.PROVISIONING_DISPATCH_EXECUTOR && (
                 <>
                     <Divider />

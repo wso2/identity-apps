@@ -19,7 +19,7 @@
         "action": {
             "type": "EXECUTOR",
             "executor": {
-                "name": "UserProvisioningExecutor"
+                "name": "ProvisioningDispatchExecutor"
             }
         },
         "components": [
