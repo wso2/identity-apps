@@ -58,10 +58,10 @@ const PasswordResetSuccessFragment: FunctionComponent<PasswordResetSuccessFragme
                     <div className="ui divider hidden"></div>
                     <div className="text-center">
                         <i className="caret left icon primary"></i>
-                        <a>
+                        <span className="preview-link">
                             { i18n(CustomTextPreferenceConstants.TEXT_BUNDLE_KEYS.PASSWORD_RESET_SUCCESS.ACTION,
                                 "Back to application") }
-                        </a>
+                        </span>
                     </div>
                 </form>
             </div>

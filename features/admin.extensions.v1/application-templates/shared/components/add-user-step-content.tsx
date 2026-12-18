@@ -96,13 +96,13 @@ export const AddUserStepContent: FunctionComponent<AddUserStepContentPropsInterf
                         If you don’t already have a user account, click the below button to create one.
                         Alternatively, go to
                         <a
+                            href={ AppConstants.getClientOrigin() + AppConstants.getPaths().get("USERS") }
+                            target="_blank"
+                            rel="noopener"
                             onClick={ () => {
                                 eventPublisher.publish(
                                     "application-quick-start-click-navigate-to-user-management"
                                 );
-                                window.open(AppConstants.getClientOrigin()
-                                    + AppConstants.getPaths().get("USERS"),
-                                "", "noopener");
                             } }
                             className="external-link link pointing primary"
                         > Manage &gt; Users <Icon name="external"/></a> and create users.

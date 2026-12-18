@@ -125,7 +125,7 @@ const TOTP: FunctionComponent<TOTPInterface> = (props: TOTPInterface): ReactElem
                 </form>
             </div>
             <div className="ui" id="enrol-msg">
-                Haven&apos;t setup your TOTP authenticator yet? <a>Contact support</a>
+                Haven&apos;t setup your TOTP authenticator yet? <span className="preview-link">Contact support</span>
             </div>
         </div>
     );

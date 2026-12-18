@@ -16,6 +16,7 @@
  * under the License.
  */
 
+import Link from "@oxygen-ui/react/Link";
 import { TierLimitReachErrorModal } from "@wso2is/admin.core.v1/components/modals/tier-limit-reach-error-modal";
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
@@ -234,14 +235,19 @@ const TryItCreateWizard: FunctionComponent<TryItCreateWizardPropsInterface> = (
                                                     <Text>You are about to experience user login with { productName }.
                                                         <br />
                                                         Start by { " " }
-                                                        <a
+                                                        <Link
+                                                            component="button"
+                                                            type="button"
+                                                            variant="inherit"
+                                                            underline="none"
+                                                            sx={ { "&:focus-visible": { outline: "auto" } } }
                                                             onClick={ () => {
                                                                 eventPublisher.
                                                                     publish("application-quick-start-click-add-user");
                                                                 setShowWizard(true);
                                                             } }
                                                         >creating a user
-                                                        </a>
+                                                        </Link>
                                                         { " " } in this organization. If you already have an account,
                                                         click { " " }<Text weight="bold" inline> Continue</Text>
                                                     </Text>

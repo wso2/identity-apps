@@ -16,6 +16,7 @@
  * under the License.
  */
 
+import Link from "@oxygen-ui/react/Link";
 import useSubscribedAPIResources  from "@wso2is/admin.applications.v1/api/use-subscribed-api-resources";
 import {
     AuthorizedAPIListItemInterface,
@@ -166,12 +167,17 @@ export const M2MCustomConfiguration: FC<M2MCustomConfigurationPropsInterface> = 
                         >
                             Use the following configurations to integrate your application with Asgardeo.
                             For more details on configurations, go to the
-                            <a
+                            <Link
+                                component="button"
+                                type="button"
+                                variant="inherit"
+                                underline="none"
+                                sx={ { "&:focus-visible": { outline: "auto" } } }
                                 className="link pointing"
                                 onClick={ onProtocolTabClick }
                             >
                                 Protocol
-                            </a> tab.
+                            </Link> tab.
                         </Trans>
                     </Heading>
                 </div>
@@ -251,12 +257,17 @@ export const M2MCustomConfiguration: FC<M2MCustomConfigurationPropsInterface> = 
                                                 >
                                                     The list of authorized scopes.
                                                     Include required scopes by authorizing APIs through the
-                                                    <a
+                                                    <Link
+                                                        component="button"
+                                                        type="button"
+                                                        variant="inherit"
+                                                        underline="none"
+                                                        sx={ { "&:focus-visible": { outline: "auto" } } }
                                                         className="link pointing"
                                                         onClick={ onAPIAuthorizationTabClick }
                                                     >
                                                         API Authorization
-                                                    </a>
+                                                    </Link>
                                                     tab.
                                                 </Trans>
                                             </Hint>

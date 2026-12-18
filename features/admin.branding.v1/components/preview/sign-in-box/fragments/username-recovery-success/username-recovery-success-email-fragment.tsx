@@ -65,20 +65,20 @@ const UsernameRecoverySuccessEmailFragment: FunctionComponent<UsernameRecoverySu
                 <br/>
                 <br/>
                 <i className="caret left icon primary"/>
-                <a>
+                <span className="preview-link">
                     { i18n(
                         CustomTextPreferenceConstants.TEXT_BUNDLE_KEYS.USERNAME_RECOVERY_SUCCESS_EMAIL.BUTTON,
                         "Back to application"
                     ) }
-                </a>
+                </span>
                 <p className="ui portal-tagline-description">
                     For further assistance, write to
                     <br/>
-                    <a>
+                    <span className="preview-link">
                         <span className="orange-text-color button">
                             { brandingPreference.organizationDetails.supportEmail || supportEmail }
                         </span>
-                    </a>
+                    </span>
                 </p>
             </p>
         </div>
