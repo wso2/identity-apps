@@ -1,5 +1,11 @@
 # @wso2is/admin.registration-flow-builder.v1
 
+## 0.16.6
+
+### Patch Changes
+
+- [#10818](https://github.com/wso2/identity-apps/pull/10818) [`b5f9d1acd70d27da5610e741f612ef50cd3460d9`](https://github.com/wso2/identity-apps/commit/b5f9d1acd70d27da5610e741f612ef50cd3460d9) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Include shared organization-audience roles in the registration flow role selector and show audience labels for available and selected roles.
+
 ## 0.16.5
 
 ### Patch Changes
