@@ -3994,12 +3994,6 @@ export const extensions: Extensions = {
         },
         users: {
             administratorSettings: {
-                administratorSettingsSubtitle: "Settings related to organizational administrators.",
-                administratorSettingsTitle: "Administrator Settings",
-                backButton: "Go back to administrators",
-                backButtonConsoleSettings: "Go back to console settings",
-                disableToggleMessage: "Enable users to manage the organization",
-                enableToggleMessage: "Disable users to manage the organization",
                 error: {
                     description: "{{description}}",
                     message: "Error while updating the configuration"
@@ -4007,12 +4001,7 @@ export const extensions: Extensions = {
                 genericError: {
                     description: "Couldn't update the configuration",
                     message: "Something went wrong"
-                },
-                success: {
-                    description: "Successfully updated the configuration.",
-                    message: "Configuration update successful"
-                },
-                toggleHint: "If enabled, users can be assigned with administrative capabilities."
+                }
             },
             usersTitle: "Users",
             usersSubTitle: "Users who can access applications within the organization are managed here.",

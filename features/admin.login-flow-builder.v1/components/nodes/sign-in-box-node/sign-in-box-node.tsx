@@ -38,6 +38,7 @@ import {
     FederatedAuthenticatorConstants
 } from "@wso2is/admin.connections.v1/constants/federated-authenticator-constants";
 import { LocalAuthenticatorConstants } from "@wso2is/admin.connections.v1/constants/local-authenticator-constants";
+import useUIConfig from "@wso2is/admin.core.v1/hooks/use-ui-configs";
 import { AuthenticatorLabels } from "@wso2is/admin.connections.v1/models/authenticators";
 import { GenericAuthenticatorInterface } from "@wso2is/admin.identity-providers.v1/models/identity-provider";
 import { OrganizationUtils } from "@wso2is/admin.organizations.v1/utils/organization";
@@ -198,6 +199,7 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
     } = data;
 
     const { t } = useTranslation();
+    const { UIConfig } = useUIConfig();
 
     const { applicationMetaData, updateVisualEditorFlowNodeMeta } = useAuthenticationFlow();
     const isAPIBasedAuthEnabled: boolean =
@@ -284,6 +286,41 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
     };
 
     /**
+     * Generate a fixed sign in option for the deployment's platform-managed connection, which the connection list
+     * doesn't return. It can't be changed or removed here. Other unlisted options stay hidden.
+     *
+     * @param option - Authentication option.
+     * @returns The fixed sign in option, or null when the option is not the platform-managed connection.
+     */
+    const generatePlatformSignInOption = (option: AuthenticatorInterface): ReactElement => {
+        if (!UIConfig?.platformIdentityProviderName || option?.idp !== UIConfig.platformIdentityProviderName) {
+            return null;
+        }
+
+        const displayName: string = UIConfig?.productName ?? option.idp;
+
+        return (
+            <Tooltip
+                key={ `${ option.idp }-${ option.authenticator }` }
+                title={ t("applications:edit.sections.signOnMethod.sections.authenticationFlow.sections.stepBased" +
+                    ".unlistedConnectionHint") }
+            >
+                <div className="oxygen-sign-in-option" data-componentid={ `${ componentId }-unlisted-option` }>
+                    <Button
+                        variant="contained"
+                        className="oxygen-sign-in-option"
+                        type="button"
+                        fullWidth
+                        data-componentid={ `${ componentId }-unlisted-option-button` }
+                    >
+                        { t("authenticationFlow:options.displayName", { displayName }) }
+                    </Button>
+                </div>
+            </Tooltip>
+        );
+    };
+
+    /**
      * Generate dynamic sign in option.
      *
      * @param option - Authentication option.
@@ -310,7 +347,7 @@ const SignInBoxNode: FunctionComponent<SignInBoxNodePropsInterface> = (
         }
 
         if (!authenticator) {
-            return null;
+            return generatePlatformSignInOption(option);
         }
 
         if (
