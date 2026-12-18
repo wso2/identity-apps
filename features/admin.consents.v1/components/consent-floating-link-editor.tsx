@@ -200,7 +200,7 @@ export const ConsentFloatingLinkEditor = ({
         };
 
         window.addEventListener("resize", update);
-        scrollerElem.addEventListener("scroll", update);
+        scrollerElem.addEventListener("scroll", update, { passive: true });
 
         return () => {
             window.removeEventListener("resize", update);
