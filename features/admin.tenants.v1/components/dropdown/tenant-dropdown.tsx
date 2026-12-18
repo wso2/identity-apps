@@ -48,6 +48,7 @@ import { isFeatureEnabled } from "@wso2is/core/helpers";
 import {
     AlertInterface,
     AlertLevels,
+    HttpErrorResponseDataInterface,
     TestableComponentInterface
 } from "@wso2is/core/models";
 import { addAlert, setTenants } from "@wso2is/core/store";
@@ -58,7 +59,17 @@ import {
 } from "@wso2is/react-components";
 import { AxiosResponse } from "axios";
 import isEmpty from "lodash-es/isEmpty";
-import React, { FunctionComponent, ReactElement, ReactNode, SyntheticEvent, useEffect, useState } from "react";
+import React, {
+    FunctionComponent,
+    ReactElement,
+    ReactNode,
+    SyntheticEvent,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState
+} from "react";
 import { useTranslation } from "react-i18next";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { useDispatch, useSelector } from "react-redux";
@@ -85,6 +96,11 @@ import {
 } from "../../models";
 import { TenantAssociationsInterface } from "../../models/saas/tenants";
 import { handleTenantSwitch } from "../../utils";
+import {
+    filterAssociatedTenants,
+    hasMoreAssociatedTenants as hasMoreAssociatedTenantsInResponse,
+    shouldLoadMoreForTenantSearch
+} from "../../utils/tenant-search";
 import { AddTenantWizard } from "../add-modal";
 import "./tenant-dropdown.scss";
 
@@ -120,6 +136,12 @@ interface TenantDropdownInterface extends TestableComponentInterface {
     contained?: boolean;
     dropdownTrigger?: ReactElement;
     disable?: boolean;
+}
+
+interface TenantSearchInterface {
+    query: string;
+    failedOffset?: number;
+    failures: number;
 }
 
 const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: TenantDropdownInterface): ReactElement => {
@@ -184,8 +206,6 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
         featureConfig.organizations, "organizationDisplayName"
     );
 
-    const [ tenantAssociations, setTenantAssociations ] = useState<TenantAssociationsInterface>(undefined);
-    const [ tempTenantAssociationsList, setTempTenantAssociationsList ] = useState<TenantInfo[]>(undefined);
     const [ showTenantAddModal, setShowTenantAddModal ] = useState<boolean>(false);
     const [ isSwitchTenantsSelected, setIsSwitchTenantsSelected ] = useState<boolean>(false);
     const [ deploymentUnits, setDeploymentUnits ] = useState<DeploymentUnit[]>([]);
@@ -200,6 +220,10 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
     const [ organizationName, setOrganizationName ] = useState<string>("");
     const [ organizationHandle, setOrganizationHandle ] = useState<string>("");
     const [ isCopying, setIsCopying ] = useState<boolean>(false);
+    const [ tenantSearch, setTenantSearch ] = useState<TenantSearchInterface>({ failures: 0, query: "" });
+    const [ isAssociatedTenantsLoading, setIsAssociatedTenantsLoading ] = useState<boolean>(false);
+
+    const isAssociatedTenantsRequestInFlight: React.MutableRefObject<boolean> = useRef<boolean>(false);
 
     const { organizationType } = useGetCurrentOrganizationType();
 
@@ -209,10 +233,12 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
 
     const associatedTenantsLimit: number = TenantConstants.ASSOCIATED_TENANTS_PAGE_SIZE;
 
-    useEffect(() => {
+    useEffect((): void => {
         setAssociatedTenantsOffset(0);
         if (!isPrivilegedUser && saasFeatureStatus !== FeatureStatus.DISABLED) {
-            getAssociatedTenants(null, associatedTenantsLimit, associatedTenantsOffset)
+            isAssociatedTenantsRequestInFlight.current = true;
+            setIsAssociatedTenantsLoading(true);
+            getAssociatedTenants(null, associatedTenantsLimit, 0)
                 .then((response: TenantRequestResponse) => {
                     let defaultTenant: TenantInfo;
                     let currentTenant: TenantInfo;
@@ -232,7 +258,10 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                     setAssociatedTenants(tenants);
                     setDefaultTenant(defaultTenant);
                     setCurrentTenant(currentTenant);
-                    setHasMoreAssociatedTenants(response.totalResults > response.associatedTenants.length);
+                    setHasMoreAssociatedTenants(
+                        tenants.length > 0 &&
+                        hasMoreAssociatedTenantsInResponse(response.totalResults, 0, tenants.length)
+                    );
                 })
                 .catch((error: any) => {
                     dispatch(
@@ -246,6 +275,10 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                                 t("extensions:manage.features.tenant.notifications." + "getTenants.message")
                         })
                     );
+                })
+                .finally((): void => {
+                    isAssociatedTenantsRequestInFlight.current = false;
+                    setIsAssociatedTenantsLoading(false);
                 });
         }
         getOrganizationData();
@@ -268,37 +301,28 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
         };
     }, []);
 
-    useEffect(() => {
-
-        if (!currentTenant){
-            const _currentTenant: TenantInfo = {
+    const tenantAssociations: TenantAssociationsInterface & { associatedTenants: TenantInfo[] } = useMemo(
+        (): TenantAssociationsInterface & { associatedTenants: TenantInfo[] } => {
+            const activeTenant: TenantInfo = currentTenant ?? {
                 associationType: "",
                 default: false,
                 domain: tenantDomain,
                 id: ""
             };
 
-            setCurrentTenant(_currentTenant);
-        }
-
-        const association: TenantAssociationsInterface = {
-            associatedTenants: associatedTenants,
-            currentTenant: currentTenant,
-            defaultTenant: defaultTenant,
-            username: email ?? username
-        };
-
-        if (Array.isArray(association.associatedTenants)) {
-            // Remove the current tenant from the associated tenants list.
-            const currentTenantIndex: number = association.associatedTenants.indexOf(association.currentTenant);
-
-            if (currentTenantIndex !== -1) {
-                association.associatedTenants.splice(currentTenantIndex, 1);
-            }
-            setTempTenantAssociationsList(association.associatedTenants);
-        }
-        setTenantAssociations(association);
-    }, [ associatedTenants, defaultTenant, currentTenant ]);
+            return {
+                associatedTenants: associatedTenants.filter(
+                    (tenant: TenantInfo): boolean => tenant.domain !== activeTenant.domain
+                ),
+                currentTenant: activeTenant,
+                defaultTenant: defaultTenant,
+                username: email ?? username
+            };
+        }, [ associatedTenants, currentTenant, defaultTenant, email, tenantDomain, username ]);
+    const tempTenantAssociationsList: TenantInfo[] = useMemo(
+        (): TenantInfo[] => filterAssociatedTenants(tenantAssociations.associatedTenants, tenantSearch.query),
+        [ tenantAssociations.associatedTenants, tenantSearch.query ]
+    );
 
     const {
         data: deploymentUnitResponse,
@@ -391,49 +415,92 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
     };
 
     /**
-     * Load more tenants in the list using infinite scroll.
+     * Load the next page for infinite scrolling or an automatic search.
      */
-    const loadMoreItems = () => {
+    const loadMoreItems: (_search?: TenantSearchInterface) => void = useCallback((
+        search?: TenantSearchInterface
+    ): void => {
         // Fetch more tenants.
-        if (!isPrivilegedUser && saasFeatureStatus !== FeatureStatus.DISABLED) {
-            getAssociatedTenants(null, associatedTenantsLimit, associatedTenantsOffset + associatedTenantsLimit)
-                .then((response: TenantRequestResponse) => {
-                    let updatedDefaultTenant: TenantInfo = defaultTenant;
-                    let updatedCurrentTenant: TenantInfo = currentTenant;
-                    const tenants: TenantInfo[] = [];
-
-                    response.associatedTenants.forEach((tenant: TenantInfo) => {
-                        if (isEmpty(defaultTenant) && tenant.default) {
-                            updatedDefaultTenant = tenant;
-                        }
-                        if (isEmpty(currentTenant) && tenant.domain === tenantDomain) {
-                            updatedCurrentTenant = tenant;
-                        }
-
-                        tenants.push(tenant);
-                    });
-                    // Add tenants to the associatedTenants state
-                    setAssociatedTenants([ ...associatedTenants, ...tenants ]);
-                    setAssociatedTenantsOffset(associatedTenantsOffset + associatedTenantsLimit);
-                    setDefaultTenant(updatedDefaultTenant);
-                    setCurrentTenant(updatedCurrentTenant);
-                    setHasMoreAssociatedTenants(associatedTenantsLimit === response.associatedTenants.length);
-                })
-                .catch((error: any) => {
-                    dispatch(
-                        addAlert({
-                            description:
-                                error?.description &&
-                                t("extensions:manage.features.tenant.notifications." + "getTenants.description"),
-                            level: AlertLevels.ERROR,
-                            message:
-                                error?.description &&
-                                t("extensions:manage.features.tenant.notifications." + "getTenants.message")
-                        })
-                    );
-                });
+        if (
+            isPrivilegedUser ||
+            saasFeatureStatus === FeatureStatus.DISABLED ||
+            !hasMoreAssociatedTenants ||
+            isAssociatedTenantsRequestInFlight.current
+        ) {
+            return;
         }
-    };
+
+        const nextOffset: number = associatedTenantsOffset + associatedTenantsLimit;
+
+        isAssociatedTenantsRequestInFlight.current = true;
+        setIsAssociatedTenantsLoading(true);
+
+        getAssociatedTenants(null, associatedTenantsLimit, nextOffset)
+            .then((response: TenantRequestResponse) => {
+                let updatedCurrentTenant: TenantInfo = currentTenant;
+                const tenants: TenantInfo[] = [];
+
+                response.associatedTenants.forEach((tenant: TenantInfo) => {
+                    if (isEmpty(currentTenant) && tenant.domain === tenantDomain) {
+                        updatedCurrentTenant = tenant;
+                    }
+
+                    tenants.push(tenant);
+                });
+                // Add tenants to the associatedTenants state
+                setAssociatedTenants([ ...associatedTenants, ...tenants ]);
+                setAssociatedTenantsOffset(nextOffset);
+                setDefaultTenant((previousDefaultTenant: TenantInfo): TenantInfo =>
+                    previousDefaultTenant ?? tenants.find((tenant: TenantInfo): boolean => tenant.default));
+                setCurrentTenant(updatedCurrentTenant);
+                setHasMoreAssociatedTenants(
+                    tenants.length > 0 && hasMoreAssociatedTenantsInResponse(response.totalResults, nextOffset,
+                        tenants.length)
+                );
+            })
+            .catch((error: HttpErrorResponseDataInterface) => {
+                if (search) {
+                    // Identical query text can belong to a newer search after a query change or clear.
+                    setTenantSearch((current: TenantSearchInterface): TenantSearchInterface => current === search ? {
+                        ...current,
+                        failedOffset: nextOffset,
+                        failures: current.failedOffset === nextOffset ? current.failures + 1 : 1
+                    } : current);
+                }
+
+                dispatch(
+                    addAlert({
+                        description:
+                            error?.description &&
+                            t("extensions:manage.features.tenant.notifications." + "getTenants.description"),
+                        level: AlertLevels.ERROR,
+                        message:
+                            error?.description &&
+                            t("extensions:manage.features.tenant.notifications." + "getTenants.message")
+                    })
+                );
+            })
+            .finally((): void => {
+                isAssociatedTenantsRequestInFlight.current = false;
+                setIsAssociatedTenantsLoading(false);
+            });
+    }, [ associatedTenants, associatedTenantsOffset, currentTenant, hasMoreAssociatedTenants,
+        dispatch, isPrivilegedUser, saasFeatureStatus, t, tenantDomain ]);
+
+    const nextOffset: number = associatedTenantsOffset + associatedTenantsLimit;
+    const failedAttempts: number = tenantSearch.failedOffset === nextOffset ? tenantSearch.failures : 0;
+    const isSearching: boolean = Boolean(tenantSearch.query.trim());
+    const canSearchNextPage: boolean = isDropDownOpen && isSwitchTenantsSelected && !isPrivilegedUser &&
+        saasFeatureStatus !== FeatureStatus.DISABLED &&
+        shouldLoadMoreForTenantSearch(tenantSearch.query, hasMoreAssociatedTenants,
+            isAssociatedTenantsLoading, failedAttempts);
+    const isSearchLoading: boolean = isSearching && (isAssociatedTenantsLoading || canSearchNextPage);
+
+    useEffect((): void => {
+        if (canSearchNextPage) {
+            loadMoreItems(tenantSearch);
+        }
+    }, [ canSearchNextPage, loadMoreItems, tenantSearch ]);
 
     /**
      * Resolve associated tenant record.
@@ -501,19 +568,28 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
                 >
                     {
                         tempTenantAssociationsList.length > 0 ? (
-                            <InfiniteScroll
-                                dataLength={ tempTenantAssociationsList.length }
-                                next={ loadMoreItems }
-                                hasMore={ hasMoreAssociatedTenants }
-                                loader={ loadingComponent() }
-                                endMessage={ null }
-                                scrollableTarget="associated-tenants-container"
-                            >
-                                {
-                                    tempTenantAssociationsList.map((tenant: TenantInfo, index: number) =>
-                                        resolveAssociatedTenantRecord(tenant, index))
-                                }
-                            </InfiniteScroll>
+                            <>
+                                <InfiniteScroll
+                                    dataLength={ tempTenantAssociationsList.length }
+                                    next={ (): void => {
+                                        if (!isSearching) {
+                                            loadMoreItems();
+                                        }
+                                    } }
+                                    hasMore={ !isSearching && hasMoreAssociatedTenants }
+                                    loader={ loadingComponent() }
+                                    endMessage={ null }
+                                    scrollableTarget="associated-tenants-container"
+                                >
+                                    {
+                                        tempTenantAssociationsList.map((tenant: TenantInfo, index: number) =>
+                                            resolveAssociatedTenantRecord(tenant, index))
+                                    }
+                                </InfiniteScroll>
+                                { isSearchLoading && loadingComponent() }
+                            </>
+                        ) : isSearchLoading ? (
+                            loadingComponent()
                         ) : (
                             <Item
                                 className="empty-list"
@@ -582,17 +658,9 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
     const searchTenantList = (event: React.ChangeEvent<HTMLInputElement>): void => {
         const changeValue: string = event.target.value;
 
-        if (tenantAssociations && Array.isArray(tenantAssociations.associatedTenants)) {
-            let result: TenantInfo[];
-
-            if (changeValue.length > 0) {
-                result = tenantAssociations.associatedTenants.filter((tenantInfo: TenantInfo) =>
-                    tenantInfo.domain?.toLowerCase()?.indexOf(changeValue.toLowerCase()) !== -1);
-            } else {
-                result = tenantAssociations.associatedTenants;
-            }
-            setTempTenantAssociationsList(result);
-        }
+        setTenantSearch((current: TenantSearchInterface): TenantSearchInterface => current.query === changeValue
+            ? current
+            : { failures: 0, query: changeValue });
     };
 
     /**
@@ -600,13 +668,14 @@ const TenantDropdown: FunctionComponent<TenantDropdownInterface> = (props: Tenan
      */
     const resetTenantDropdown = (): void => {
         setIsSwitchTenantsSelected(false);
-        if (tenantAssociations && Array.isArray(tenantAssociations.associatedTenants)) {
-            setTempTenantAssociationsList(tenantAssociations.associatedTenants);
-        }
+        setTenantSearch({ failures: 0, query: "" });
     };
 
     const handleTenantDropdown = (): void => {
         if (!disable) {
+            if (isDropDownOpen) {
+                resetTenantDropdown();
+            }
             setIsDropDownOpen(!isDropDownOpen);
         }
     };

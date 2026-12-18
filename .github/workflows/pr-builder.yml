@@ -194,7 +194,9 @@ jobs:
         run: pnpm build:modules
 
       - name: ☄️ Check Type Errors
-        run: pnpm nx affected --base=${{ env.NX_BASE }} --head=${{ env.NX_HEAD }} --target=typecheck --parallel=3
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: pnpm nx affected --base=${{ env.NX_BASE }} --head=${{ env.NX_HEAD }} --target=typecheck --parallel=1
 
   test:
     name: 👾 Unit Test (TESTING)
