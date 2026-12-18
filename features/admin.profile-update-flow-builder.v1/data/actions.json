@@ -31,6 +31,19 @@
                         "disabledTooltip": "Enable \"Notify User Existence\" first. Account status inherently reveals that the user exists."
                     }
                 ]
+            },
+            {
+                "action": {
+                    "type": "EXECUTOR",
+                    "executor": {
+                        "name": "PasswordProvisioningExecutor"
+                    }
+                },
+                "display": {
+                    "label": "Provision Password",
+                    "image": "assets/images/icons/stamp.svg",
+                    "defaultVariant": "PRIMARY"
+                }
             }
         ]
     }

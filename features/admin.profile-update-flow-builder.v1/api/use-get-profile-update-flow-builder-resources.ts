@@ -20,7 +20,6 @@ import { RequestErrorInterface, RequestResultInterface } from "@wso2is/admin.cor
 import useGetExtensionExecutorSteps
     from "@wso2is/admin.flow-builder-core.v1/api/use-get-extension-executor-steps";
 import useGetFlowBuilderCoreResources from "@wso2is/admin.flow-builder-core.v1/api/use-get-flow-builder-core-resources";
-import { Element, ElementTypes, InputVariants } from "@wso2is/admin.flow-builder-core.v1/models/elements";
 import { Resources } from "@wso2is/admin.flow-builder-core.v1/models/resources";
 import { Step } from "@wso2is/admin.flow-builder-core.v1/models/steps";
 import { FlowTypes } from "@wso2is/admin.flows.v1/models/flows";
@@ -44,14 +43,8 @@ const useGetProfileUpdateFlowBuilderResources = <Data = Resources, Error = Reque
     const extensionExecutorSteps: Step[] = useGetExtensionExecutorSteps(FlowTypes.PROFILE_UPDATE);
 
     const data: unknown = useMemo(() => {
-        // The profile update flow doesn't support password provisioning.
-        const filteredElements: Element[] = (coreResources?.elements as Element[]).filter((element: Element) => {
-            return !(element?.type === ElementTypes.Input && element?.variant === InputVariants.Password);
-        });
-
         return {
             ...coreResources,
-            elements: filteredElements,
             steps: [
                 ...coreResources?.steps,
                 ...steps,
