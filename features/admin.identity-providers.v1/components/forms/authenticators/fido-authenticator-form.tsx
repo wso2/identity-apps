@@ -24,11 +24,26 @@ import { IdentityAppsApiException } from "@wso2is/core/exceptions";
 import { AlertLevels } from "@wso2is/core/models";
 import { addAlert } from "@wso2is/core/store";
 import { Field, Form } from "@wso2is/forms";
-import { DocumentationLink, Message, URLInput, useDocumentation } from "@wso2is/react-components";
+import {
+    ConfirmationModal,
+    DocumentationLink,
+    Message,
+    URLInput,
+    useDocumentation
+} from "@wso2is/react-components";
 import classNames from "classnames";
 import isBoolean from "lodash-es/isBoolean";
 import isEmpty from "lodash-es/isEmpty";
-import React, { FunctionComponent, ReactElement, useEffect, useMemo, useState } from "react";
+import { FormApi } from "final-form";
+import React, {
+    FunctionComponent,
+    MutableRefObject,
+    ReactElement,
+    useEffect,
+    useMemo,
+    useRef,
+    useState
+} from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "redux";
@@ -43,6 +58,7 @@ import {
     FIDOConfigsInterface,
     FIDOConnectorConfigsAttributeInterface
 } from "../../../models";
+import "./fido-authenticator-form.scss";
 
 const FORM_ID: string = "fido-authenticator-form";
 
@@ -77,6 +93,10 @@ export const FIDOAuthenticatorForm: FunctionComponent<FIDOAuthenticatorFormProps
         isPasskeyProgressiveEnrollmentEnabled,
         setIsPasskeyProgressiveEnrollmentEnabled
     ] = useState<boolean>(undefined);
+    const [ isPasskeyReEnrollmentEnabled, setIsPasskeyReEnrollmentEnabled ] = useState<boolean>(false);
+    const [ isReEnrollmentSupported, setIsReEnrollmentSupported ] = useState<boolean>(false);
+    const [ showReEnrollmentConfirmation, setShowReEnrollmentConfirmation ] = useState<boolean>(false);
+    const formState: MutableRefObject<FormApi> = useRef<FormApi>(null);
     const [ isReadOnly ] = useState<boolean>(isSubOrganization() || readOnly);
     const [ isFIDOConfigsSubmitting, setIsFIDOConfigsSubmitting ] = useState<boolean>(false);
     const [ FIDOTrustedOrigins, setFIDOTrustedOrigins ] = useState<string>("");
@@ -184,7 +204,19 @@ export const FIDOAuthenticatorForm: FunctionComponent<FIDOAuthenticatorFormProps
 
         setInitialValues(resolvedInitialValues);
         setIsPasskeyProgressiveEnrollmentEnabled(resolvedInitialValues.FIDO_EnablePasskeyProgressiveEnrollment);
+        // Shown only when the server exposes the setting, so older servers are not sent an unknown property.
+        setIsReEnrollmentSupported(resolvedInitialValues.FIDO_EnablePasskeyReEnrollment !== undefined);
+        setIsPasskeyReEnrollmentEnabled(resolvedInitialValues.FIDO_EnablePasskeyReEnrollment === true);
     }, [ originalInitialValues ]);
+
+    /**
+     * Closes the re-enrollment confirmation without enabling re-enrollment.
+     */
+    const cancelReEnrollmentConfirmation = (): void => {
+        formState.current?.change("FIDO_EnablePasskeyReEnrollment", false);
+        setIsPasskeyReEnrollmentEnabled(false);
+        setShowReEnrollmentConfirmation(false);
+    };
 
     /**
      * Update FIDO connector configs.
@@ -257,7 +289,13 @@ export const FIDOAuthenticatorForm: FunctionComponent<FIDOAuthenticatorFormProps
 
         const properties: CommonPluggableComponentPropertyInterface[] = [];
 
-        for (const [ name, value ] of Object.entries(values)) {
+        // Re-enrollment needs progressive enrollment, so it is turned off together with it.
+        const resolvedValues: FIDOAuthenticatorFormInitialValuesInterface =
+            isReEnrollmentSupported && !values.FIDO_EnablePasskeyProgressiveEnrollment
+                ? { ...values, FIDO_EnablePasskeyReEnrollment: false }
+                : values;
+
+        for (const [ name, value ] of Object.entries(resolvedValues)) {
             if (name) {
                 if (name === LocalAuthenticatorConstants.FIDO_TRUSTED_ORIGINS_ATTRIBUTE_KEY) {
                     continue;
@@ -286,6 +324,7 @@ export const FIDOAuthenticatorForm: FunctionComponent<FIDOAuthenticatorFormProps
                 onSubmit(getUpdatedConfigurations(values as FIDOAuthenticatorFormInitialValuesInterface));
             } }
             initialValues={ initialValues }
+            formState={ formState }
         >
             {
                 isPasskeyProgressiveEnrollmentEnabled ? (
@@ -345,8 +384,59 @@ export const FIDOAuthenticatorForm: FunctionComponent<FIDOAuthenticatorFormProps
                 readOnly={ isReadOnly }
                 width={ 12 }
                 data-testid={ `${ testId }-enable-passkey-progressive-enrollment` }
-                listen={ (value: boolean) => setIsPasskeyProgressiveEnrollmentEnabled(value) }
+                listen={ (value: boolean) => {
+                    setIsPasskeyProgressiveEnrollmentEnabled(value);
+                    if (!value && isReEnrollmentSupported) {
+                        // Hidden with progressive enrollment, and unticked so it is off when shown again.
+                        formState.current?.change("FIDO_EnablePasskeyReEnrollment", false);
+                        setIsPasskeyReEnrollmentEnabled(false);
+                    }
+                } }
             />
+            {
+                isReEnrollmentSupported && isPasskeyProgressiveEnrollmentEnabled && (
+                    <Field.Checkbox
+                        className="fido-authenticator-nested-setting"
+                        ariaLabel="Allow passkey re-enrollment"
+                        name="FIDO_EnablePasskeyReEnrollment"
+                        label={
+                            t("authenticationProvider:forms.authenticatorSettings" +
+                                ".fido2.allowReEnrollment.label")
+                        }
+                        hint={
+                            t("authenticationProvider:forms.authenticatorSettings" +
+                                ".fido2.allowReEnrollment.hint")
+                        }
+                        readOnly={ isReadOnly }
+                        width={ 12 }
+                        data-testid={ `${ testId }-enable-passkey-re-enrollment` }
+                        listen={ (value: boolean) => {
+                            if (value) {
+                                // Enabling is security-sensitive: revert the tick and ask for confirmation.
+                                // The checkbox is ticked again only after the admin confirms. The form applies the
+                                // tick after this listener runs, so the revert is done after that.
+                                setTimeout(() => formState.current?.change("FIDO_EnablePasskeyReEnrollment", false));
+                                setShowReEnrollmentConfirmation(true);
+                            } else {
+                                setIsPasskeyReEnrollmentEnabled(false);
+                            }
+                        } }
+                    />
+                )
+            }
+            {
+                isReEnrollmentSupported && isPasskeyProgressiveEnrollmentEnabled && isPasskeyReEnrollmentEnabled && (
+                    <Message
+                        type="warning"
+                        className="fido-authenticator-nested-setting"
+                        data-componentid={ `${ testId }-passkey-re-enrollment-warning` }
+                        content={
+                            t("authenticationProvider:forms.authenticatorSettings" +
+                                ".fido2.allowReEnrollment.warning")
+                        }
+                    />
+                )
+            }
             <Field.Checkbox
                 ariaLabel="Allow passkey usernameless authentication"
                 name="FIDO_EnableUsernamelessAuthentication"
@@ -410,6 +500,47 @@ export const FIDOAuthenticatorForm: FunctionComponent<FIDOAuthenticatorFormProps
                 label={ t("common:update") }
                 hidden={ isReadOnly }
             />
+            {
+                showReEnrollmentConfirmation && (
+                    <ConfirmationModal
+                        type="warning"
+                        open={ showReEnrollmentConfirmation }
+                        assertionType="checkbox"
+                        assertionHint={
+                            t("authenticationProvider:confirmations.enablePasskeyReEnrollment.assertionHint")
+                        }
+                        primaryAction={ t("common:confirm") }
+                        secondaryAction={ t("common:cancel") }
+                        onClose={ (): void => cancelReEnrollmentConfirmation() }
+                        onSecondaryActionClick={ (): void => cancelReEnrollmentConfirmation() }
+                        onPrimaryActionClick={ (): void => {
+                            formState.current?.change("FIDO_EnablePasskeyReEnrollment", true);
+                            setIsPasskeyReEnrollmentEnabled(true);
+                            setShowReEnrollmentConfirmation(false);
+                        } }
+                        closeOnDimmerClick={ false }
+                        data-testid={ `${ testId }-passkey-re-enrollment-confirmation` }
+                    >
+                        <ConfirmationModal.Header
+                            data-testid={ `${ testId }-passkey-re-enrollment-confirmation-header` }
+                        >
+                            { t("authenticationProvider:confirmations.enablePasskeyReEnrollment.header") }
+                        </ConfirmationModal.Header>
+                        <ConfirmationModal.Message
+                            attached
+                            warning
+                            data-testid={ `${ testId }-passkey-re-enrollment-confirmation-message` }
+                        >
+                            { t("authenticationProvider:confirmations.enablePasskeyReEnrollment.message") }
+                        </ConfirmationModal.Message>
+                        <ConfirmationModal.Content
+                            data-testid={ `${ testId }-passkey-re-enrollment-confirmation-content` }
+                        >
+                            { t("authenticationProvider:confirmations.enablePasskeyReEnrollment.content") }
+                        </ConfirmationModal.Content>
+                    </ConfirmationModal>
+                )
+            }
         </Form>
     );
 };
