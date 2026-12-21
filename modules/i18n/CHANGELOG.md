@@ -1,5 +1,23 @@
 # @wso2is/i18n
 
+## 2.63.11
+
+### Patch Changes
+
+- [#11044](https://github.com/wso2/identity-apps/pull/11044) [`2d35f8fdb1b920f034c92944c67077346db83782`](https://github.com/wso2/identity-apps/commit/2d35f8fdb1b920f034c92944c67077346db83782) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Require the action code on the Authsignal node of flows
+
+## 2.63.10
+
+### Patch Changes
+
+- [#11055](https://github.com/wso2/identity-apps/pull/11055) [`3b0f187298dfc6cd6312371541275fae403a9361`](https://github.com/wso2/identity-apps/commit/3b0f187298dfc6cd6312371541275fae403a9361) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Update the attribute configurations description and read-only hint when read-only configurations are enforced on the SCIM APIs
+
+## 2.63.9
+
+### Patch Changes
+
+- [#11040](https://github.com/wso2/identity-apps/pull/11040) [`8d540e99b6a060bfb1362317aed1bb9927ee78e3`](https://github.com/wso2/identity-apps/commit/8d540e99b6a060bfb1362317aed1bb9927ee78e3) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Remove the Export option from the customer data profile page
+
 ## 2.63.8
 
 ### Patch Changes

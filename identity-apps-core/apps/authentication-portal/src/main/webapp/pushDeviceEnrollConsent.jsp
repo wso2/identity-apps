@@ -185,8 +185,10 @@
         <jsp:include page="includes/footer.jsp"/>
         <% } %>
 
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
             $(document).ready(function () {
+                FormSubmitGuard.guard("form");
                 $('#register').click(function () {
                     document.getElementById("scenario").value = "INIT_PUSH_ENROLL";
                     $('#form').submit();

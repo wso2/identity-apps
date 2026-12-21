@@ -161,7 +161,7 @@
                      if ("orgHandle".equals(defaultDiscoveryParam)) {
                      %>
                         <div class="social-login blurring social-dimmer">
-                           <input type="submit" id="orgHandleButton" onclick="enterOrgHandle();"
+                           <input type="submit" id="orgHandleButton" onclick="enterOrgHandle(); return false;"
                                   class="ui primary basic button link-button"
                                   value="<%=i18n(resourceBundle, customText, "provide.organization.handle")%>"/>
                         </div>
@@ -169,7 +169,7 @@
                      } else {
                      %>
                         <div class="social-login blurring social-dimmer">
-                           <input type="submit" id="orgNameButton" onclick="enterOrgName();"
+                           <input type="submit" id="orgNameButton" onclick="enterOrgName(); return false;"
                                   class="ui primary basic button link-button"
                                   value="<%=i18n(resourceBundle, customText, "provide.organization.name")%>"/>
                         </div>
@@ -213,16 +213,19 @@
         }
         %>
 
+      <script src="util/form-submit-guard.js"></script>
       <script type="text/javascript">
+         FormSubmitGuard.guard("org_form");
+
          function enterOrgName() {
             document.getElementById("login_hint").disabled = true;
-            document.getElementById("org_form").submit();
+            $("#org_form").submit();
          }
 
          function enterOrgHandle() {
             document.getElementById("prompt").value = "orgHandle";
             document.getElementById("login_hint").disabled = true;
-            document.getElementById("org_form").submit();
+            $("#org_form").submit();
          }
 
          function navigateBackToLoginPage() {
@@ -237,7 +240,7 @@
                 return;
             }
             document.getElementById("prompt").remove();
-            document.getElementById("org_form").submit();
+            $("#org_form").submit();
          }
 
          // Function to show error message when discovery input is empty.

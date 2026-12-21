@@ -1,5 +1,24 @@
 # @wso2is/admin.core.v1
 
+## 2.65.6
+
+### Patch Changes
+
+- [#11055](https://github.com/wso2/identity-apps/pull/11055) [`3b0f187298dfc6cd6312371541275fae403a9361`](https://github.com/wso2/identity-apps/commit/3b0f187298dfc6cd6312371541275fae403a9361) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Update the attribute configurations description and read-only hint when read-only configurations are enforced on the SCIM APIs
+
+- Updated dependencies [[`3b0f187298dfc6cd6312371541275fae403a9361`](https://github.com/wso2/identity-apps/commit/3b0f187298dfc6cd6312371541275fae403a9361)]:
+  - @wso2is/admin.claims.v1@2.31.9
+  - @wso2is/i18n@2.63.10
+
+## 2.65.5
+
+### Patch Changes
+
+- [#11053](https://github.com/wso2/identity-apps/pull/11053) [`c11df43fe3d25a9f662bbb7ad0cef66980646b42`](https://github.com/wso2/identity-apps/commit/c11df43fe3d25a9f662bbb7ad0cef66980646b42) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Gate remote log publishing on the remote logging scopes: hide it without the read scope, and show the form read-only without the scope for the action.
+
+- Updated dependencies [[`c11df43fe3d25a9f662bbb7ad0cef66980646b42`](https://github.com/wso2/identity-apps/commit/c11df43fe3d25a9f662bbb7ad0cef66980646b42)]:
+  - @wso2is/admin.logs.v1@1.6.11
+
 ## 2.65.4
 
 ### Patch Changes

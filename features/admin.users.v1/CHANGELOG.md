@@ -1,5 +1,13 @@
 # @wso2is/admin.users.v1
 
+## 2.39.24
+
+### Patch Changes
+
+- Updated dependencies [[`8d540e99b6a060bfb1362317aed1bb9927ee78e3`](https://github.com/wso2/identity-apps/commit/8d540e99b6a060bfb1362317aed1bb9927ee78e3)]:
+  - @wso2is/admin.cds.v1@1.14.5
+  - @wso2is/i18n@2.63.9
+
 ## 2.39.23
 
 ### Patch Changes

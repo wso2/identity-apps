@@ -130,7 +130,10 @@
         <jsp:include page="includes/footer.jsp"/>
     <% } %>
 
+    <script src="util/form-submit-guard.js"></script>
     <script type="text/javascript">
+        FormSubmitGuard.guard("loginForm");
+
         function doLogin() {
             var loginForm = document.getElementById('loginForm');
             loginForm.submit();

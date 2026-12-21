@@ -189,9 +189,15 @@
 
         <div id="regexData" data-regex="<%=Encode.forHtmlAttribute(mobileRegex)%>" style="display:none;"></div>
 
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
             $(document).ready(function() {
+                FormSubmitGuard.guard("pin_form", { validate: validateMobileNumber });
                 $('#update').click(function() {
+                    $('#pin_form').submit();
+                });
+
+                function validateMobileNumber() {
                     var mobileNumber = document.getElementById("MOBILE_NUMBER").value;
                     var regexPattern = document.getElementById('regexData').dataset.regex;
                     // decode HTML-encoded backslashes for use in RegExp constructor
@@ -201,14 +207,15 @@
                         document.getElementById('alertDiv').innerHTML
                             = '<div id="error-msg" class="ui negative message"><%=AuthenticationEndpointUtil.i18n(resourceBundle, "please.enter.mobile.number")%></div>'
                               +'<div class="ui divider hidden"></div>';
+                        return false;
                     } else if (<%=validateMobileNumberFormat%> && !(regexObj.test(mobileNumber))) {
                        document.getElementById('alertDiv').innerHTML
                           = '<div id="error-msg" class="ui negative message"><%=Encode.forHtml(mobileRegexPolicyValidationErrorMessage)%></div>'
                             +'<div class="ui divider hidden"></div>';
-                    } else {
-                        $('#pin_form').submit();
+                        return false;
                     }
-                });
+                    return true;
+                }
             });
         </script>
     </body>

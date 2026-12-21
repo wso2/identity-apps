@@ -230,6 +230,14 @@ function getI18nKeyForError(errorCode, flowType, errorMessage, errorDescription)
                 portalUrlStatus: "true"
             };
 
+        case "FEE-60007":
+
+            return {
+                message: "orchestration.flow.error.password.history.violation.message",
+                description: "orchestration.flow.error.password.history.violation.description",
+                portalUrlStatus: "true"
+            };
+
         case "FE-65034":
         case "FE-60017":
 

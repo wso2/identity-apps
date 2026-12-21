@@ -1,5 +1,70 @@
 # @wso2is/console
 
+## 4.41.13
+
+### Patch Changes
+
+- [#10818](https://github.com/wso2/identity-apps/pull/10818) [`b5f9d1acd70d27da5610e741f612ef50cd3460d9`](https://github.com/wso2/identity-apps/commit/b5f9d1acd70d27da5610e741f612ef50cd3460d9) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Include shared organization-audience roles in the registration flow role selector and show audience labels for available and selected roles.
+
+- Updated dependencies [[`b5f9d1acd70d27da5610e741f612ef50cd3460d9`](https://github.com/wso2/identity-apps/commit/b5f9d1acd70d27da5610e741f612ef50cd3460d9)]:
+  - @wso2is/admin.registration-flow-builder.v1@0.16.6
+
+## 4.41.12
+
+### Patch Changes
+
+- [#11044](https://github.com/wso2/identity-apps/pull/11044) [`2d35f8fdb1b920f034c92944c67077346db83782`](https://github.com/wso2/identity-apps/commit/2d35f8fdb1b920f034c92944c67077346db83782) Thanks [@pamodaaw](https://github.com/pamodaaw)! - Require the action code on the Authsignal node of flows
+
+- Updated dependencies [[`2d35f8fdb1b920f034c92944c67077346db83782`](https://github.com/wso2/identity-apps/commit/2d35f8fdb1b920f034c92944c67077346db83782)]:
+  - @wso2is/i18n@2.63.11
+
+## 4.41.11
+
+### Patch Changes
+
+- [#11055](https://github.com/wso2/identity-apps/pull/11055) [`3b0f187298dfc6cd6312371541275fae403a9361`](https://github.com/wso2/identity-apps/commit/3b0f187298dfc6cd6312371541275fae403a9361) Thanks [@RovinKYK](https://github.com/RovinKYK)! - Update the attribute configurations description and read-only hint when read-only configurations are enforced on the SCIM APIs
+
+- Updated dependencies [[`3b0f187298dfc6cd6312371541275fae403a9361`](https://github.com/wso2/identity-apps/commit/3b0f187298dfc6cd6312371541275fae403a9361)]:
+  - @wso2is/admin.claims.v1@2.31.9
+  - @wso2is/admin.core.v1@2.65.6
+  - @wso2is/i18n@2.63.10
+
+## 4.41.10
+
+### Patch Changes
+
+- [#11053](https://github.com/wso2/identity-apps/pull/11053) [`c11df43fe3d25a9f662bbb7ad0cef66980646b42`](https://github.com/wso2/identity-apps/commit/c11df43fe3d25a9f662bbb7ad0cef66980646b42) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Gate remote log publishing on the remote logging scopes: hide it without the read scope, and show the form read-only without the scope for the action.
+
+- Updated dependencies [[`c11df43fe3d25a9f662bbb7ad0cef66980646b42`](https://github.com/wso2/identity-apps/commit/c11df43fe3d25a9f662bbb7ad0cef66980646b42)]:
+  - @wso2is/admin.core.v1@2.65.5
+  - @wso2is/admin.logs.v1@1.6.11
+
+## 4.41.9
+
+### Patch Changes
+
+- [#11058](https://github.com/wso2/identity-apps/pull/11058) [`98de41d6f49eca4a46f2c689a26b55e71982662d`](https://github.com/wso2/identity-apps/commit/98de41d6f49eca4a46f2c689a26b55e71982662d) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Publish Maven releases to Nexus 3 at maven.choreolabs.com
+
+## 4.41.8
+
+### Patch Changes
+
+- [#11040](https://github.com/wso2/identity-apps/pull/11040) [`8d540e99b6a060bfb1362317aed1bb9927ee78e3`](https://github.com/wso2/identity-apps/commit/8d540e99b6a060bfb1362317aed1bb9927ee78e3) Thanks [@PasanMadhuranga](https://github.com/PasanMadhuranga)! - Remove the Export option from the customer data profile page
+
+- Updated dependencies [[`8d540e99b6a060bfb1362317aed1bb9927ee78e3`](https://github.com/wso2/identity-apps/commit/8d540e99b6a060bfb1362317aed1bb9927ee78e3)]:
+  - @wso2is/admin.cds.v1@1.14.5
+  - @wso2is/i18n@2.63.9
+  - @wso2is/admin.users.v1@2.39.24
+
+## 4.41.7
+
+### Patch Changes
+
+- [#11010](https://github.com/wso2/identity-apps/pull/11010) [`b4642eed0f244bb6f87a562af85c98995d1b368a`](https://github.com/wso2/identity-apps/commit/b4642eed0f244bb6f87a562af85c98995d1b368a) Thanks [@AmshikaH](https://github.com/AmshikaH)! - Align the special character check in the password validation indicators with the server rule
+
+- Updated dependencies [[`b4642eed0f244bb6f87a562af85c98995d1b368a`](https://github.com/wso2/identity-apps/commit/b4642eed0f244bb6f87a562af85c98995d1b368a)]:
+  - @wso2is/react-components@2.10.8
+
 ## 4.41.6
 
 ### Patch Changes

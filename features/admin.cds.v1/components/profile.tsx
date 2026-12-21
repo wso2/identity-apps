@@ -23,7 +23,7 @@ import CircularProgress from "@oxygen-ui/react/CircularProgress";
 import IconButton from "@oxygen-ui/react/IconButton";
 import Toolbar from "@oxygen-ui/react/Toolbar";
 import Typography from "@oxygen-ui/react/Typography";
-import { CopyIcon, DownloadIcon, EyeIcon, XMarkIcon } from "@oxygen-ui/react-icons";
+import { CopyIcon, EyeIcon, XMarkIcon } from "@oxygen-ui/react-icons";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
 import {
     AlertInterface,
@@ -186,38 +186,6 @@ const ProfileDetailsPage: FunctionComponent<Props> = (props: Props): ReactElemen
         });
     };
 
-    const exportProfileJson = (): void => {
-        try {
-            const blob: Blob = new Blob([ profileJsonString ], { type: "application/json;charset=utf-8" });
-            const url: string = window.URL.createObjectURL(blob);
-
-            const a: HTMLAnchorElement = document.createElement("a");
-
-            a.href = url;
-            a.download = `profile_${profile?.profile_id ?? "data"}.json`;
-            a.style.display = "none";
-            document.body.appendChild(a);
-            a.click();
-
-            setTimeout(() => {
-                document.body.removeChild(a);
-                window.URL.revokeObjectURL(url);
-            }, 100);
-
-            setModalAlert({
-                description: t("customerDataService:profiles.details.profileData.export.success.description"),
-                level: AlertLevels.SUCCESS,
-                message: t("customerDataService:profiles.details.profileData.export.success.message")
-            });
-        } catch (exportError) {
-            setModalAlert({
-                description: t("customerDataService:profiles.details.profileData.export.error.description"),
-                level: AlertLevels.ERROR,
-                message: t("customerDataService:profiles.details.profileData.export.error.message")
-            });
-        }
-    };
-
     const renderField = (label: string, value?: string | null): ReactElement | null => {
         if (value === null || value === undefined || String(value).trim().length === 0) {
             return null;
@@ -256,14 +224,6 @@ const ProfileDetailsPage: FunctionComponent<Props> = (props: Props): ReactElemen
                         startIcon={ <EyeIcon /> }
                     >
                         { t("customerDataService:profiles.details.profileData.actions.view") }
-                    </Button>
-                    <Button
-                        size="small"
-                        onClick={ exportProfileJson }
-                        data-componentid={ `${componentId}-profile-data-export-button` }
-                        startIcon={ <DownloadIcon /> }
-                    >
-                        { t("customerDataService:profiles.details.profileData.actions.export") }
                     </Button>
                 </div>
             </>
@@ -538,15 +498,6 @@ const ProfileDetailsPage: FunctionComponent<Props> = (props: Props): ReactElemen
                                         { t("customerDataService:profiles.details.profileData.modal.title") }
                                     </Typography>
                                     <Box sx={ { alignItems: "center", display: "flex", gap: 1 } }>
-                                        <Button
-                                            size="small"
-                                            data-componentid={ `${ componentId }-profile-data-viewer-download-button` }
-                                            onClick={ exportProfileJson }
-                                            startIcon={ <DownloadIcon /> }
-                                            sx={ { textTransform: "none" } }
-                                        >
-                                            { t("customerDataService:profiles.details.profileData.actions.export") }
-                                        </Button>
                                         <Button
                                             size="small"
                                             data-componentid={ `${ componentId }-profile-data-viewer-copy-button` }

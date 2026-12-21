@@ -29,9 +29,14 @@ import { Show, useRequiredScopes } from "@wso2is/access-control";
 import useGetAllLocalClaims from "../../../api/use-get-all-local-claims";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
 import { history } from "@wso2is/admin.core.v1/helpers/history";
+import useCompatibilitySettings from "@wso2is/admin.core.v1/hooks/use-compatibility-settings";
 import useEnableLegacyFlows, { LegacyFlowType } from "@wso2is/admin.core.v1/hooks/use-enable-legacy-flows";
 import useUIConfig from "@wso2is/admin.core.v1/hooks/use-ui-configs";
-import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
+import {
+    CompatibilitySettingsInterface,
+    FeatureConfigInterface,
+    Scim2CompatibilityInterface
+} from "@wso2is/admin.core.v1/models/config";
 import { AppState } from "@wso2is/admin.core.v1/store";
 import { attributeConfig } from "@wso2is/admin.extensions.v1";
 import { useGetCurrentOrganizationType } from "@wso2is/admin.organizations.v1/hooks/use-get-organization-type";
@@ -229,6 +234,13 @@ export const EditBasicDetailsLocalClaims: FunctionComponent<EditBasicDetailsLoca
     const { UIConfig } = useUIConfig();
 
     const isLegacyRegistrationFlowEnabled: boolean = useEnableLegacyFlows(LegacyFlowType.SELF_REGISTRATION);
+
+    const { compatibilitySettings } = useCompatibilitySettings();
+
+    const scim2CompatibilitySettings: Scim2CompatibilityInterface | undefined =
+        (compatibilitySettings as CompatibilitySettingsInterface | undefined)?.scim2;
+
+    const isReadOnlyAttributesEnforced: boolean = scim2CompatibilitySettings?.enforceReadOnlyAttributes === "true";
 
     const isAgentAttribute: boolean = useMemo(() => {
         const agentAttributeProperty: Property = claim?.properties?.find(
@@ -1193,7 +1205,9 @@ export const EditBasicDetailsLocalClaims: FunctionComponent<EditBasicDetailsLoca
                             <Icon name="info circle" color="grey" className="ml-1" />
                         ) }
                         content={
-                            t("claims:local.forms.profiles.readonlyHint")
+                            isReadOnlyAttributesEnforced
+                                ? t("claims:local.forms.profiles.readOnlyEnforcedHint")
+                                : t("claims:local.forms.profiles.readonlyHint")
                         }
                     />
                 </TableCell>
@@ -1829,7 +1843,12 @@ export const EditBasicDetailsLocalClaims: FunctionComponent<EditBasicDetailsLoca
                                     { t("claims:local.forms.profiles.attributeConfigurations.title") }
                                 </Heading>
                                 <Heading as="h6" color="grey" compact>
-                                    { t("claims:local.forms.profiles.attributeConfigurations.description") }
+                                    {
+                                        isReadOnlyAttributesEnforced
+                                            ? t("claims:local.forms.profiles.attributeConfigurations." +
+                                                "readOnlyEnforcedDescription")
+                                            : t("claims:local.forms.profiles.attributeConfigurations.description")
+                                    }
                                 </Heading>
                                 <Divider hidden />
                                 <Paper variant="outlined" elevation={ 0 }>

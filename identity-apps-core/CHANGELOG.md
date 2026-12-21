@@ -1,5 +1,53 @@
 # @wso2is/identity-apps-core
 
+## 5.12.16
+
+### Patch Changes
+
+- [#11039](https://github.com/wso2/identity-apps/pull/11039) [`f0b39c05d872db374179b8ea45560ea3791365d5`](https://github.com/wso2/identity-apps/commit/f0b39c05d872db374179b8ea45560ea3791365d5) Thanks [@Thisara-Welmilla](https://github.com/Thisara-Welmilla)! - Show the password history policy message on the flow error page when a password reset is rejected because the password was used recently.
+
+## 5.12.15
+
+### Patch Changes
+
+- [#11058](https://github.com/wso2/identity-apps/pull/11058) [`98de41d6f49eca4a46f2c689a26b55e71982662d`](https://github.com/wso2/identity-apps/commit/98de41d6f49eca4a46f2c689a26b55e71982662d) Thanks [@VIHANGAGIT](https://github.com/VIHANGAGIT)! - Publish Maven releases to Nexus 3 at maven.choreolabs.com
+
+## 5.12.14
+
+### Patch Changes
+
+- [#11056](https://github.com/wso2/identity-apps/pull/11056) [`f720798f5530af468cf6b9ab2de50bad7fe199b6`](https://github.com/wso2/identity-apps/commit/f720798f5530af468cf6b9ab2de50bad7fe199b6) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Release identity-apps-core to publish the changes of the previous versions that failed to deploy to Nexus
+
+## 5.12.13
+
+### Patch Changes
+
+- [#11047](https://github.com/wso2/identity-apps/pull/11047) [`b5bbe9bb7be3988af26f2d18285c09b2359b2f95`](https://github.com/wso2/identity-apps/commit/b5bbe9bb7be3988af26f2d18285c09b2359b2f95) Thanks [@AmshikaH](https://github.com/AmshikaH)! - Skip the validate-code call when the recovery confirmation code is missing
+
+## 5.12.12
+
+### Patch Changes
+
+- [#11046](https://github.com/wso2/identity-apps/pull/11046) [`735545fdc40ca03a69c673e448296e0740a75c6e`](https://github.com/wso2/identity-apps/commit/735545fdc40ca03a69c673e448296e0740a75c6e) Thanks [@DilshanSenarath](https://github.com/DilshanSenarath)! - Support login identifier input label customization in the identifier first page
+
+## 5.12.11
+
+### Patch Changes
+
+- [#10937](https://github.com/wso2/identity-apps/pull/10937) [`0d56284212cfc99f1541aaddbfdcd0c90c87cef4`](https://github.com/wso2/identity-apps/commit/0d56284212cfc99f1541aaddbfdcd0c90c87cef4) Thanks [@pavinduLakshan](https://github.com/pavinduLakshan)! - Prevent double form submission in authentication portal pages
+
+## 5.12.10
+
+### Patch Changes
+
+- [#11010](https://github.com/wso2/identity-apps/pull/11010) [`b4642eed0f244bb6f87a562af85c98995d1b368a`](https://github.com/wso2/identity-apps/commit/b4642eed0f244bb6f87a562af85c98995d1b368a) Thanks [@AmshikaH](https://github.com/AmshikaH)! - Align the special character check in the password validation indicators with the server rule
+
+## 5.12.9
+
+### Patch Changes
+
+- [#11035](https://github.com/wso2/identity-apps/pull/11035) [`814c9ef5f5abda6f87c60a1a87c57e7d0bb0cd9e`](https://github.com/wso2/identity-apps/commit/814c9ef5f5abda6f87c60a1a87c57e7d0bb0cd9e) Thanks [@sadilchamishka](https://github.com/sadilchamishka)! - Return HTTP 500 instead of 404 from the login page when the preference API call fails
+
 ## 5.12.8
 
 ### Patch Changes

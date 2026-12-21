@@ -634,19 +634,12 @@ export const customerDataService: CustomerDataServiceNS = {
             profileData: {
                 actions: {
                     copy: "Copy",
-                    export: "Export",
                     view: "View"
                 },
                 copy: {
                     success: {
                         description: "Profile data copied to clipboard.",
                         message: "Copied"
-                    }
-                },
-                export: {
-                    success: {
-                        description: "Profile data exported.",
-                        message: "Exported"
                     }
                 },
                 modal: {

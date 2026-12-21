@@ -253,6 +253,7 @@
             <jsp:include page="includes/footer.jsp"/>
         <% } %>
 
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
 
             var checkbox = $("#checkbox");
@@ -269,6 +270,7 @@
 
             $(document).ready(function() {
                 checkbox.prop('checked',false);
+                FormSubmitGuard.guard("register_form");
                 continueBtn.click(function() {
                     document.getElementById("scenario").value = "PUSH_DEVICE_ENROLLMENT";
                     registerForm.submit();

@@ -629,16 +629,9 @@ export interface CustomerDataServiceNS {
             profileData: {
                 actions: {
                     copy: string;
-                    export: string;
                     view: string;
                 };
                 copy: {
-                    success: {
-                        description: string;
-                        message: string;
-                    };
-                };
-                export: {
                     success: {
                         description: string;
                         message: string;

@@ -24,6 +24,7 @@ import Tab from "@oxygen-ui/react/Tab";
 import TabPanel from "@oxygen-ui/react/TabPanel";
 import Typography from "@oxygen-ui/react/Typography";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
+import { Node, useReactFlow } from "@xyflow/react";
 import classNames from "classnames";
 import React, { FunctionComponent, ReactElement } from "react";
 import { useTranslation } from "react-i18next";
@@ -31,7 +32,10 @@ import ErrorIcon from "./error-icon";
 import ValidationNotificationsList from "./validation-notifications-list";
 import useAuthenticationFlowBuilderCore from "../../hooks/use-authentication-flow-builder-core-context";
 import useValidationStatus from "../../hooks/use-validation-status";
+import { Element } from "../../models/elements";
 import Notification, { NotificationType } from "../../models/notification";
+import { Resource } from "../../models/resources";
+import { StepTypes } from "../../models/steps";
 import "./validation-panel.scss";
 
 /**
@@ -133,8 +137,10 @@ const ValidationPanel: FunctionComponent<ValidationPanelPropsInterface> = ({
         setCurrentActiveTab
     } = useValidationStatus();
     const {
-        setLastInteractedResource
+        setLastInteractedResource,
+        setLastInteractedStepId
     } = useAuthenticationFlowBuilderCore();
+    const { getNodes } = useReactFlow();
 
     const errorNotifications: Notification[] = notifications.filter(
         (notification: Notification) => notification.getType() === NotificationType.ERROR
@@ -164,6 +170,25 @@ const ValidationPanel: FunctionComponent<ValidationPanelPropsInterface> = ({
     };
 
     /**
+     * Get the ID of the step that owns a resource: the resource itself when it is a step, otherwise the step that
+     * contains it as a component.
+     *
+     * @param resource - Resource of the notification.
+     * @returns ID of the owning step, or undefined if it is not found.
+     */
+    const getOwningStepId = (resource: Resource): string | undefined => {
+        if (Object.values(StepTypes).includes(resource?.type as StepTypes)) {
+            return resource.id;
+        }
+
+        const containsResource = (components: Element[] = []): boolean =>
+            components.some((component: Element) =>
+                component?.id === resource?.id || containsResource(component?.components));
+
+        return getNodes().find((node: Node) => containsResource(node?.data?.components as Element[]))?.id;
+    };
+
+    /**
      * Handle notification click event.
      *
      * @param notification - The notification that was clicked.
@@ -172,7 +197,14 @@ const ValidationPanel: FunctionComponent<ValidationPanelPropsInterface> = ({
         setSelectedNotification(notification);
         setOpenValidationPanel(false);
         if (notification.getResources().length === 1) {
-            setLastInteractedResource(notification.getResources()[0]);
+            const resource: Resource = notification.getResources()[0];
+            const owningStepId: string | undefined = getOwningStepId(resource);
+
+            // Property edits are applied to the last interacted step, so it must be the step that owns the resource.
+            if (owningStepId) {
+                setLastInteractedStepId(owningStepId);
+            }
+            setLastInteractedResource(resource);
         }
     };
 

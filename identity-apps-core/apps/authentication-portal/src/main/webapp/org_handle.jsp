@@ -148,7 +148,7 @@
                         <% if (isOrgDiscoveryEnabled) { %>
                             <div class="ui horizontal divider"><%=i18n(resourceBundle, customText, "or")%></div>
                             <div class="social-login blurring social-dimmer">
-                                <input type="submit" id="discoveryButton" onclick="promptDiscovery();" class="ui primary basic button link-button"
+                                <input type="submit" id="discoveryButton" onclick="promptDiscovery(); return false;" class="ui primary basic button link-button"
                                     value="<%=i18n(resourceBundle, customText, "provide.email.address")%>">
                             </div>
                         <% } %>
@@ -189,7 +189,10 @@
         <%
             }
         %>
+        <script src="util/form-submit-guard.js"></script>
         <script type="text/javascript">
+
+            FormSubmitGuard.guard("org_form");
 
             function goBack() {
                 window.history.back();
@@ -198,7 +201,7 @@
             function promptDiscovery() {
                 document.getElementById("prompt").value = "orgDiscovery";
                 document.getElementById("org_handle").disabled = true;
-                document.getElementById("org_form").submit();
+                $("#org_form").submit();
             }
 
             function submitOrgHandle() {
@@ -209,7 +212,7 @@
                 }
                 
                 document.getElementById("prompt").remove();
-                document.getElementById("org_form").submit();
+                $("#org_form").submit();
             }
 
             // Function to show error message when organization handle is empty.

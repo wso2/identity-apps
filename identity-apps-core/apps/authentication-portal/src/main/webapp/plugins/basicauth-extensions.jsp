@@ -29,7 +29,7 @@
         request.setAttribute("errorMsg", AuthenticationEndpointUtil
                 .i18n(resourceBundle, "something.went.wrong.contact.admin"));
         IdentityManagementEndpointUtil.addErrorInformation(request, e);
-        request.getRequestDispatcher("error.jsp").forward(request, response);
+        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         return;
     }
     File typingPatternRecorder = new File(getServletContext().getRealPath("plugins/typing-dna.jsp"));

@@ -21,16 +21,20 @@ import Card from "@oxygen-ui/react/Card";
 import CardContent from "@oxygen-ui/react/CardContent";
 import Typography from "@oxygen-ui/react/Typography";
 import { DocumentIcon } from "@oxygen-ui/react-icons";
+import { useRequiredScopes } from "@wso2is/access-control";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
 import { history } from "@wso2is/admin.core.v1/helpers/history";
+import { FeatureConfigInterface } from "@wso2is/admin.core.v1/models/config";
+import { AppState } from "@wso2is/admin.core.v1/store";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import {
     GenericIcon,
     PageLayout
 } from "@wso2is/react-components";
 import classNames from "classnames";
-import React, { FunctionComponent, ReactElement } from "react";
+import React, { FunctionComponent, ReactElement, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 import { LogTypeCardInterface } from "../models/log-settings-models";
 import { LogType } from "../models/remote-log-publishing";
 import "./logs-settings-page.scss";
@@ -52,6 +56,14 @@ const LogsSettingsPage: FunctionComponent<LogsSettingsPageInterface> = ({
 }: LogsSettingsPageInterface): ReactElement => {
 
     const { t } = useTranslation();
+    const featureConfig: FeatureConfigInterface = useSelector((state: AppState) => state.config.ui.features);
+    const hasRemoteLoggingReadPermission: boolean = useRequiredScopes(featureConfig?.remoteLogging?.scopes?.read);
+
+    useEffect(() => {
+        if (!hasRemoteLoggingReadPermission) {
+            history.replace(AppConstants.getPaths().get("LOGS"));
+        }
+    }, [ hasRemoteLoggingReadPermission ]);
 
     const logTypesCardsInfo = (): LogTypeCardInterface[] => {
         return [
@@ -79,6 +91,10 @@ const LogsSettingsPage: FunctionComponent<LogsSettingsPageInterface> = ({
     const handleBackButtonClick = (): void => {
         history.push(AppConstants.getPaths().get("LOGS"));
     };
+
+    if (!hasRemoteLoggingReadPermission) {
+        return null;
+    }
 
     return (
         <PageLayout

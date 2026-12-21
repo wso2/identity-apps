@@ -194,19 +194,25 @@
         }
     %>
 
+    <script src="util/form-submit-guard.js"></script>
     <script type="text/javascript">
                     $(document).ready(function() {
+                        FormSubmitGuard.guard("pin_form", { validate: validateEmailAddress });
                         $('#update').click(function() {
+                            $('#pin_form').submit();
+                        });
+
+                        function validateEmailAddress() {
                             var emailAddress = document
                                     .getElementById("EMAIL_ADDRESS").value;
                             if (emailAddress == "") {
                                 document.getElementById('alertDiv').innerHTML
                                     = '<div id="error-msg" class="ui negative message"><%=AuthenticationEndpointUtil.i18n(resourceBundle, "error.enter.email")%></div>'
                                     +'<div class="ui divider hidden"></div>';
-                            } else {
-                                $('#pin_form').submit();
+                                return false;
                             }
-                        });
+                            return true;
+                        }
                     });
 
 
