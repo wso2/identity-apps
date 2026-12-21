@@ -99,6 +99,17 @@ export const authenticationProvider:AuthenticationProviderNS = {
                  "only if your use case requires it.",
             header: "Are you sure?",
             message: "Enabling progressive enrollment for multiple devices introduces a security risk."
+        },
+        enablePasskeyReEnrollment: {
+            assertionHint: "I understand the security risk and want to enable this feature.",
+            content: "When enabled, users who already have passkeys can enroll a new passkey during sign-in "
+                + "if their existing passkey is not available on the device they are using, after they are "
+                + "authenticated by an earlier step of the login flow (for example, the password). No additional "
+                + "verification is required, so an attacker with the user's primary credentials could enroll a "
+                + "passkey on their own device and use it for future sign-ins. Existing passkeys stay active "
+                + "until they are removed from My Account. Enable this option only if your use case requires it.",
+            header: "Are you sure?",
+            message: "Enabling passkey re-enrollment introduces a security risk."
         }
     },
     dangerZoneGroup: {
@@ -452,6 +463,17 @@ export const authenticationProvider:AuthenticationProviderNS = {
                 allowProgressiveEnrollment: {
                     hint: "Please clear this checkbox to disable passkey progressive enrollment.",
                     label: "Allow passkey progressive enrollment"
+                },
+                allowReEnrollment: {
+                    hint: "Allow users who already have passkeys to enroll a new passkey during login when "
+                        + "their existing passkey is not available on the device they are using, for example after "
+                        + "it was deleted. Requires passkey progressive enrollment.",
+                    label: "Allow passkey re-enrollment",
+                    warning: "Users can enroll a new passkey when their existing passkey is not available on the "
+                        + "device they are using, after they are authenticated by an earlier step of the login flow "
+                        + "(for example, the password). No additional verification is required, so anyone who "
+                        + "passes that step can enroll a passkey on their own device. Existing passkeys stay active "
+                        + "until they are removed from My Account."
                 },
                 allowUsernamelessAuthentication: {
                     hint: "Please clear this checkbox to disable usernameless authentication.",
