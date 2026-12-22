@@ -384,6 +384,10 @@ export interface FeatureConfigInterface {
      * Presentation definitions (VP template) management feature.
      */
     presentationDefinitions?: FeatureAccessConfigInterface;
+    /**
+     * Verifiable credentials management feature.
+     */
+    verifiableCredentials?: FeatureAccessConfigInterface;
 }
 
 /**
