@@ -83,10 +83,10 @@ const UsernameRecoveryChannelSelectionFragment: FunctionComponent<UsernameRecove
                     </div>
 
                     <div className="mt-1 align-center">
-                        <a className="ui button secondary large fluid">
+                        <span className="ui button secondary large fluid">
                             { i18n(CustomTextPreferenceConstants.
                                 TEXT_BUNDLE_KEYS.USERNAME_RECOVERY_CHANNEL_SELECTION.BUTTON.CANCEL, "Cancel") }
-                        </a>
+                        </span>
                     </div>
                 </form>
             </div>

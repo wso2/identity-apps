@@ -16,6 +16,7 @@
  * under the License.
  */
 
+import Link from "@oxygen-ui/react/Link";
 import { EventPublisher } from "@wso2is/admin.core.v1/utils/event-publisher";
 import {
     DocumentationLink,
@@ -114,10 +115,15 @@ export const SupportedTechnologyArray: FC<SupportedTechnologyArrayPropsInterface
                             ".technologySelectionWrapper.subHeading"
                         }
                     >
-                        Use the <a
+                        Use the <Link
+                            component="button"
+                            type="button"
+                            variant="inherit"
+                            underline="none"
+                            sx={ { "&:focus-visible": { outline: "auto" } } }
                             className="link pointing"
                             onClick={ onServerEndpointConfigTabClick }
-                        >server endpoint details</a> and start integrating your
+                        >server endpoint details</Link> and start integrating your
                         own app or read through our <DocumentationLink
                             link={ documentationLink }
                         >documentation</DocumentationLink> to learn more.
