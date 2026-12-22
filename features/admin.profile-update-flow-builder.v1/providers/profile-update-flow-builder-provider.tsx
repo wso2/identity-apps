@@ -69,7 +69,10 @@ const ProfileUpdateFlowBuilderProvider: FC<ProfileUpdateFlowBuilderProviderProps
             ResourceProperties={ ResourceProperties }
             flowType={ FlowTypes.PROFILE_UPDATE }
             screenTypes={ screensList }
-            validationConfig={ { isUserResolveFactorValidationEnabled: true } }
+            validationConfig={ {
+                isPasswordExecutorValidationEnabled: true,
+                isUserResolveFactorValidationEnabled: true
+            } }
         >
             <FlowContextWrapper>{ children }</FlowContextWrapper>
         </AuthenticationFlowBuilderCoreProvider>
