@@ -449,7 +449,7 @@ export interface Scim2CompatibilityInterface {
 /**
  * Compatibility settings of an action that is executed when a token is issued.
  */
-export interface TokenIssuanceActionCompatibilityInterface {
+interface TokenIssuanceActionCompatibilityInterface {
     enableForTokenExchangeGrant?: string;
 }
 
