@@ -42,6 +42,7 @@ import useGetActionById from "../api/use-get-action-by-id";
 import useGetActionsByType from "../api/use-get-actions-by-type";
 import { ActionsConstants } from "../constants/actions-constants";
 import { ActionVersionInfo } from "../hooks/use-action-versioning";
+import useHiddenRuleValues from "../hooks/use-hidden-rule-values";
 import {
     ActionConfigFormPropertyInterface,
     ActionInterface,
@@ -119,6 +120,8 @@ const PreIssueIdTokenActionConfigForm: FunctionComponent<PreIssueIdTokenActionCo
     const {
         data: RuleExpressionsMetaData
     } = useGetRulesMeta(actionTypeApiPath);
+
+    const hiddenRuleValues: string[] = useHiddenRuleValues(actionTypeApiPath);
 
     // TODO: Temporary flag to show/hide the rule component.
     const showRuleComponent: boolean = isFeatureEnabled(
@@ -322,6 +325,7 @@ const PreIssueIdTokenActionConfigForm: FunctionComponent<PreIssueIdTokenActionCo
                 <RulesProvider
                     conditionExpressionsMetaData={ RuleExpressionsMetaData }
                     initialData={ actionData?.rule }
+                    hidden={ { values: hiddenRuleValues } }
                 >
                     <FinalForm
                         onSubmit={ (values: ActionConfigFormPropertyInterface, form: any) => {
