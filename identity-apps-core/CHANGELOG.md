@@ -1,5 +1,11 @@
 # @wso2is/identity-apps-core
 
+## 5.12.17
+
+### Patch Changes
+
+- [#11003](https://github.com/wso2/identity-apps/pull/11003) [`13f1077b32b5c34136b53d1719d7c635bacacdda`](https://github.com/wso2/identity-apps/commit/13f1077b32b5c34136b53d1719d7c635bacacdda) Thanks [@Mahima-Sanketh-Git](https://github.com/Mahima-Sanketh-Git)! - Use the internal service URL for the organization handle check in the accounts portal
+
 ## 5.12.16
 
 ### Patch Changes
