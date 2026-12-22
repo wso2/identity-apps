@@ -111,7 +111,9 @@ const prepareInitialValues = (
             }
 
             if (isMultipleEmailAndMobileNumberEnabled && isEmailVerificationEnabled) {
-                const isPrimaryEmailVerified: boolean = initialValues[systemSchema]?.[primaryEmailVerifiedField];
+                const isPrimaryEmailVerified: boolean = isClaimFlagTrue(
+                    initialValues[systemSchema]?.[primaryEmailVerifiedField]
+                );
 
                 if (isPrimaryEmailVerified) {
                     const rawVerifiedEmailAddresses: unknown = (
@@ -151,8 +153,9 @@ const prepareInitialValues = (
             }
 
             if (isMultipleEmailAndMobileNumberEnabled && isMobileVerificationEnabled) {
-                const isPrimaryMobileVerified: boolean = initialValues[systemSchema]
-                    ?.[primaryMobileNumberVerifiedField];
+                const isPrimaryMobileVerified: boolean = isClaimFlagTrue(
+                    initialValues[systemSchema]?.[primaryMobileNumberVerifiedField]
+                );
 
                 if (isPrimaryMobileVerified) {
                     const rawVerifiedMobileNumbers: unknown = (
@@ -173,6 +176,17 @@ const prepareInitialValues = (
     }
 
     return initialValues;
+};
+
+/**
+ * Checks whether a boolean claim value returned by the server is set to true.
+ * SCIM returns claims such as `emailVerified` as strings, so the string `"false"` must not be treated as true.
+ *
+ * @param value - Claim value from the profile response.
+ * @returns `true` only for the boolean `true` or the string `"true"` (case-insensitive).
+ */
+export const isClaimFlagTrue = (value: unknown): boolean => {
+    return value === true || (typeof value === "string" && value.trim().toLowerCase() === "true");
 };
 
 /**
