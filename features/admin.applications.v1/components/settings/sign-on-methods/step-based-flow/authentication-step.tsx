@@ -273,6 +273,48 @@ export const AuthenticationStep: FunctionComponent<AuthenticationStepPropsInterf
     };
 
     /**
+     * Resolves the deployment's platform-managed connection, which the authenticator list doesn't return.
+     * It is shown so admins can see it, but it can't be removed here. Other unlisted options stay hidden.
+     *
+     * @param option - Authenticator step option.
+     * @param stepIndex - Index of the step.
+     * @param optionIndex - Index of the option.
+     *
+     * @returns React element, or null when the option is not the platform-managed connection.
+     */
+    const resolvePlatformStepOption = (option: AuthenticatorInterface, stepIndex: number,
+        optionIndex: number): ReactElement => {
+
+        if (!UIConfig?.platformIdentityProviderName || option?.idp !== UIConfig.platformIdentityProviderName) {
+            return null;
+        }
+
+        return (
+            <Tooltip
+                key={ `${ stepIndex }-${ optionIndex }-${ option.idp }` }
+                trigger={ (
+                    <div
+                        className="authenticator-item-wrapper"
+                        data-componentid={ `${ componentId }-unlisted-option` }
+                    >
+                        <Card fluid className="basic-card authenticator-card">
+                            <Card.Content>
+                                <span data-componentid={ `${ componentId }-unlisted-option-name` }>
+                                    { UIConfig?.productName ?? option.idp }
+                                </span>
+                            </Card.Content>
+                        </Card>
+                    </div>
+                ) }
+                content={ t("applications:edit.sections.signOnMethod.sections.authenticationFlow.sections" +
+                    ".stepBased.unlistedConnectionHint") }
+                data-componentid={ `${ componentId }-unlisted-option-tooltip` }
+                basic
+            />
+        );
+    };
+
+    /**
      * Resolves the authenticator step option.
      *
      * @param option - Authenticator step option.
@@ -304,7 +346,7 @@ export const AuthenticationStep: FunctionComponent<AuthenticationStepPropsInterf
             }
 
             if (!authenticator) {
-                return null;
+                return resolvePlatformStepOption(option, stepIndex, optionIndex);
             }
 
             return (
@@ -313,7 +355,7 @@ export const AuthenticationStep: FunctionComponent<AuthenticationStepPropsInterf
                     style={ {
                         minWidth: "200px"
                     } }
-                    key={ stepIndex }
+                    key={ `${ stepIndex }-${ optionIndex }-${ option.idp }` }
                     hoverable
                     disabled={
                         !(authenticator?.authenticators

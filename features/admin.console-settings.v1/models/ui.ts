@@ -39,11 +39,7 @@ export enum ConsoleSettingsModes {
     /**
      * Shared access tab mode.
      */
-    SHARED_ACCESS = "shared-access",
-    /**
-     * Enterprise login tab mode.
-     */
-    ENTERPRISE_LOGIN = "enterprise-login"
+    SHARED_ACCESS = "shared-access"
 }
 
 /**
@@ -69,9 +65,45 @@ export enum ConsoleSettingsTabIDs {
     /**
      * Shared access tab ID.
      */
-    SHARED_ACCESS = 4,
+    SHARED_ACCESS = 4
+}
+
+/**
+ * Administrator lists shown on the Administrators tab.
+ */
+export enum AdministratorGroups {
     /**
-     * Enterprise login tab ID.
+     * The product's administrators.
      */
-    ENTERPRISE_LOGIN = 5
+    ADMINISTRATORS = "administrators",
+    /**
+     * The organization's users who hold console roles.
+     */
+    PRIVILEGED_USERS = "privilegedUsers",
+    /**
+     * Active members of a sub organization.
+     */
+    ACTIVE_USERS = "activeUsers",
+    /**
+     * Pending invitations of a sub organization.
+     */
+    PENDING_INVITATIONS = "pendingInvitations"
+}
+
+/**
+ * Ways of adding an administrator.
+ */
+export enum AddAdministratorModes {
+    /**
+     * Add an existing user as an administrator.
+     */
+    AddExisting = "addExistingUser",
+    /**
+     * Invite a user of the parent organization as an administrator.
+     */
+    InviteParentUser = "inviteParentUser",
+    /**
+     * Invite an external user as an administrator.
+     */
+    AddExternal = "addExternalAdmin"
 }

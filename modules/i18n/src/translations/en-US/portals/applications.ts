@@ -1206,6 +1206,8 @@ export const applications: ApplicationsNS = {
                                     " setting from the following connections.",
                                 secondFactorDisabledInFirstStep: "Second factor authenticators can " +
                                     "not be used in the first step.",
+                                unlistedConnectionHint: "This connection is managed outside your " +
+                                    "organization's connections, so it can't be changed or removed here.",
                                 backupCodesDisabled: "Backup code authenticator can only be used if multi factor " +
                                     "authenticators are present in the current step.",
                                 backupCodesDisabledInFirstStep: "Backup code authenticator cannot be used " +

@@ -80,10 +80,7 @@ export class AdministratorConstants {
             .set("CUSTOMER_USERS_PATH", `${AppConstants.getAdminViewBasePath()}/users`)
             .set("CUSTOMER_USER_EDIT_PATH", `${AppConstants.getAdminViewBasePath()}/users/:id`)
             .set("COLLABORATOR_USERS_PATH", `${AppConstants.getAdminViewBasePath()}/administrators`)
-            .set("COLLABORATOR_USER_EDIT_PATH", `${AppConstants.getAdminViewBasePath()}/administrators/:id`)
-            .set("COLLABORATOR_SETTINGS_EDIT_PATH",
-                `${AppConstants.getAdminViewBasePath()}/administrator-settings-edit`
-            );
+            .set("COLLABORATOR_USER_EDIT_PATH", `${AppConstants.getAdminViewBasePath()}/administrators/:id`);
     }
 
     /**

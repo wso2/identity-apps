@@ -19,13 +19,10 @@
 import FormControlLabel from "@oxygen-ui/react/FormControlLabel";
 import Radio from "@oxygen-ui/react/Radio";
 import RadioGroup from "@oxygen-ui/react/RadioGroup";
-import { FeatureStatus, useCheckFeatureStatus, useRequiredScopes } from "@wso2is/access-control";
-import { useOrganizationConfigV2 } from "@wso2is/admin.administrators.v1/api/useOrganizationConfigV2";
-import { UseOrganizationConfigType } from "@wso2is/admin.administrators.v1/models/organization";
+import { useRequiredScopes } from "@wso2is/access-control";
 import { OrganizationType } from "@wso2is/admin.core.v1/constants/organization-constants";
 import { AppState, store } from "@wso2is/admin.core.v1/store";
 import { userstoresConfig } from "@wso2is/admin.extensions.v1/configs/userstores";
-import FeatureGateConstants from "@wso2is/admin.feature-gate.v1/constants/feature-gate-constants";
 import { useGetCurrentOrganizationType } from "@wso2is/admin.organizations.v1/hooks/use-get-organization-type";
 import { BasicRoleDetails } from "@wso2is/admin.roles.v2/components/edit-role/edit-role-basic";
 import { RoleConnectedApps } from "@wso2is/admin.roles.v2/components/edit-role/edit-role-connected-apps";
@@ -78,8 +75,7 @@ const ConsoleRolesEdit: FunctionComponent<ConsoleRolesEditPropsInterface> = (
     const { isLoading, roleObject, onRoleUpdate, defaultActiveIndex, isReadOnly: isReadOnlyProp } = props;
 
     const { t } = useTranslation();
-    const { isSuperOrganization, isFirstLevelOrganization, isSubOrganization, organizationType } =
-        useGetCurrentOrganizationType();
+    const { isFirstLevelOrganization, organizationType } = useGetCurrentOrganizationType();
 
     const userRolesFeatureConfig: FeatureAccessConfigInterface = useSelector(
         (state: AppState) => state?.config?.ui?.features?.userRoles
@@ -104,34 +100,12 @@ const ConsoleRolesEdit: FunctionComponent<ConsoleRolesEditPropsInterface> = (
         );
 
     const [ isAdminRole, setIsAdminRole ] = useState<boolean>(false);
-    const [ isEnterpriseLoginEnabled, setIsEnterpriseLoginEnabled ] = useState<boolean>(false);
     const [ activeUserStore, setActiveUserStore ] = useState<string>(primaryUserStoreDomainName);
 
     const organizationName: string = store.getState().auth.tenantDomain;
 
-    const useOrgConfig: UseOrganizationConfigType = useOrganizationConfigV2;
-
-    const saasFeatureStatus: FeatureStatus = useCheckFeatureStatus(FeatureGateConstants.SAAS_FEATURES_IDENTIFIER);
-
     const isPrivilegedUsersToggleVisible: boolean = isFirstLevelOrganization() &&
-        isEnterpriseLoginEnabled &&
         isPrivilegedUsersInConsoleSettingsEnabled;
-
-    const {
-        data: OrganizationConfig,
-        isLoading: isOrgConfigRequestLoading,
-        isValidating: isOrgConfigRequestRevalidating
-    } = useOrgConfig(
-        organizationName,
-        {
-            revalidateIfStale: true
-        },
-        saasFeatureStatus === FeatureStatus.ENABLED
-    );
-
-    useEffect(() => {
-        setIsEnterpriseLoginEnabled(OrganizationConfig?.isEnterpriseLoginEnabled);
-    }, [ isOrgConfigRequestLoading, isOrgConfigRequestRevalidating ]);
 
     const isSubOrg: boolean = organizationType === OrganizationType.SUBORGANIZATION;
 
@@ -184,11 +158,7 @@ const ConsoleRolesEdit: FunctionComponent<ConsoleRolesEditPropsInterface> = (
                     </ResourceTab.Pane>
                 )
             },
-            (
-                isSuperOrganization() ||
-                (isFirstLevelOrganization() && !isPrivilegedUsersInConsoleSettingsEnabled)
-                || isSubOrganization()
-            ) && {
+            {
                 menuItem: t("roles:edit.menuItems.groups"),
                 render: () => (
                     <ResourceTab.Pane controlledSegmentation attached={ false }>

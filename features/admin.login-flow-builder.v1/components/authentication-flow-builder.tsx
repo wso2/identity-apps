@@ -26,6 +26,7 @@ import {
     updateAdaptiveScript,
     updateAuthenticationSequence as updateAuthenticationSequenceFromAPI
 } from "@wso2is/admin.applications.v1/api/application";
+import { ApplicationManagementConstants } from "@wso2is/admin.applications.v1/constants/application-management";
 import {
     ApplicationInterface,
     AuthenticationSequenceInterface,
@@ -290,9 +291,10 @@ const AuthenticationFlowBuilder: FunctionComponent<AuthenticationFlowBuilderProp
                     })
                 );
             }).catch((error: AxiosError<HttpErrorResponseDataInterface>) => {
-                const INVALID_SCRIPT_CODE: string = "APP-60001";
-
-                if (error?.response?.data?.code === INVALID_SCRIPT_CODE) {
+                // The server returns this code for any invalid request, not only for an invalid script.
+                if (error?.response?.data?.code === ApplicationManagementConstants.INVALID_REQUEST_ERROR_CODE
+                    && ApplicationManagementConstants.SCRIPT_VALIDATION_ERROR_PATTERN
+                        .test(error?.response?.data?.description ?? "")) {
                     dispatch(addAlert({
                         description: t("applications:notifications.updateAuthenticationFlow" +
                             ".invalidScriptError.description"),
@@ -413,9 +415,10 @@ const AuthenticationFlowBuilder: FunctionComponent<AuthenticationFlowBuilderProp
     };
 
     const handleUpdateAuthenticationFlowError = (error: AxiosError<HttpErrorResponseDataInterface>): void => {
-        const INVALID_SCRIPT_CODE: string = "APP-60001";
-
-        if (error?.response?.data?.code === INVALID_SCRIPT_CODE) {
+        // The server returns this code for any invalid request, not only for an invalid script.
+        if (error?.response?.data?.code === ApplicationManagementConstants.INVALID_REQUEST_ERROR_CODE
+            && ApplicationManagementConstants.SCRIPT_VALIDATION_ERROR_PATTERN
+                .test(error?.response?.data?.description ?? "")) {
             dispatch(addAlert({
                 description: t("applications:notifications.updateAuthenticationFlow" +
                             ".invalidScriptError.description"),

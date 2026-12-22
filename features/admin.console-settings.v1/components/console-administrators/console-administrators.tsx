@@ -19,12 +19,9 @@
 import FormControlLabel from "@oxygen-ui/react/FormControlLabel";
 import Radio from "@oxygen-ui/react/Radio";
 import RadioGroup from "@oxygen-ui/react/RadioGroup";
-import { FeatureAccessConfigInterface, FeatureStatus, useCheckFeatureStatus } from "@wso2is/access-control";
-import { useOrganizationConfigV2 } from "@wso2is/admin.administrators.v1/api/useOrganizationConfigV2";
-import { UseOrganizationConfigType } from "@wso2is/admin.administrators.v1/models/organization";
+import { FeatureAccessConfigInterface } from "@wso2is/access-control";
 import { AppState, store } from "@wso2is/admin.core.v1/store";
 import { userstoresConfig } from "@wso2is/admin.extensions.v1";
-import FeatureGateConstants from "@wso2is/admin.feature-gate.v1/constants/feature-gate-constants";
 import { useGetCurrentOrganizationType } from "@wso2is/admin.organizations.v1/hooks/use-get-organization-type";
 import { RemoteUserStoreManagerType } from "@wso2is/admin.userstores.v1/constants/user-store-constants";
 import useUserStores from "@wso2is/admin.userstores.v1/hooks/use-user-stores";
@@ -42,6 +39,7 @@ import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import AdministratorsList from "./administrators-list/administrators-list";
 import InvitedAdministratorsList from "./invited-administrators/invited-administrators-list";
+import { AdministratorGroups } from "../../models/ui";
 
 /**
  * Props interface of {@link ConsoleAdministrators}
@@ -75,34 +73,14 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
         );
 
     const [ activeAdministratorGroup, setActiveAdministratorGroup ] =
-        useState(isSubOrganization() ? "activeUsers" : "administrators");
-    const [ isEnterpriseLoginEnabled, setIsEnterpriseLoginEnabled ] = useState<boolean>(false);
+        useState<string>(isSubOrganization()
+            ? AdministratorGroups.ACTIVE_USERS
+            : AdministratorGroups.ADMINISTRATORS);
 
     const organizationName: string = store.getState().auth.tenantDomain;
     const productName: string = useSelector((state: AppState) => state.config.ui.productName);
     const systemReservedUserStores: string[] = useSelector(
         (state: AppState) => state?.config?.ui?.systemReservedUserStores);
-
-    const useOrgConfig: UseOrganizationConfigType = useOrganizationConfigV2;
-
-    const saasFeatureStatus : FeatureStatus = useCheckFeatureStatus(
-        FeatureGateConstants.SAAS_FEATURES_IDENTIFIER);
-
-    const {
-        data: OrganizationConfig,
-        isLoading: isOrgConfigRequestLoading,
-        isValidating: isOrgConfigRequestRevalidating
-    } = useOrgConfig(
-        organizationName,
-        {
-            revalidateIfStale: true
-        },
-        saasFeatureStatus === FeatureStatus.ENABLED
-    );
-
-    useEffect(() => {
-        setIsEnterpriseLoginEnabled(OrganizationConfig?.isEnterpriseLoginEnabled);
-    }, [ isOrgConfigRequestLoading, isOrgConfigRequestRevalidating ]);
 
     const {
         isLoading: isUserStoreListFetchRequestLoading,
@@ -152,7 +130,7 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
 
     const renderSelectedAdministratorGroup = (): ReactElement => {
         switch (activeAdministratorGroup) {
-            case "activeUsers":
+            case AdministratorGroups.ACTIVE_USERS:
                 return (
                     <AdministratorsList
                         selectedAdministratorGroup={ activeAdministratorGroup }
@@ -160,7 +138,7 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
                         isFeatureLocked={ isFeatureLocked }
                     />
                 );
-            case "administrators":
+            case AdministratorGroups.ADMINISTRATORS:
                 return (
                     <AdministratorsList
                         selectedAdministratorGroup={ activeAdministratorGroup }
@@ -168,7 +146,7 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
                         isFeatureLocked={ isFeatureLocked }
                     />
                 );
-            case "privilegedUsers":
+            case AdministratorGroups.PRIVILEGED_USERS:
                 return (
                     <AdministratorsList
                         selectedAdministratorGroup={ activeAdministratorGroup }
@@ -176,7 +154,7 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
                         isFeatureLocked={ isFeatureLocked }
                     />
                 );
-            case "pendingInvitations":
+            case AdministratorGroups.PENDING_INVITATIONS:
                 return (
                     <InvitedAdministratorsList
                         availableUserStores={ availableUserStores }
@@ -191,7 +169,6 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
     const renderActiveAdministratorGroups = (): ReactElement => {
         if (
             isFirstLevelOrganization()
-            && isEnterpriseLoginEnabled
             && isPrivilegedUsersInConsoleSettingsEnabled
         ) {
             return (
@@ -199,20 +176,20 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
                     row
                     aria-labelledby="console-administrators-radio-group"
                     className="multi-option-radio-group"
-                    defaultValue="administrators"
+                    defaultValue={ AdministratorGroups.ADMINISTRATORS }
                     name="console-administrators-radio-group"
                     value={ activeAdministratorGroup }
                     onChange={ (_: ChangeEvent<HTMLInputElement>, value: string) => setActiveAdministratorGroup(value) }
                 >
                     <FormControlLabel
                         data-componentid={ `${ componentId }-radio-group-administrators` }
-                        value="administrators"
+                        value={ AdministratorGroups.ADMINISTRATORS }
                         control={ <Radio /> }
                         label={ productName }
                     />
                     <FormControlLabel
                         data-componentid={ `${ componentId }-radio-group-privileged-users` }
-                        value="privilegedUsers"
+                        value={ AdministratorGroups.PRIVILEGED_USERS }
                         control={ <Radio /> }
                         label={ t("common:organizationName", { orgName: organizationName }) }
                     />
@@ -231,8 +208,16 @@ const ConsoleAdministrators: FunctionComponent<ConsoleAdministratorsInterface> =
                     value={ activeAdministratorGroup }
                     onChange={ (_: ChangeEvent<HTMLInputElement>, value: string) => setActiveAdministratorGroup(value) }
                 >
-                    <FormControlLabel value="activeUsers" control={ <Radio /> } label="Active Members" />
-                    <FormControlLabel value="pendingInvitations" control={ <Radio /> } label="Pending Invitations" />
+                    <FormControlLabel
+                        value={ AdministratorGroups.ACTIVE_USERS }
+                        control={ <Radio /> }
+                        label="Active Members"
+                    />
+                    <FormControlLabel
+                        value={ AdministratorGroups.PENDING_INVITATIONS }
+                        control={ <Radio /> }
+                        label="Pending Invitations"
+                    />
                 </RadioGroup>
             );
         }

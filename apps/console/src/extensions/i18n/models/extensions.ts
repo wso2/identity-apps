@@ -3355,12 +3355,6 @@ export interface Extensions {
         };
         users: {
             administratorSettings: {
-                administratorSettingsSubtitle: string;
-                administratorSettingsTitle: string;
-                backButton: string;
-                backButtonConsoleSettings: string;
-                disableToggleMessage: string;
-                enableToggleMessage: string;
                 error: {
                     description: string;
                     message: string;
@@ -3368,12 +3362,7 @@ export interface Extensions {
                 genericError: {
                     description: string;
                     message: string;
-                },
-                success: {
-                    description: string;
-                    message: string;
                 }
-                toggleHint: string;
             };
             usersTitle: string;
             usersSubTitle: string;
