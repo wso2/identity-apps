@@ -817,6 +817,28 @@ export interface AuthenticationProviderNS {
                     label: string;
                 };
             };
+            oidc: {
+                clientAuthentication: {
+                    clientSecretMethod: {
+                        hint: string;
+                        label: string;
+                        options: {
+                            body: string;
+                            header: string;
+                        };
+                    };
+                    clientSecretNotUsedHint: string;
+                    mechanism: {
+                        hint: string;
+                        label: string;
+                        options: {
+                            clientSecret: string;
+                            privateKeyJwt: string;
+                            tlsClientAuth: string;
+                        };
+                    };
+                };
+            };
             saml: {
                 AuthRedirectUrl: {
                     hint: string;

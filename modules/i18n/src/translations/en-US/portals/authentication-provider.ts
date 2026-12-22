@@ -708,6 +708,30 @@ export const authenticationProvider:AuthenticationProviderNS = {
                     }
                 }
             },
+            oidc: {
+                clientAuthentication: {
+                    clientSecretMethod: {
+                        hint: "Where to send the client ID and secret in the token request. Pick the one the " +
+                            "identity provider expects.",
+                        label: "Send client credentials in",
+                        options: {
+                            body: "Request body (client_secret_post)",
+                            header: "Authorization header (client_secret_basic)"
+                        }
+                    },
+                    clientSecretNotUsedHint: "The selected client authentication doesn't use a client secret.",
+                    mechanism: {
+                        hint: "How this connection authenticates to the identity provider's token endpoint. " +
+                            "Use the method registered for this client at the identity provider.",
+                        label: "Client authentication",
+                        options: {
+                            clientSecret: "Client secret",
+                            privateKeyJwt: "Private key JWT (private_key_jwt)",
+                            tlsClientAuth: "Mutual TLS (tls_client_auth)"
+                        }
+                    }
+                }
+            },
             saml: {
                 AuthRedirectUrl: {
                     ariaLabel: "SAML assertion consumer service URL",
