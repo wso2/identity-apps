@@ -82,6 +82,12 @@ export interface AuthenticationProviderNS {
             content: string;
             assertionHint: string;
         };
+        enablePasskeyReEnrollment: {
+            header: string;
+            message: string;
+            content: string;
+            assertionHint: string;
+        };
     };
     dangerZoneGroup: {
         header: string;
@@ -502,6 +508,11 @@ export interface AuthenticationProviderNS {
                 allowProgressiveEnrollment: {
                     hint: string;
                     label: string;
+                };
+                allowReEnrollment: {
+                    hint: string;
+                    label: string;
+                    warning: string;
                 };
                 allowUsernamelessAuthentication: {
                     hint: string;

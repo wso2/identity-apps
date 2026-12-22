@@ -801,6 +801,10 @@ export interface FIDOAuthenticatorFormInitialValuesInterface {
      */
     FIDO_EnablePasskeyProgressiveEnrollment: boolean;
     /**
+     * Allow passkey re-enrollment.
+     */
+    FIDO_EnablePasskeyReEnrollment?: boolean;
+    /**
      * Allow FIDO usernameless authentication
      */
     FIDO_EnableUsernamelessAuthentication: boolean;
@@ -814,6 +818,10 @@ export interface FIDOAuthenticatorFormFieldsInterface {
      * Allow passkey progressive enrollment field.
      */
     FIDO_EnablePasskeyProgressiveEnrollment: CommonAuthenticatorFormFieldInterface;
+    /**
+     * Allow passkey re-enrollment field.
+     */
+    FIDO_EnablePasskeyReEnrollment?: CommonAuthenticatorFormFieldInterface;
     /**
      * Allow FIDO usernameless authentication field.
      */
