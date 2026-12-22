@@ -447,10 +447,19 @@ export interface Scim2CompatibilityInterface {
 }
 
 /**
+ * Compatibility settings of an action that is executed when a token is issued.
+ */
+export interface TokenIssuanceActionCompatibilityInterface {
+    enableForTokenExchangeGrant?: string;
+}
+
+/**
  * Tenant/sub-organization compatibility settings from /api/server/v1/configs/compatibility-settings.
  */
 export interface CompatibilitySettingsInterface extends Record<string, unknown> {
     flowExecution?: FlowExecutionCompatibilityInterface;
+    preIssueAccessTokenAction?: TokenIssuanceActionCompatibilityInterface;
+    preIssueIdTokenAction?: TokenIssuanceActionCompatibilityInterface;
     scim2?: Scim2CompatibilityInterface;
 }
 

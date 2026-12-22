@@ -91,6 +91,8 @@ export class ActionsConstants {
             }
         };
 
+    public static readonly TOKEN_EXCHANGE_GRANT_TYPE: string = "urn:ietf:params:oauth:grant-type:token-exchange";
+
     public static readonly ACTION_COMING_SOON_LABEL: string = "COMING_SOON";
 
     public static readonly EMPTY_STRING: string = "";

@@ -1167,8 +1167,9 @@ const ConditionLiteralInput: FunctionComponent<ConditionLiteralInputPropsInterfa
                         );
                     } }
                 >
+                    { /* A hidden value that is already set stays listed, so that a saved rule is not shown blank. */ }
                     { metaValue.values?.filter((item: ListDataInterface) =>
-                        !hiddenValues.includes(item.name)
+                        !hiddenValues.includes(item.name) || item.name === expressionValue
                     ).map((item: ListDataInterface, index: number) => (
                         <MenuItem value={ item.name } key={ `${expressionId}-${index}` }>
                             { item.displayName }
