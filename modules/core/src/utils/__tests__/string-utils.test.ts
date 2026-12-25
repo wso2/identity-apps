@@ -44,3 +44,26 @@ describe("Test isEqualCaseInsensitive function", () => {
         }
     );
 });
+
+describe("StringUtils.removeSlashesFromPath", () => {
+    test("removes repeated slashes at both ends by default and preserves inner separators", () => {
+        expect(StringUtils.removeSlashesFromPath("///tenant/assets//logos///")).toBe("tenant/assets//logos");
+    });
+
+    test("removes only leading slashes when the trailing slash must be preserved", () => {
+        expect(StringUtils.removeSlashesFromPath("//assets/logos/", true, false)).toBe("assets/logos/");
+    });
+
+    test("removes only trailing slashes from a URL prefix without changing the scheme", () => {
+        expect(StringUtils.removeSlashesFromPath("https://example.org/tenant///", false, true))
+            .toBe("https://example.org/tenant");
+    });
+
+    test("preserves both ends when trimming is disabled", () => {
+        expect(StringUtils.removeSlashesFromPath("/tenant/assets/", false, false)).toBe("/tenant/assets/");
+    });
+
+    test("returns an empty string for a path made entirely of slashes", () => {
+        expect(StringUtils.removeSlashesFromPath("///")).toBe("");
+    });
+});
