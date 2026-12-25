@@ -102,6 +102,12 @@
         statusMessage = AuthenticationEndpointUtil.i18n(resourceBundle, "something.went.wrong.during.authentication");
     }
 
+    // Use the fallback error message when there is no specific title or description.
+    if (statusTitle == null || statusDescription == null) {
+        statusTitle = stat;
+        statusDescription = statusMessage;
+    }
+
     session.invalidate();
 %>
 
