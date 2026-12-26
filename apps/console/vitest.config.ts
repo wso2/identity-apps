@@ -23,8 +23,5 @@ export default createIdentityAppsVitestConfig({
     include: [
         "src/**/?(*.)test.{ts,tsx}"
     ],
-    projectRoot: __dirname,
-    setupFiles: [
-        "../../modules/unit-testing/setup-test.ts"
-    ]
+    projectRoot: __dirname
 });
