@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2023-2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2023-2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -23,10 +23,8 @@ import Navbar, { NavbarItems } from "@oxygen-ui/react/Navbar";
 import Skeleton from "@oxygen-ui/react/Skeleton";
 import { FeatureStatus, useCheckFeatureStatus } from "@wso2is/access-control";
 import { getProfileInformation } from "@wso2is/admin.authentication.v1/store";
-import AISparkleIcon from "@wso2is/admin.copilot.v1/components/ai-sparkle-icon";
 import CopilotPanel from "@wso2is/admin.copilot.v1/components/copilot-panel";
 import useCopilotPanel from "@wso2is/admin.copilot.v1/hooks/use-copilot-panel";
-import Header from "@wso2is/admin.core.v1/components/header";
 import { ProtectedRoute } from "@wso2is/admin.core.v1/components/protected-route";
 import { getEmptyPlaceholderIllustrations } from "@wso2is/admin.core.v1/configs/ui";
 import { AppConstants } from "@wso2is/admin.core.v1/constants/app-constants";
@@ -86,6 +84,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Redirect, Route, RouteComponentProps, Switch } from "react-router-dom";
 import { Action } from "reduce-reducers";
 import { ThunkDispatch } from "redux-thunk";
+import DashboardHeader from "./dashboard-header";
 import { getAppViewRoutes } from "../configs/routes";
 import "./dashboard-layout.scss";
 
@@ -135,7 +134,7 @@ const DashboardLayout: FunctionComponent<RouteComponentProps> = (
 
     const { t } = useTranslation();
 
-    const { setPreferences, leftNavbarCollapsed } = useUserPreferences();
+    const { leftNavbarCollapsed } = useUserPreferences();
 
     const isMarketingConsentBannerEnabled: boolean = useSelector((state: AppState) => {
         return state?.config?.ui?.isMarketingConsentBannerEnabled;
@@ -177,8 +176,6 @@ const DashboardLayout: FunctionComponent<RouteComponentProps> = (
     );
     const featureConfig: FeatureConfigInterface = useSelector((state: AppState) => state.config.ui.features);
 
-    const isCopilotFeatureEnabled: boolean = featureConfig?.copilot?.enabled ?? false;
-
     const initLoad: MutableRefObject<boolean> = useRef(true);
 
 
@@ -195,6 +192,7 @@ const DashboardLayout: FunctionComponent<RouteComponentProps> = (
     }, [ developFilteredRoutes ]);
 
     const { isSubOrganization } = useGetCurrentOrganizationType();
+    const showCopilot: boolean = !!featureConfig?.copilot?.enabled && !isSubOrganization();
 
     const { isOrganizationSwitchRequestLoading } = useOrganizations();
 
@@ -231,12 +229,6 @@ const DashboardLayout: FunctionComponent<RouteComponentProps> = (
 
         dispatch(getProfileInformation());
     }, [ dispatch, profileInfo ]);
-    /*
-     * Callback for side panel hamburger click.
-     */
-    const handleSidePanelToggleClick = (): void => {
-        setPreferences({ leftNavbarCollapsed: !leftNavbarCollapsed });
-    };
 
     /**
      * Conditionally renders a route. If a route has defined a Redirect to
@@ -476,18 +468,11 @@ const DashboardLayout: FunctionComponent<RouteComponentProps> = (
                     minHeight: `calc(100vh - ${ ANNOUNCEMENT_STRIP_HEIGHT }px) !important`
                 } : undefined }
                 header={
-                    (<Header
-                        copilotToggle={ isCopilotFeatureEnabled && !isSubOrganization() ? {
-                            icon: <AISparkleIcon
-                                width={ 20 }
-                                height={ 20 }
-                                data-componentid="header-copilot-menu-icon"
-                            />,
-                            isActive: isCopilotVisible,
-                            onClick: toggleCopilotPanel
-                        } : undefined }
-                        onCollapsibleHamburgerClick={ handleSidePanelToggleClick }
-                    />)
+                    <DashboardHeader
+                        showCopilot={ showCopilot }
+                        isCopilotVisible={ isCopilotVisible }
+                        onCopilotToggle={ toggleCopilotPanel }
+                    />
                 }
                 navigation={
                     (
@@ -570,7 +555,7 @@ const DashboardLayout: FunctionComponent<RouteComponentProps> = (
                         <Switch>{ resolveRoutes() as ReactNode[] }</Switch>
                     </Suspense>
                 </ErrorBoundary>
-                { isCopilotFeatureEnabled && !isSubOrganization() && (
+                { showCopilot && (
                     <ErrorBoundary
                         onChunkLoadError={ AppUtils.onChunkLoadError }
                         handleError={ (_error: Error, _errorInfo: React.ErrorInfo) => {
