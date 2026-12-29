@@ -35,7 +35,7 @@ interface TextFieldAutocompletePropsInterface extends Omit<BaseAutocompleteProps
  * @param props - Autocomplete and text field properties.
  * @returns The autocomplete control.
  */
-export const TextFieldAutocomplete: FunctionComponent<TextFieldAutocompletePropsInterface> = ({
+const TextFieldAutocomplete: FunctionComponent<TextFieldAutocompletePropsInterface> = ({
     autocompleteComponent: AutocompleteComponent = Autocomplete,
     inputLabel,
     textFieldProps,
@@ -51,3 +51,5 @@ export const TextFieldAutocomplete: FunctionComponent<TextFieldAutocompleteProps
         ) }
     />
 );
+
+export default TextFieldAutocomplete;

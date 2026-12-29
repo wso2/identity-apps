@@ -21,18 +21,20 @@
 import Autocomplete from "@oxygen-ui/react/Autocomplete";
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import React, { ComponentProps, ReactElement } from "react";
+import React, { ComponentProps, FunctionComponent, ReactElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { TextFieldAutocomplete } from "./index";
 
 afterEach(cleanup);
 
-const CustomAutocomplete = (props: ComponentProps<typeof Autocomplete>): ReactElement => (
+const CustomAutocomplete: FunctionComponent<ComponentProps<typeof Autocomplete>> = (
+    props: ComponentProps<typeof Autocomplete>
+): ReactElement => (
     <Autocomplete { ...props } disablePortal />
 );
 
-describe("TextFieldAutocomplete", () => {
-    it("filters options and lets the user select one with the keyboard", () => {
+describe("TextFieldAutocomplete", (): void => {
+    it("filters options and lets the user select one with the keyboard", (): void => {
         render(
             <TextFieldAutocomplete
                 autoHighlight
@@ -57,7 +59,7 @@ describe("TextFieldAutocomplete", () => {
         expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
     });
 
-    it("preserves the external label and allows removing a selection with a custom autocomplete", () => {
+    it("preserves the external label and allows removing a selection with a custom autocomplete", (): void => {
         render(
             <TextFieldAutocomplete
                 autocompleteComponent={ CustomAutocomplete }
