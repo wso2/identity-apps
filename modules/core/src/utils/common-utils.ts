@@ -175,14 +175,11 @@ export class CommonUtils {
             dummyTextArea.select();
 
             try {
-                const copyStatus: boolean = document.execCommand("copy");
-
-                dummyTextArea.remove();
-                document.body.removeChild(dummyTextArea);
-
-                return Promise.resolve<boolean>(copyStatus);
+                return Promise.resolve<boolean>(document.execCommand("copy"));
             } catch (e) {
                 return Promise.resolve(false);
+            } finally {
+                dummyTextArea.remove();
             }
         };
 
