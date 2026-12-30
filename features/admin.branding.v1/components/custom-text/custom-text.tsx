@@ -28,7 +28,6 @@ import React, {
     ReactElement,
     SyntheticEvent,
     lazy,
-    useMemo,
     useState
 } from "react";
 import { useTranslation } from "react-i18next";
@@ -118,61 +117,58 @@ const CustomText: FunctionComponent<CustomTextProps> = (props: CustomTextProps):
         updateCustomTextPreference(values);
     };
 
-    const DisplayTabs: DisplayTabInterface[] = useMemo(
-        () => [
-            {
-                className: "text-fields-view",
-                "data-componentid": `${componentId}-text-fields-view`,
-                id: CustomTextConfigurationModes.TEXT_FIELDS,
-                label: t("branding:brandingCustomText.modes.text.label"),
-                pane: (
-                    <div className="form-container with-max-width">
-                        <CustomTextFields readOnly={ readOnly } onSubmit={ handleSubmit } fields={ customText } />
-                    </div>
-                ),
-                value: 0
-            },
-            {
-                className: "json-view",
-                "data-componentid": `${componentId}-json-view`,
-                id: CustomTextConfigurationModes.JSON,
-                label: t("branding:brandingCustomText.modes.json.label"),
-                pane: (
-                    <MonacoEditor
-                        loading={ null }
-                        className="script-editor"
-                        width="100%"
-                        height="100%"
-                        language="json"
-                        theme="vs-dark"
-                        value={ JSON.stringify(customText, null, 4) }
-                        options={ {
-                            automaticLayout: true,
-                            lineNumbers: "off",
-                            readOnly
-                        } }
-                        lineNumbers="off"
-                        onChange={ (values: string) => {
-                            try {
-                                updateCustomTextFormSubscription({
-                                    values: replaceObjectKeySymbols(JSON.parse(values), "_", ".") as CustomTextInterface
-                                });
-                            } catch (e) {
-                                updateCustomTextFormSubscription({
-                                    values: cloneDeep(
-                                        replaceObjectKeySymbols(customText, "_", ".") as CustomTextInterface
-                                    )
-                                });
-                            }
-                        } }
-                        data-componentid={ `${componentId}-code-editor` }
-                    />
-                ),
-                value: 1
-            }
-        ],
-        [ customText, handleSubmit ]
-    );
+    const DisplayTabs: DisplayTabInterface[] = [
+        {
+            className: "text-fields-view",
+            "data-componentid": `${componentId}-text-fields-view`,
+            id: CustomTextConfigurationModes.TEXT_FIELDS,
+            label: t("branding:brandingCustomText.modes.text.label"),
+            pane: (
+                <div className="form-container with-max-width">
+                    <CustomTextFields readOnly={ readOnly } onSubmit={ handleSubmit } fields={ customText } />
+                </div>
+            ),
+            value: 0
+        },
+        {
+            className: "json-view",
+            "data-componentid": `${componentId}-json-view`,
+            id: CustomTextConfigurationModes.JSON,
+            label: t("branding:brandingCustomText.modes.json.label"),
+            pane: (
+                <MonacoEditor
+                    loading={ null }
+                    className="script-editor"
+                    width="100%"
+                    height="100%"
+                    language="json"
+                    theme="vs-dark"
+                    value={ JSON.stringify(customText, null, 4) }
+                    options={ {
+                        automaticLayout: true,
+                        lineNumbers: "off",
+                        readOnly
+                    } }
+                    lineNumbers="off"
+                    onChange={ (values: string) => {
+                        try {
+                            updateCustomTextFormSubscription({
+                                values: replaceObjectKeySymbols(JSON.parse(values), "_", ".") as CustomTextInterface
+                            });
+                        } catch (e) {
+                            updateCustomTextFormSubscription({
+                                values: cloneDeep(
+                                    replaceObjectKeySymbols(customText, "_", ".") as CustomTextInterface
+                                )
+                            });
+                        }
+                    } }
+                    data-componentid={ `${componentId}-code-editor` }
+                />
+            ),
+            value: 1
+        }
+    ];
 
     const [ activeCustomTextMode, setActiveCustomTextMode ] = useState<number>(DisplayTabs[0].value);
 
