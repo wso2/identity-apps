@@ -16,10 +16,7 @@
  * under the License.
  */
 
-import {
-    AutocompleteRenderGetTagProps, 
-    AutocompleteRenderInputParams 
-} from "@oxygen-ui/react/Autocomplete";
+import { AutocompleteRenderGetTagProps } from "@oxygen-ui/react/Autocomplete";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
 import { TextFieldAutocomplete } from "@wso2is/react-components";
 import React, { FunctionComponent, HTMLAttributes, ReactElement, SyntheticEvent } from "react";
@@ -43,7 +40,7 @@ interface PermissionsListPropsInterface extends  IdentifiableComponentInterface 
     onChangeScopes: (apiResource: APIResourceInterface, scopes: ScopeInterface[]) => void;
 }
 
-export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> = 
+export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> =
     (props: PermissionsListPropsInterface): ReactElement => {
 
         const {
@@ -57,7 +54,7 @@ export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> =
 
         // Active option.
         const [ activeOption, setActiveOption ] = React.useState<ScopeInterface>(undefined);
-        
+
         /**
          * Handles the select scope action.
          */
@@ -79,10 +76,10 @@ export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> =
                 } }
                 onChange={ handleScopeSelection }
                 renderTags={ (
-                    value: ScopeInterface[], 
+                    value: ScopeInterface[],
                     getTagProps: AutocompleteRenderGetTagProps
                 ) => value.map((option: ScopeInterface, index: number) => (
-                    <RenderChip 
+                    <RenderChip
                         { ...getTagProps({ index }) }
                         key={ index }
                         primaryText={ option.displayName }
