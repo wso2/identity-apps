@@ -16,12 +16,9 @@
  * under the License.
  */
 
-import Autocomplete, {  
-    AutocompleteRenderGetTagProps, 
-    AutocompleteRenderInputParams 
-} from "@oxygen-ui/react/Autocomplete";
-import TextField from "@oxygen-ui/react/TextField";
+import { AutocompleteRenderGetTagProps } from "@oxygen-ui/react/Autocomplete";
 import { IdentifiableComponentInterface } from "@wso2is/core/models";
+import { TextFieldAutocomplete } from "@wso2is/react-components";
 import React, { FunctionComponent, HTMLAttributes, ReactElement, SyntheticEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { APIResourceInterface, ScopeInterface } from "../../../../models/apiResources";
@@ -43,7 +40,7 @@ interface PermissionsListPropsInterface extends  IdentifiableComponentInterface 
     onChangeScopes: (apiResource: APIResourceInterface, scopes: ScopeInterface[]) => void;
 }
 
-export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> = 
+export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> =
     (props: PermissionsListPropsInterface): ReactElement => {
 
         const {
@@ -57,7 +54,7 @@ export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> =
 
         // Active option.
         const [ activeOption, setActiveOption ] = React.useState<ScopeInterface>(undefined);
-        
+
         /**
          * Handles the select scope action.
          */
@@ -66,26 +63,23 @@ export const PermissionsList: FunctionComponent<PermissionsListPropsInterface> =
         };
 
         return (
-            <Autocomplete
+            <TextFieldAutocomplete
                 multiple
                 disableCloseOnSelect
                 options={ apiResource?.scopes ? apiResource?.scopes : [] }
                 value={ selectedPermissions ? selectedPermissions : [] }
                 getOptionLabel={ (scope: ScopeInterface) => scope.displayName }
-                renderInput={ (params: AutocompleteRenderInputParams) => (
-                    <TextField
-                        { ...params }
-                        data-componentid={ `${componentId}-textfield` }
-                        placeholder= { t("roles:addRoleWizard.forms.rolePermission." +
-                            "permissions.placeholder") }
-                    />
-                ) }
+                textFieldProps={ {
+                    "data-componentid": `${componentId}-textfield`,
+                    placeholder: t("roles:addRoleWizard.forms.rolePermission." +
+                        "permissions.placeholder")
+                } }
                 onChange={ handleScopeSelection }
                 renderTags={ (
-                    value: ScopeInterface[], 
+                    value: ScopeInterface[],
                     getTagProps: AutocompleteRenderGetTagProps
                 ) => value.map((option: ScopeInterface, index: number) => (
-                    <RenderChip 
+                    <RenderChip
                         { ...getTagProps({ index }) }
                         key={ index }
                         primaryText={ option.displayName }
