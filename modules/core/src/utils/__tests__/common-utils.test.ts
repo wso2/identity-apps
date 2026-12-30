@@ -299,7 +299,7 @@ describe("CommonUtils", () => {
 
         });
 
-        it("should fall back to execCommand when the clipboard API is unavailable", async () => {
+        it("should fall back to execCommand when the clipboard API is unavailable", async (): Promise<void> => {
 
             const testText: string = "Test content to copy";
             const execCommandMock: jest.Mock = jest.fn().mockReturnValue(true);
@@ -315,9 +315,9 @@ describe("CommonUtils", () => {
 
         });
 
-        it("should return false and clean up when the execCommand fallback fails", async () => {
+        it("should return false and clean up when the execCommand fallback fails", async (): Promise<void> => {
 
-            const execCommandMock: jest.Mock = jest.fn().mockImplementation(() => {
+            const execCommandMock: jest.Mock = jest.fn().mockImplementation((): never => {
                 throw new Error("copy blocked");
             });
 
