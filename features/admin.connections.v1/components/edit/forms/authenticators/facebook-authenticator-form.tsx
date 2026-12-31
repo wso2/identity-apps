@@ -450,8 +450,7 @@ export const FacebookAuthenticatorForm: FunctionComponent<FacebookAuthenticatorF
                                     ".authenticatorSettings.facebook.scopes.hint"
                                 }
                             >
-                                Permissions provide a way for connected apps to access data from Facebook.
-                                <a
+                                Permissions provide a way for connected apps to access data from Facebook. <a
                                     href="https://developers.facebook.com/docs/permissions/reference"
                                     target="_blank"
                                     rel="noopener noreferrer"

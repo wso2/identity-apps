@@ -628,8 +628,7 @@ export const AppleAuthenticatorForm: FunctionComponent<AppleAuthenticatorFormPro
                                     ".authenticatorSettings.apple.scopes.hint"
                                 }
                             >
-                                The type of access provided for the connected apps to access data from Apple.
-                                <a
+                                The type of access provided for the connected apps to access data from Apple. <a
                                     href={
                                         "https://developer.apple.com/documentation/sign_in_with_apple" +
                                         "/clientconfigi/3230955-scope"

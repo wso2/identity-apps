@@ -429,8 +429,7 @@ export const AuthenticatorSettingsForm: FC<AuthenticatorSettingsFormPropsInterfa
                                             ".authenticatorSettings.google.scopes.hint"
                                         }
                                     >
-                                        Scopes provide a way for connected apps to access data from Google.
-                                        <a
+                                        Scopes provide a way for connected apps to access data from Google. <a
                                             href={
                                                 "https://developers.google.com/identity/protocols/oauth2/" +
                                                 "openid-connect#scope-param"

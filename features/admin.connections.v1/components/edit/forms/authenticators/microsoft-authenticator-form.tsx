@@ -676,8 +676,7 @@ export const MicrosoftAuthenticatorForm: FunctionComponent<MicrosoftAuthenticato
                                     ".authenticatorSettings.microsoft.scopes.hint"
                                 }
                             >
-                                Scopes provide a way for connected apps to access data from Microsoft.
-                                <a
+                                Scopes provide a way for connected apps to access data from Microsoft. <a
                                     href={
                                         "https://learn.microsoft.com/en-us/azure/active-directory/"+
                                         "develop/v2-permissions-and-consent"
