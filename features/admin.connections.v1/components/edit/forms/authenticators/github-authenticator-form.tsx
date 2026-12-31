@@ -58,9 +58,9 @@ interface GithubAuthenticatorFormPropsInterface extends TestableComponentInterfa
     initialValues: CommonAuthenticatorFormInitialValuesInterface;
     /**
      * Callback for form submit.
-     * @param values - Resolved Form Values.
+     * @param _values - Resolved Form Values.
      */
-    onSubmit: (values: CommonAuthenticatorFormInitialValuesInterface) => void;
+    onSubmit: (_values: CommonAuthenticatorFormInitialValuesInterface) => void;
     /**
      * Is readonly.
      */
@@ -459,14 +459,14 @@ export const GithubAuthenticatorForm: FunctionComponent<GithubAuthenticatorFormP
                                 }
                             >
                                 The scopes specifies the type of access provided for connected apps
-                                to access data from GitHub. Click <a
+                                to access data from GitHub. <a
                                     href={
                                         "https://docs.github.com/en/developers/apps/building-oauth" +
                                         "-apps/scopes-for-oauth-apps"
                                     }
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >here</a> to learn more.
+                                >View GitHub scopes</a>.
                             </Trans>
                         </Hint>
                     </FormSection>

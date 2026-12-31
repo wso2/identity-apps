@@ -58,9 +58,9 @@ interface AppleAuthenticatorFormPropsInterface extends IdentifiableComponentInte
     initialValues: CommonAuthenticatorFormInitialValuesInterface;
     /**
      * Callback for form submit.
-     * @param values - Resolved Form Values.
+     * @param _values - Resolved Form Values.
      */
-    onSubmit: (values: CommonAuthenticatorFormInitialValuesInterface) => void;
+    onSubmit: (_values: CommonAuthenticatorFormInitialValuesInterface) => void;
     /**
      * Is readonly.
      */
@@ -628,15 +628,14 @@ export const AppleAuthenticatorForm: FunctionComponent<AppleAuthenticatorFormPro
                                     ".authenticatorSettings.apple.scopes.hint"
                                 }
                             >
-                                The type of access provided for the connected apps to access data from Apple.
-                                Click <a
+                                The type of access provided for the connected apps to access data from Apple. <a
                                     href={
                                         "https://developer.apple.com/documentation/sign_in_with_apple" +
                                         "/clientconfigi/3230955-scope"
                                     }
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >here</a> to learn more.
+                                >View Apple scopes</a>.
                             </Trans>
                         </Hint>
                     </FormSection>
