@@ -19,9 +19,9 @@
 import Grid from "@oxygen-ui/react/Grid";
 import { TestableComponentInterface } from "@wso2is/core/models";
 import {
-    DynamicFormField,
     DynamicFieldInputTypes,
     DynamicForm,
+    DynamicFormField,
     FieldInputTypes,
     renderFormFields as renderDynamicFormFields
 } from "@wso2is/forms/legacy";
@@ -66,9 +66,9 @@ interface AuthenticatorSettingsFormPropsInterface extends TestableComponentInter
     initialValues: any;
     /**
      * Callback for form submit.
-     * @param values - Resolved Form Values.
+     * @param _values - Resolved Form Values.
      */
-    onSubmit: (values: CommonAuthenticatorFormInitialValuesInterface) => void;
+    onSubmit: (_values: CommonAuthenticatorFormInitialValuesInterface) => void;
     /**
      * Is readonly.
      */
@@ -283,7 +283,7 @@ export const AuthenticatorSettingsForm: FC<AuthenticatorSettingsFormPropsInterfa
 
         try {
             scopes = rawScopes.trim().split("scope=")[1].split(" ");
-        } catch(e) {
+        } catch {
             // Silent any issues occurred when trying to scroll.
             // Add debug logs here one a logger is added.
             // Tracked here https://github.com/wso2/product-is/issues/11650.
@@ -430,14 +430,14 @@ export const AuthenticatorSettingsForm: FC<AuthenticatorSettingsFormPropsInterfa
                                         }
                                     >
                                         Scopes provide a way for connected apps to access data from Google.
-                                        Click <a
+                                        <a
                                             href={
                                                 "https://developers.google.com/identity/protocols/oauth2/" +
                                                 "openid-connect#scope-param"
                                             }
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                        >here</a> to learn more.
+                                        >View Google scopes</a>.
                                     </Trans>
                                 </Hint>
                             </FormSection>

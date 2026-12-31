@@ -60,9 +60,9 @@ interface MicrosoftAuthenticatorFormPropsInterface extends TestableComponentInte
     initialValues: CommonAuthenticatorFormInitialValuesInterface;
     /**
      * Callback for form submit.
-     * @param values - Resolved Form Values.
+     * @param _values - Resolved Form Values.
      */
-    onSubmit: (values: CommonAuthenticatorFormInitialValuesInterface) => void;
+    onSubmit: (_values: CommonAuthenticatorFormInitialValuesInterface) => void;
     /**
      * Is readonly.
      */
@@ -376,7 +376,7 @@ export const MicrosoftAuthenticatorForm: FunctionComponent<MicrosoftAuthenticato
 
         try {
             scopes = new URLSearchParams(rawScopes).get("scope").split(" ");
-        } catch(e) {
+        } catch {
             // Silent any issues occurred when trying to scroll.
             // Add debug logs here one a logger is added.
             // Tracked here https://github.comz/wso2/product-is/issues/11650.
@@ -677,14 +677,14 @@ export const MicrosoftAuthenticatorForm: FunctionComponent<MicrosoftAuthenticato
                                 }
                             >
                                 Scopes provide a way for connected apps to access data from Microsoft.
-                                Click <a
+                                <a
                                     href={
                                         "https://learn.microsoft.com/en-us/azure/active-directory/"+
                                         "develop/v2-permissions-and-consent"
                                     }
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >here</a> to learn more.
+                                >View Microsoft permissions</a>.
                             </Trans>
                         </Hint>
                     </FormSection>

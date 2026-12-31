@@ -60,9 +60,9 @@ interface FacebookAuthenticatorFormPropsInterface extends TestableComponentInter
     initialValues: CommonAuthenticatorFormInitialValuesInterface;
     /**
      * Callback for form submit.
-     * @param values - Resolved Form Values.
+     * @param _values - Resolved Form Values.
      */
-    onSubmit: (values: CommonAuthenticatorFormInitialValuesInterface) => void;
+    onSubmit: (_values: CommonAuthenticatorFormInitialValuesInterface) => void;
     /**
      * Is readonly.
      */
@@ -453,11 +453,11 @@ export const FacebookAuthenticatorForm: FunctionComponent<FacebookAuthenticatorF
                                 }
                             >
                                 Permissions provide a way for connected apps to access data from Facebook.
-                                Click <a
+                                <a
                                     href="https://developers.facebook.com/docs/permissions/reference"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >here</a> to learn more.
+                                >View Facebook permissions</a>.
                             </Trans>
                         </Hint>
                     </FormSection>

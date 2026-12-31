@@ -61,9 +61,9 @@ interface GoogleAuthenticatorFormPropsInterface extends TestableComponentInterfa
     initialValues: CommonAuthenticatorFormInitialValuesInterface;
     /**
      * Callback for form submit.
-     * @param values - Resolved Form Values.
+     * @param _values - Resolved Form Values.
      */
-    onSubmit: (values: CommonAuthenticatorFormInitialValuesInterface) => void;
+    onSubmit: (_values: CommonAuthenticatorFormInitialValuesInterface) => void;
     /**
      * Is readonly.
      */
@@ -353,7 +353,7 @@ export const GoogleAuthenticatorForm: FunctionComponent<GoogleAuthenticatorFormP
 
         try {
             scopes = new URLSearchParams(rawScopes).get("scope").split(" ");
-        } catch(e) {
+        } catch {
             // Silent any issues occurred when trying to scroll.
             // Add debug logs here one a logger is added.
             // Tracked here https://github.com/wso2/product-is/issues/11650.
@@ -602,14 +602,14 @@ export const GoogleAuthenticatorForm: FunctionComponent<GoogleAuthenticatorFormP
                                 }
                             >
                                 Scopes provide a way for connected apps to access data from Google.
-                                Click <a
+                                <a
                                     href={
                                         "https://developers.google.com/identity/protocols/oauth2/" +
                                         "openid-connect#scope-param"
                                     }
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >here</a> to learn more.
+                                >View Google scopes</a>.
                             </Trans>
                         </Hint>
                     </FormSection>

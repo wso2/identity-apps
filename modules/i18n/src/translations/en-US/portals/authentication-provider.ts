@@ -21,7 +21,7 @@ import { AuthenticationProviderNS } from "../../../models";
  * NOTES: No need to care about the max-len for this file since it's easier to
  * translate the strings to other languages easily with editor translation tools.
  */
-/* eslint-disable max-len */
+
 /* eslint-disable sort-keys */
 
 export const authenticationProvider:AuthenticationProviderNS = {
@@ -255,7 +255,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                 scopes: {
                     heading: "Scopes",
                     hint: "The type of access provided for the connected apps to access data " +
-                        "from Apple. Click <1>here</1> to learn more.",
+                        "from Apple. <1>View Apple scopes</1>.",
                     list: {
                         email: {
                             description: "Grants read access to a user's email address."
@@ -403,7 +403,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                 scopes: {
                     heading: "Permissions",
                     hint: "Permissions granted for the connected apps to access data from Facebook. " +
-                        "Click <1>here</> to learn more.",
+                        "<1>View Facebook permissions</1>.",
                     list: {
                         email: {
                             description: "Grants read access to a user's primary email address."
@@ -494,7 +494,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                 scopes: {
                     heading: "Scopes",
                     hint: "The type of access provided for the connected apps to access data " +
-                        "from GitHub. Click <1>here</1> to learn more.",
+                        "from GitHub. <1>View GitHub scopes</1>.",
                     list: {
                         email: {
                             description: "Grants read access to a user's email addresses."
@@ -547,7 +547,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                 scopes: {
                     heading: "Scopes",
                     hint: "The type of access provided for the connected apps to access data " +
-                        "from Google. Click <1>here</1> to learn more.",
+                        "from Google. <1>View Google scopes</1>.",
                     list: {
                         email: {
                             description: "Allows to view user's email address."
@@ -671,7 +671,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                     ariaLabel: "Scopes provided by Microsoft Authenticator",
                     heading: "Scopes",
                     hint: "The type of access provided for the connected apps to access data " +
-                        "from Microsoft. Click <1>here</1> to learn more.",
+                        "from Microsoft. <1>View Microsoft permissions</1>.",
                     label: "Scopes",
                     list: {
                         email: {
@@ -2473,7 +2473,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                     loadingPlaceholder: "Loading presentation definitions...",
                     emptyPlaceholder: "No presentation definitions available",
                     hint: "Defines the credential to request from the user's digital wallet."
-                },
+                }
             },
             claimMapping: {
                 form: {
@@ -2548,7 +2548,7 @@ export const authenticationProvider:AuthenticationProviderNS = {
                 presentationDefinition: {
                     heading: "Presentation Definition",
                     hint: "Select a presentation definition that specifies the credentials to request from the user's digital wallet."
-                },
+                }
             }
         }
     },
